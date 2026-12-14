@@ -2,7 +2,7 @@
 
 ## 原型形态
 
-- 单文件网页 `index.html`（V3.1，3508 行），无后端、无安装依赖。
+- 单文件网页 `index.html`（V4.0，5675 行），无后端、无安装依赖。
 - 仓库根目录即原型，不另设构建步骤。
 
 ## 运行方式
@@ -21,6 +21,6 @@
 
 ## 验收依据
 
-- 页面自检 13 项全部通过，入口是页面右上角「自检」。
-- 自动化测试输出见 `docs/evidence/T10.md`，浏览器实测见 `docs/evidence/T09.md`。
-- 已知限制见 `docs/deploy.md` 第六节与 `docs/review/2026-12-14-集成评审.md`。
+- 页面自检 25 项全部通过，入口是页面右上角「自检」。
+- 自动化测试输出见 `docs/evidence/T10.md`（首版）与 `docs/evidence/T20.md`（V4.0 扩展），浏览器实测见 `docs/evidence/T09.md`、`docs/evidence/T20.md`。
+- 已知限制见 `docs/deploy.md` 第六节与 `docs/review/2026-12-14-集成评审.md`、`docs/review/2026-12-14-V4.0集成评审.md`。

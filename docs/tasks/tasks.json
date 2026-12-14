@@ -374,7 +374,7 @@
       "depends_on": ["T20"],
       "blocked_by": "",
       "category": "收尾",
-      "deliverable": "docs/ 协作文档（李瑞哲）+ 在线地址",
+      "deliverable": "项目说明.md、docs/ 协作文档 + 在线地址",
       "acceptance": [
         "项目说明与规格同步到 V4.0",
         "任务清单与证据齐全",
@@ -479,6 +479,23 @@
         "项目可导出 PNG / SVG / 参数 JSON / 项目 JSON / OBJ / STL / 备料 CSV / 工序 CSV"
       ],
       "evidence": "docs/evidence/T27.md",
+      "status": "done"
+    },
+    {
+      "id": "T28",
+      "title": "做全仓库一致性整理",
+      "phase": "integration",
+      "owner": "项楚浚",
+      "depends_on": ["T24", "T27"],
+      "blocked_by": "",
+      "category": "收尾",
+      "deliverable": "docs/ 下的原型说明、协作约定、ADR-001、门禁、评审、部署说明、早期交接记录与证据文件",
+      "acceptance": [
+        "文档里的版本、任务数、可见性、负责人表述与最终状态一致，无过期的私有库、旧版本或旧任务数",
+        "任务清单的负责人与证据文件的执行人逐项一致，文档引用的仓库内路径全部存在",
+        "仓库工作区无未跟踪或被忽略的过程文件"
+      ],
+      "evidence": "docs/evidence/T28.md",
       "status": "done"
     }
   ]
