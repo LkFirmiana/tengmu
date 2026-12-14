@@ -75,7 +75,7 @@
       "id": "T04",
       "title": "初始化 git 仓库",
       "phase": "setup",
-      "owner": "凌斯波",
+      "owner": "项楚浚",
       "depends_on": ["T01"],
       "blocked_by": "",
       "category": "起步",
@@ -402,18 +402,16 @@
     },
     {
       "id": "T23",
-      "title": "搭建参数化设计基础版 V2.0",
+      "title": "搭建基础版 V2.0 设计工坊：参数化建模与三维视图",
       "phase": "setup",
       "owner": "吴俊",
       "depends_on": [],
       "blocked_by": "",
       "category": "起步",
-      "deliverable": "基础版 V2.0 在线地址（设计工坊、图样、工艺、档案四页签）",
+      "deliverable": "基础版 V2.0 · 设计工坊页签（在线地址见项目说明第七节）",
       "acceptance": [
         "四种节点、七种材种、参数面板与三维视图可用，改参数后指标同步刷新",
-        "三视图与配合详图可导出 SVG 与 PNG",
-        "备料清单、下料排样、成本构成与工序卡可导出 CSV",
-        "模板库、配方库、版本快照与项目导出可用"
+        "8 项实时指标、11 项可制造性检查、6 个模板与算式说明可查看"
       ],
       "evidence": "docs/evidence/T23.md",
       "status": "done"
@@ -426,13 +424,61 @@
       "depends_on": ["T23"],
       "blocked_by": "",
       "category": "收尾",
-      "deliverable": "项目说明.md 第五节、docs/tasks/tasks.json、docs/evidence/T03 / T07 / T09 / T16 / T17 / T18、docs/design/adr/ADR-001-单文件架构.md",
+      "deliverable": "项目说明.md 第五节、docs/tasks/tasks.json、docs/evidence/T03 / T04 / T07 / T09 / T16 / T17 / T18、docs/design/adr/ADR-001-单文件架构.md",
       "acceptance": [
         "吴俊的分工只保留基础版 V2.0，并按其产品的设计工坊、图样、工艺、档案四个页签逐项列出",
         "不在吴俊产品范围内的 V3.0 / V4.0 任务改记到实际完成人名下，证据文件的执行人同步",
         "GitHub 上不新增协作者或贡献者，提交历史不改写"
       ],
       "evidence": "docs/evidence/T24.md",
+      "status": "done"
+    },
+    {
+      "id": "T25",
+      "title": "搭建基础版 V2.0 图样页：三视图、剖面与配合详图",
+      "phase": "setup",
+      "owner": "吴俊",
+      "depends_on": ["T23"],
+      "blocked_by": "",
+      "category": "起步",
+      "deliverable": "基础版 V2.0 · 图样页签",
+      "acceptance": [
+        "主视图、A–A 剖面、左视图与配合详图随参数刷新",
+        "图样可导出 SVG 与 PNG"
+      ],
+      "evidence": "docs/evidence/T25.md",
+      "status": "done"
+    },
+    {
+      "id": "T26",
+      "title": "搭建基础版 V2.0 工艺页：备料、排样、成本与工序卡",
+      "phase": "setup",
+      "owner": "吴俊",
+      "depends_on": ["T23"],
+      "blocked_by": "",
+      "category": "起步",
+      "deliverable": "基础版 V2.0 · 工艺页签",
+      "acceptance": [
+        "备料清单、下料排样、成本构成与 9 道工序卡随参数刷新",
+        "备料与工序可导出 CSV"
+      ],
+      "evidence": "docs/evidence/T26.md",
+      "status": "done"
+    },
+    {
+      "id": "T27",
+      "title": "搭建基础版 V2.0 档案页：模板、配方、快照与导出",
+      "phase": "setup",
+      "owner": "吴俊",
+      "depends_on": ["T23"],
+      "blocked_by": "",
+      "category": "起步",
+      "deliverable": "基础版 V2.0 · 档案页签",
+      "acceptance": [
+        "模板库、配方库、版本快照与锚定参数的评论可用",
+        "项目可导出 PNG / SVG / 参数 JSON / 项目 JSON / OBJ / STL / 备料 CSV / 工序 CSV"
+      ],
+      "evidence": "docs/evidence/T27.md",
       "status": "done"
     }
   ]

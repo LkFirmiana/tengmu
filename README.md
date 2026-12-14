@@ -49,8 +49,8 @@ docs/                   开发文档
 ├─ design/design.md     技术方案与接口契约
 ├─ design/rules.md      设计规则库（参数、公式、检查项、V4.0 规则）
 ├─ design/adr/          架构决策记录 ADR-001 ~ ADR-004
-├─ tasks/tasks.json     任务清单（T01–T24）
-├─ evidence/            验收证据（T01–T24）
+├─ tasks/tasks.json     任务清单（T01–T27）
+├─ evidence/            验收证据（T01–T27）
 ├─ handoffs/            会话交接记录
 ├─ review/              集成评审
 ├─ gates.md             门禁清单与判定
