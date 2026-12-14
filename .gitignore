@@ -1,0 +1,34 @@
+# 生成产物与二进制资产，一律不入库
+output/
+generated/
+export/
+dist/
+*.glb
+*.gltf
+*.stl
+*.obj
+*.fbx
+*.step
+*.stp
+*.3mf
+
+# 依赖与环境
+.venv/
+venv/
+node_modules/
+__pycache__/
+*.pyc
+.env
+.env.*
+!.env.example
+
+# 编辑器与系统
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# 本地临时文件
+*.bak
+*.tmp
+~$*

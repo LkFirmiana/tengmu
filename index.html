@@ -1,0 +1,2940 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>榫卯智构 TengMu Studio · 参数化节点设计系统</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<style>
+:root{
+  --bg:#eee8dc; --bg2:#e6dfd1; --panel:#fffdf8; --panel2:#faf6ee;
+  --ink:#2b251e; --muted:#7d6d59; --muted2:#a4947e;
+  --line:#e2d7c5; --line2:#efe7d8;
+  --acc:#9a5f2c; --acc2:#7d4a1f; --accS:#f3e7d6;
+  --deep:#3f5c4b; --warn:#b0741c; --bad:#a4392b;
+  --w1:#d5ac7b; --w2:#c08f59; --w3:#a97a45;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{
+  font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  background:
+    radial-gradient(1200px 600px at 15% -10%, #f7f2e8 0%, transparent 60%),
+    radial-gradient(900px 500px at 100% 0%, #f2ead9 0%, transparent 55%),
+    var(--bg);
+  color:var(--ink); font-size:14px; -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4,.serif{font-family:"Noto Serif SC","Songti SC",serif}
+button{font-family:inherit;cursor:pointer}
+input,select{font-family:inherit}
+::-webkit-scrollbar{width:9px;height:9px}
+::-webkit-scrollbar-thumb{background:#cfc2ac;border-radius:6px;border:2px solid transparent;background-clip:content-box}
+::-webkit-scrollbar-thumb:hover{background:#b8a98f;background-clip:content-box}
+::-webkit-scrollbar-track{background:transparent}
+
+/* ================= 顶栏 ================= */
+.top{
+  position:sticky;top:0;z-index:50;
+  display:flex;align-items:center;gap:22px;
+  padding:10px 20px;height:60px;
+  background:rgba(255,253,248,.9);
+  backdrop-filter:blur(14px) saturate(1.2);
+  border-bottom:1px solid var(--line);
+}
+.brand{display:flex;align-items:center;gap:10px;flex:0 0 auto}
+.brand .mark{
+  width:34px;height:34px;border-radius:9px;display:grid;place-items:center;
+  background:linear-gradient(150deg,var(--acc),var(--acc2));color:#fff;
+  font-family:"Noto Serif SC",serif;font-size:19px;font-weight:700;
+  box-shadow:0 2px 8px rgba(122,71,32,.28);
+}
+.brand b{display:block;font-family:"Noto Serif SC",serif;font-size:16.5px;letter-spacing:1.5px;line-height:1.15}
+.brand span{display:block;font-size:10.5px;color:var(--muted2);letter-spacing:1.6px;text-transform:uppercase;margin-top:2px}
+.nav{display:flex;gap:2px;background:var(--panel2);border:1px solid var(--line);border-radius:11px;padding:3px}
+.nav button{
+  border:0;background:transparent;padding:7px 15px;border-radius:8px;
+  font-size:13.5px;color:var(--muted);letter-spacing:.6px;transition:.16s;
+}
+.nav button:hover{color:var(--ink)}
+.nav button.on{background:var(--panel);color:var(--acc2);font-weight:600;box-shadow:0 1px 4px rgba(90,60,30,.1)}
+.topact{margin-left:auto;display:flex;align-items:center;gap:9px}
+.chip{
+  display:inline-flex;align-items:center;gap:6px;font-size:12px;
+  padding:5px 11px;border-radius:20px;border:1px solid var(--line);
+  background:var(--panel2);color:var(--muted);
+}
+.chip i{width:6px;height:6px;border-radius:50%;background:var(--deep);box-shadow:0 0 0 3px rgba(63,92,75,.12)}
+.chip[data-lv="warn"]{color:#8a5a12;border-color:#e8d3ae;background:#fdf4e5}
+.chip[data-lv="warn"] i{background:var(--warn);box-shadow:0 0 0 3px rgba(176,116,28,.14)}
+.chip[data-lv="bad"]{color:#8d2f22;border-color:#e8c7c0;background:#fdf0ee}
+.chip[data-lv="bad"] i{background:var(--bad);box-shadow:0 0 0 3px rgba(164,57,43,.14)}
+.btn{
+  border:1px solid var(--line);background:var(--panel);color:var(--ink);
+  padding:7px 14px;border-radius:9px;font-size:13px;transition:.16s;white-space:nowrap;
+}
+.btn:hover{border-color:#cbb99e;background:#fff}
+.btn.primary{background:linear-gradient(155deg,var(--acc),var(--acc2));color:#fff;border-color:transparent;box-shadow:0 2px 8px rgba(122,71,32,.22)}
+.btn.primary:hover{filter:brightness(1.06)}
+.btn.sm{padding:5px 10px;font-size:12px;border-radius:7px}
+.btn.ghost{background:transparent}
+
+/* ================= 只读条 ================= */
+.robar{
+  display:flex;align-items:center;gap:12px;
+  padding:8px 22px;background:#fdf4e5;border-bottom:1px solid #ecdcbf;
+  font-size:12.5px;color:#7f5a1c;
+}
+.robar b{font-weight:600}
+.robar button{margin-left:auto}
+
+/* ================= 布局 ================= */
+.shell{
+  display:grid;grid-template-columns:298px minmax(0,1fr) 330px;
+  gap:14px;padding:14px 18px 26px;max-width:1760px;margin:0 auto;align-items:start;
+}
+.rail{display:flex;flex-direction:column;gap:12px;position:sticky;top:72px;max-height:calc(100vh - 88px);overflow-y:auto;padding-right:2px}
+.main{min-width:0}
+.card{
+  background:var(--panel);border:1px solid var(--line);border-radius:14px;
+  padding:14px;box-shadow:0 1px 2px rgba(80,55,25,.04),0 8px 22px -18px rgba(80,55,25,.5);
+}
+.card.pad0{padding:0;overflow:hidden}
+.gh{
+  display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;
+  color:var(--acc2);letter-spacing:.8px;margin-bottom:11px;
+}
+.gh::before{content:"";width:3px;height:12px;border-radius:2px;background:linear-gradient(var(--acc),var(--acc2))}
+.gh .right{margin-left:auto;display:flex;gap:6px;align-items:center}
+
+/* ================= 参数控件 ================= */
+.jointSeg{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:4px}
+.jointSeg button{
+  border:1px solid var(--line);background:var(--panel2);border-radius:10px;
+  padding:8px 8px 7px;text-align:left;transition:.15s;color:var(--muted);
+}
+.jointSeg button b{display:block;font-size:13px;color:var(--ink);font-weight:600;letter-spacing:.5px}
+.jointSeg button span{display:block;font-size:10.5px;color:var(--muted2);margin-top:2px;letter-spacing:.4px}
+.jointSeg button.on{background:var(--accS);border-color:#dcc09a}
+.jointSeg button.on b{color:var(--acc2)}
+.jointSeg button:hover{border-color:#d8c4a6}
+
+.rrow{margin:0 0 11px;transition:opacity .2s}
+.rrow.hide{display:none}
+.rl{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:5px}
+.rn{font-size:12.5px;color:var(--ink);letter-spacing:.3px}
+.rn em{font-style:normal;color:var(--muted2);font-size:10.5px;margin-left:4px;letter-spacing:.2px}
+.rv{display:flex;align-items:center;gap:3px;font-variant-numeric:tabular-nums}
+.rv input{
+  width:52px;border:1px solid var(--line);background:#fff;border-radius:6px;
+  padding:2px 4px;font-size:12.5px;text-align:right;color:var(--acc2);font-weight:600;
+  -moz-appearance:textfield;
+}
+.rv input::-webkit-outer-spin-button,.rv input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.rv input:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px rgba(154,95,44,.1)}
+.rv u{text-decoration:none;font-size:10px;color:var(--muted2)}
+input[type=range]{
+  -webkit-appearance:none;appearance:none;width:100%;height:16px;background:transparent;display:block;
+}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:var(--line2)}
+input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none;width:13px;height:13px;border-radius:50%;
+  background:#fff;border:2px solid var(--acc);margin-top:-4.5px;
+  box-shadow:0 1px 3px rgba(90,60,30,.25);transition:transform .12s;
+}
+input[type=range]:active::-webkit-slider-thumb{transform:scale(1.18)}
+input[type=range]::-moz-range-track{height:4px;border-radius:2px;background:var(--line2)}
+input[type=range]::-moz-range-thumb{width:11px;height:11px;border-radius:50%;background:#fff;border:2px solid var(--acc)}
+input[type=range]:disabled{opacity:.35}
+.rrow.focus{animation:blink 1.1s ease-out}
+@keyframes blink{0%{background:#fdeccd;box-shadow:0 0 0 6px #fdeccd}100%{background:transparent;box-shadow:none}}
+
+.note{
+  font-size:11.5px;line-height:1.65;color:var(--muted);background:var(--panel2);
+  border-radius:9px;padding:8px 10px;border:1px solid var(--line2);
+}
+.note b{color:var(--acc2);font-weight:600;font-variant-numeric:tabular-nums}
+.note.dark{background:#f7efe2;border-color:#e8d8bd}
+
+.seg{display:flex;gap:2px;background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:2px}
+.seg button{border:0;background:transparent;font-size:12px;padding:5px 10px;border-radius:7px;color:var(--muted)}
+.seg button.on{background:#fff;color:var(--acc2);font-weight:600;box-shadow:0 1px 3px rgba(90,60,30,.12)}
+
+.presets{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.presets button{
+  border:1px solid var(--line);background:var(--panel2);border-radius:9px;padding:7px 8px;
+  text-align:left;font-size:12px;color:var(--ink);transition:.15s;line-height:1.35;
+}
+.presets button span{display:block;font-size:10px;color:var(--muted2);margin-top:1px}
+.presets button:hover{border-color:#d8c4a6;background:#fff}
+.presets button.on{background:var(--accS);border-color:#dcc09a;color:var(--acc2)}
+
+/* ================= 视口 ================= */
+.viewportCard{display:flex;flex-direction:column;gap:0;padding:0;overflow:hidden}
+.vbar{
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  padding:9px 12px;border-bottom:1px solid var(--line2);background:linear-gradient(#fffdf8,#fdfaf3);
+}
+.vbar .toggles{display:flex;gap:12px;align-items:center;margin-left:2px}
+.tg{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--muted);cursor:pointer;user-select:none}
+.tg input{
+  -webkit-appearance:none;appearance:none;width:28px;height:16px;border-radius:9px;background:#ddd2bf;
+  position:relative;transition:.18s;flex:0 0 auto;
+}
+.tg input::after{
+  content:"";position:absolute;top:2px;left:2px;width:12px;height:12px;border-radius:50%;background:#fff;
+  transition:.18s;box-shadow:0 1px 2px rgba(0,0,0,.2);
+}
+.tg input:checked{background:var(--acc)}
+.tg input:checked::after{transform:translateX(12px)}
+.tg span{white-space:nowrap}
+.zoomer{margin-left:auto;display:flex;align-items:center;gap:4px}
+.zoomer button{
+  width:26px;height:26px;border-radius:7px;border:1px solid var(--line);background:var(--panel);
+  line-height:1;font-size:14px;color:var(--muted);
+}
+.zoomer button:hover{color:var(--acc2);border-color:#d8c4a6}
+
+.canvasWrap{position:relative;background:
+  radial-gradient(120% 90% at 50% 0%, #fffdf9 0%, #f7f1e6 55%, #efe6d6 100%);
+  height:clamp(430px,58vh,700px);
+}
+#scene{width:100%;height:100%;display:block;cursor:grab;touch-action:none}
+#scene.grabbing{cursor:grabbing}
+#scene.pick{cursor:pointer}
+.hudTL{position:absolute;top:12px;left:14px;pointer-events:none}
+.hudTitle{font-family:"Noto Serif SC",serif;font-size:16px;font-weight:600;color:var(--acc2);letter-spacing:1px}
+.hudSub{font-size:11.5px;color:var(--muted);margin-top:3px;font-variant-numeric:tabular-nums}
+.hudBL{position:absolute;bottom:12px;left:14px;display:flex;gap:12px;font-size:11px;color:var(--muted)}
+.hudBL span{display:inline-flex;align-items:center;gap:5px}
+.hudBL i{width:9px;height:9px;border-radius:2px;display:inline-block}
+.hudBR{position:absolute;bottom:12px;right:14px;font-size:11px;color:var(--muted2);letter-spacing:.3px;pointer-events:none}
+.hudTR{
+  position:absolute;top:12px;right:12px;min-width:150px;max-width:210px;
+  background:rgba(255,253,248,.94);border:1px solid var(--line);border-radius:10px;
+  padding:9px 11px;font-size:11.5px;line-height:1.65;box-shadow:0 6px 18px -10px rgba(80,55,25,.5);
+}
+.hudTR b{display:block;font-size:12.5px;color:var(--acc2);margin-bottom:3px;font-weight:600}
+.hudTR .kv{display:flex;justify-content:space-between;gap:8px;color:var(--muted)}
+.hudTR .kv u{text-decoration:none;color:var(--ink);font-variant-numeric:tabular-nums}
+.strip{
+  display:grid;grid-template-columns:repeat(5,1fr);gap:0;
+  border-top:1px solid var(--line2);background:linear-gradient(#fdfaf3,#fffdf8);
+}
+.strip div{padding:9px 12px;border-right:1px solid var(--line2)}
+.strip div:last-child{border-right:0}
+.strip span{display:block;font-size:10.5px;color:var(--muted2);letter-spacing:.6px}
+.strip b{display:block;font-size:14px;color:var(--acc2);font-weight:600;font-variant-numeric:tabular-nums;margin-top:2px}
+.strip b u{text-decoration:none;font-size:10.5px;color:var(--muted);font-weight:400;margin-left:2px}
+
+/* ================= 指标 / 检查 ================= */
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line2);border:1px solid var(--line2);border-radius:10px;overflow:hidden}
+.metrics div{background:var(--panel);padding:9px 10px}
+.metrics span{display:block;font-size:10.5px;color:var(--muted2);letter-spacing:.4px}
+.metrics b{display:block;font-size:15px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums;margin-top:1px}
+.metrics b u{text-decoration:none;font-size:10px;color:var(--muted2);font-weight:400;margin-left:1px}
+
+.checks{display:flex;flex-direction:column;gap:1px}
+.chk{
+  display:flex;align-items:flex-start;gap:8px;padding:7px 6px;border-radius:7px;
+  font-size:12px;line-height:1.45;cursor:pointer;transition:.13s;
+}
+.chk:hover{background:var(--panel2)}
+.chk i{width:7px;height:7px;border-radius:50%;flex:0 0 auto;margin-top:5px;background:var(--deep)}
+.chk[data-lv="warn"] i{background:var(--warn)}
+.chk[data-lv="bad"] i{background:var(--bad)}
+.chk .ct{flex:1;min-width:0}
+.chk .cn{color:var(--ink)}
+.chk .cv{color:var(--muted2);font-variant-numeric:tabular-nums;margin-left:4px;font-size:11px}
+.chk[data-lv="bad"] .cn{color:#8d2f22}
+.chk[data-lv="warn"] .cn{color:#8a5a12}
+
+/* ================= 表格 ================= */
+table{width:100%;border-collapse:collapse;font-size:12px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line2)}
+th{font-weight:500;color:var(--muted);font-size:11px;letter-spacing:.5px;background:var(--panel2)}
+td.num,th.num{text-align:right}
+tr:last-child td{border-bottom:0}
+tfoot td{background:var(--panel2);font-weight:600;color:var(--acc2)}
+
+/* ================= 工艺 / 档案 ================= */
+.craftGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.span2{grid-column:span 2}
+.pane{display:flex;flex-direction:column;gap:12px}
+.pane[hidden]{display:none}
+
+.chain{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px}
+.node{display:flex;align-items:center;gap:9px;padding:7px 8px;border-radius:8px;transition:.13s}
+.node:hover{background:var(--panel2)}
+.node .idx{
+  width:19px;height:19px;border-radius:6px;background:var(--panel2);border:1px solid var(--line);
+  display:grid;place-items:center;font-size:10px;color:var(--muted);flex:0 0 auto;
+}
+.node.on .idx{background:var(--accS);border-color:#dcc09a;color:var(--acc2);font-weight:600}
+.node .nm{font-size:12.5px;flex:1}
+.node .tm{font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.node input[type=checkbox]{accent-color:var(--acc);width:14px;height:14px}
+
+.lgd{display:flex;align-items:center;gap:6px;font-size:10.5px;color:var(--muted2);margin-top:12px;flex-wrap:wrap}
+.lgd i{width:9px;height:9px;border-radius:2px;display:inline-block;margin:0 2px 0 8px}
+.barrow{margin-bottom:9px}
+.barrow .bl{display:flex;justify-content:space-between;font-size:10.5px;color:var(--muted2);margin-bottom:4px}
+.barrow .bl u{text-decoration:none;color:var(--muted3)}
+.bar{display:flex;height:15px;border-radius:4px;overflow:hidden;background:#efe7d8;border:1px solid var(--line2)}
+.bar>div{border-right:1px solid rgba(255,255,255,.55)}
+.barrow .bv{font-size:10px;color:var(--muted3);margin-top:3px}
+.costbar{display:flex;height:14px;border-radius:4px;overflow:hidden;border:1px solid var(--line2);background:#efe7d8}
+.costlist{display:flex;gap:16px;margin-top:10px;font-size:11.5px;color:var(--muted)}
+.costlist>div{display:flex;align-items:center;gap:5px}
+.costlist i{width:9px;height:9px;border-radius:2px}
+.costlist b{color:var(--ink);font-weight:600}
+.costlist u{text-decoration:none;color:var(--muted3);font-size:10.5px}
+.costtot{margin-top:10px;padding-top:9px;border-top:1px dashed var(--line);font-size:11.5px;color:var(--muted);display:flex;justify-content:space-between;align-items:baseline}
+.costtot b{font-size:16px;color:var(--acc2);font-family:var(--num)}
+.costtot u{text-decoration:none;font-size:10.5px;color:var(--muted3)}
+.tplGrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tpl{
+  border:1px solid var(--line);border-radius:10px;padding:9px 10px;background:var(--panel2);
+  transition:.15s;cursor:pointer;display:flex;flex-direction:column;gap:2px;min-height:92px;
+}
+.tpl:hover{border-color:#d8c4a6;background:#fff;transform:translateY(-1px)}
+.tpl b{display:block;font-size:12.5px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tpl span{display:block;font-size:10.5px;color:var(--muted2);line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tpl em{font-style:normal;font-size:10px;color:var(--acc);margin-top:auto;letter-spacing:.5px}
+
+.list{display:flex;flex-direction:column;gap:6px;max-height:230px;overflow-y:auto}
+.li{
+  display:flex;align-items:center;gap:9px;padding:8px 9px;border:1px solid var(--line2);
+  border-radius:9px;background:var(--panel2);font-size:12px;
+}
+.li .grow{flex:1;min-width:0}
+.li b{display:block;font-weight:500;font-size:12px;color:var(--ink)}
+.li span{display:block;font-size:10.5px;color:var(--muted2);margin-top:1px;font-variant-numeric:tabular-nums}
+.li .acts{display:flex;gap:4px}
+.li .acts button{border:1px solid var(--line);background:#fff;border-radius:6px;font-size:10.5px;padding:3px 7px;color:var(--muted)}
+.li .acts button:hover{color:var(--acc2);border-color:#d8c4a6}
+.empty{font-size:12px;color:var(--muted2);padding:12px 4px;text-align:center;line-height:1.7}
+
+.btnrow{display:flex;flex-wrap:wrap;gap:7px}
+.btnrow .btn{flex:1;min-width:88px;text-align:center}
+
+.field{display:flex;align-items:center;gap:8px;margin-bottom:9px}
+.field label{font-size:12px;color:var(--muted);flex:0 0 auto;min-width:66px}
+.field select,.field input[type=text]{
+  flex:1;border:1px solid var(--line);border-radius:8px;padding:6px 8px;font-size:12.5px;background:#fff;color:var(--ink);
+}
+.field select:focus,.field input:focus{outline:none;border-color:var(--acc)}
+
+.comment{font-size:12px;line-height:1.6;padding:8px 10px;background:var(--panel2);border-radius:9px;border:1px solid var(--line2)}
+.comment .meta{font-size:10.5px;color:var(--muted2);margin-bottom:3px;display:flex;gap:8px}
+.comment .meta b{color:var(--acc);font-weight:500}
+.addbox{display:flex;gap:6px;margin-top:9px}
+.addbox input{flex:1;border:1px solid var(--line);border-radius:8px;padding:7px 9px;font-size:12px}
+.addbox input:focus{outline:none;border-color:var(--acc)}
+
+.selftest{font-size:12px;line-height:1.9}
+.selftest .row{display:flex;gap:8px;align-items:center}
+.selftest .row i{width:6px;height:6px;border-radius:50%;background:var(--deep)}
+.selftest .row[data-ok="0"] i{background:var(--bad)}
+.selftest .row span{color:var(--muted);margin-left:auto;font-variant-numeric:tabular-nums}
+
+.explain h3{font-size:14px;color:var(--acc2);margin-bottom:9px;letter-spacing:.5px}
+.explain p{font-size:12.5px;line-height:1.85;color:var(--ink);margin-bottom:8px}
+.explain .formula{
+  font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;line-height:1.8;
+  background:var(--panel2);border:1px solid var(--line2);border-left:3px solid var(--acc);
+  border-radius:0 8px 8px 0;padding:8px 11px;color:var(--acc2);margin:8px 0;
+}
+.explain table{margin-top:8px}
+.explain td,.explain th{font-size:11.5px}
+.tagx{display:inline-block;font-size:10px;padding:1px 6px;border-radius:4px;background:var(--accS);color:var(--acc2);margin-left:6px;letter-spacing:.4px;vertical-align:1px}
+
+.foot{text-align:center;color:var(--muted2);font-size:11.5px;padding:8px 20px 30px;letter-spacing:.5px}
+.toast{
+  position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);z-index:99;
+  background:rgba(43,37,30,.94);color:#fff;font-size:12.5px;padding:9px 16px;border-radius:10px;
+  opacity:0;pointer-events:none;transition:.25s;letter-spacing:.4px;
+}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* ================= 图样卡 ================= */
+.drawCard{border:1px solid var(--line2);border-radius:11px;background:linear-gradient(#fdfaf3,#fffdf8);padding:8px 8px 2px;overflow:hidden}
+.drawCard h4{font-size:11.5px;font-weight:500;color:var(--muted);margin:0 0 2px 3px;letter-spacing:.4px}
+.drawCard svg{width:100%;height:auto;display:block}
+input[type=range]{background-size:100% 4px!important;background-repeat:no-repeat!important;background-position:center!important;border-radius:2px}
+input[type=range]::-webkit-slider-runnable-track{background:transparent!important}
+input[type=range]::-moz-range-track{background:transparent!important}
+
+@media (max-width:820px){
+  .top{flex-wrap:wrap;gap:8px;padding:10px 12px;position:static;height:auto;min-height:56px}
+  .hudBR{display:none}
+  .legend{bottom:58px}
+  .brand span{display:none}
+  .nav{order:3;width:100%;overflow-x:auto;justify-content:flex-start}
+  .nav button{padding:9px 14px;white-space:nowrap;flex:0 0 auto}
+  .topact{margin-left:auto}
+  .shell{grid-template-columns:minmax(0,1fr)!important;padding:12px;gap:12px}
+  #railLeft{position:static;max-height:none;order:2;display:grid;grid-template-columns:1fr;gap:10px}
+  .main{order:1}
+  #railRight{grid-column:span 1!important;grid-template-columns:1fr!important;order:3}
+  .viewportCard .vbar{flex-wrap:wrap;gap:8px}
+  .canvasWrap{height:320px}
+  .viewportCard .hud{left:14px;top:60px}
+  .viewportCard .hud h3{font-size:15px}
+  .strip{grid-template-columns:1fr 1fr!important}
+  .strip>div:nth-child(n+3){display:none}
+  .draftGrid,.craftGrid{grid-template-columns:1fr!important}
+  .chain{grid-template-columns:1fr}
+  .formulaBox,.formulaGrid{grid-template-columns:1fr!important}
+  .foot{padding:16px 12px;font-size:10.5px}
+  .tableWrap,table{font-size:11px}
+  .seg button{padding:6px 9px}
+}
+@media (max-width:1500px){
+  .shell{grid-template-columns:280px minmax(0,1fr) 310px}
+}
+@media (max-width:1280px){
+  .shell{grid-template-columns:264px minmax(0,1fr)}
+  #railRight{grid-column:span 2;position:static;max-height:none;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .craftGrid{grid-template-columns:1fr}
+  .span2{grid-column:span 1}
+}
+/* ================= 智能设计页 ================= */
+.aiForm{margin-bottom:12px}
+.aiTextRow{align-items:flex-start}
+.aiTextRow label{padding-top:6px}
+.aiTextRow textarea{
+  flex:1;border:1px solid var(--line);border-radius:9px;padding:8px 10px;font-size:12.5px;
+  line-height:1.7;background:#fff;color:var(--ink);resize:vertical;font-family:inherit;
+}
+.aiTextRow textarea:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px rgba(154,95,44,.1)}
+.aiGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 14px}
+.aiGrid .field{margin-bottom:0;min-width:0}
+.craftGrid>.card{min-width:0}
+.aiGrid .field label{min-width:74px}
+.aiGrid .field input,.aiGrid .field select{
+  flex:1;border:1px solid var(--line);border-radius:8px;padding:5px 8px;font-size:12.5px;
+  background:#fff;color:var(--ink);min-width:0;
+}
+.aiGrid .field u{text-decoration:none;font-size:10px;color:var(--muted2);flex:0 0 auto}
+.aiGrid .field input:focus,.aiGrid .field select:focus{outline:none;border-color:var(--acc)}
+
+.agentFlow{display:flex;flex-direction:column;gap:6px;margin:12px 0}
+.ag{
+  border:1px solid var(--line);border-radius:11px;background:var(--panel2);
+  padding:8px 11px;display:grid;grid-template-columns:26px 132px minmax(0,1fr);
+  gap:2px 10px;align-items:center;opacity:.55;transition:.22s;
+}
+.ag.done{opacity:1;border-color:#dcc09a;background:var(--accS)}
+.ag.run{opacity:1;border-color:var(--acc);box-shadow:0 0 0 3px rgba(154,95,44,.12)}
+.agid{
+  width:26px;height:26px;border-radius:8px;grid-row:1 / span 2;display:grid;place-items:center;
+  font-size:11px;font-weight:700;color:var(--muted);background:#fff;border:1px solid var(--line);
+}
+.ag.done .agid,.ag.run .agid{color:#fff;background:linear-gradient(150deg,var(--acc),var(--acc2));border-color:transparent}
+.agname{font-size:12px;color:var(--ink);font-weight:600}
+.agrole{font-size:11.5px;color:var(--muted);line-height:1.5}
+.agio{grid-column:2 / span 2;font-size:10.5px;color:var(--muted2);line-height:1.5}
+.tblWrap{overflow-x:auto}
+
+.agentLog{max-height:210px;overflow-y:auto;display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+.lg{border:1px solid var(--line2);border-radius:9px;background:var(--panel2);padding:7px 9px}
+.lgh{font-size:11.5px;color:var(--acc2);display:flex;align-items:center;gap:6px}
+.lgh b{background:var(--accS);border-radius:5px;padding:0 5px;font-size:10.5px}
+.lgh span{margin-left:auto;color:var(--muted2);font-size:10.5px;font-variant-numeric:tabular-nums}
+.lg pre{
+  margin:5px 0 0;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10.5px;line-height:1.6;
+  color:var(--muted);white-space:pre-wrap;word-break:break-all;max-height:120px;overflow-y:auto;
+}
+
+.rec{border:1px solid #dcc09a;border-radius:12px;background:linear-gradient(#fffdf8,#fdf6ea);padding:12px}
+.recH{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.recH b{font-size:13px;color:var(--ink);font-weight:600}
+.recM{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--line2);border:1px solid var(--line2);border-radius:10px;overflow:hidden}
+.recM div{background:#fff;padding:8px 10px}
+.recM span{display:block;font-size:10.5px;color:var(--muted2)}
+.recM b{display:block;font-size:15px;color:var(--acc2);font-weight:600;font-variant-numeric:tabular-nums;margin-top:1px}
+.recM b u{text-decoration:none;font-size:10px;color:var(--muted);font-weight:400;margin-left:2px}
+.recB{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:11px}
+.recB h4{font-size:11.5px;color:var(--acc2);margin-bottom:5px;font-weight:600}
+.recB ul{margin:0;padding-left:16px}
+.recB li{font-size:11.5px;line-height:1.75;color:var(--muted)}
+.alt{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:11px;padding-top:10px;border-top:1px dashed var(--line)}
+.alt span{font-size:11px;color:var(--muted2)}
+
+.ahpRow{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-bottom:8px}
+.ahpItem{display:flex;flex-direction:column;gap:4px}
+.ahpItem span{font-size:10.5px;color:var(--muted2)}
+.ahpItem select{border:1px solid var(--line);border-radius:8px;padding:4px 8px;font-size:12px;background:#fff;color:var(--ink)}
+.ahpPresets{display:flex;gap:6px;margin-left:auto}
+.ahpOut{font-size:11.5px;color:var(--muted);background:var(--panel2);border:1px solid var(--line2);border-radius:9px;padding:8px 10px;margin-bottom:11px}
+.ahpOut b{color:var(--acc2);font-variant-numeric:tabular-nums}
+.ahpOut span{display:block;margin-top:3px;font-size:10.5px;color:var(--muted2);font-variant-numeric:tabular-nums}
+.paretoWrap{border:1px solid var(--line2);border-radius:11px;background:linear-gradient(#fdfaf3,#fffdf8);padding:6px;margin-bottom:11px}
+#paretoCanvas{width:100%;height:300px;display:block;cursor:pointer}
+
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="brand">
+    <div class="mark">榫</div>
+    <div><b>榫卯智构</b><span>TengMu Studio · V3.0</span></div>
+  </div>
+  <nav class="nav" id="nav">
+    <button data-tab="design" class="on">设计工坊</button>
+    <button data-tab="draft">图样</button>
+    <button data-tab="craft">工艺</button>
+    <button data-tab="archive">档案</button>
+    <button data-tab="ai">智能设计</button>
+  </nav>
+  <div class="topact">
+    <span class="chip" id="statusChip"><i></i><span id="statusTxt">参数合法</span></span>
+    <button class="btn sm ghost" id="btnSelfTest">自检</button>
+    <button class="btn sm primary" id="btnExportGo">导出</button>
+  </div>
+</header>
+
+<div class="robar" id="readonlyBar" hidden>
+  <span>👁 只读分享视图：参数已随链接锁定，修改请点右侧「另存为我的方案」。</span>
+  <button class="btn sm" id="btnExitRo">退出只读</button>
+</div>
+
+<main class="shell">
+  <!-- ========== 左栏：参数 ========== -->
+  <aside class="rail" id="railLeft"></aside>
+
+  <!-- ========== 中栏：视图 ========== -->
+  <section class="main">
+    <!-- 设计工坊 -->
+    <div class="pane" id="pane-design">
+      <div class="card viewportCard">
+        <div class="vbar">
+          <div class="seg" id="viewSeg">
+            <button data-view="iso" class="on">轴测</button>
+            <button data-view="front">正视</button>
+            <button data-view="top">俯视</button>
+            <button data-view="left">侧视</button>
+          </div>
+          <div class="toggles">
+            <label class="tg"><input type="checkbox" id="tgExplode"><span>分解</span></label>
+            <label class="tg"><input type="checkbox" id="tgLabels"><span>标注</span></label>
+            <label class="tg"><input type="checkbox" id="tgGrid" checked><span>网格</span></label>
+            <label class="tg"><input type="checkbox" id="tgSpin"><span>旋转</span></label>
+          </div>
+          <div class="zoomer">
+            <button id="btnZoomOut" title="缩小">−</button>
+            <button id="btnZoomIn" title="放大">+</button>
+            <button id="btnReset" title="复位">⟲</button>
+          </div>
+        </div>
+        <div class="canvasWrap">
+          <canvas id="scene"></canvas>
+          <div class="hudTL">
+            <div class="hudTitle" id="hudTitle">直榫</div>
+            <div class="hudSub" id="hudSub"></div>
+          </div>
+          <div class="hudTR" id="selCard" hidden></div>
+          <div class="hudBL">
+            <span><i style="background:#d5ac7b"></i>榫材（横枨）</span>
+            <span><i style="background:#b98a55"></i>卯材（立柱）</span>
+          </div>
+          <div class="hudBR">拖动旋转 · 滚轮缩放 · 点击构件查看</div>
+        </div>
+        <div class="strip" id="strip"></div>
+      </div>
+
+      <div class="card explain">
+        <h3>节点是怎么算出来的</h3>
+        <p>本系统把一件榫卯节点拆成「参数 → 几何 → 校核 → 备料」四步。所有尺寸由下列算式在本地重算，同一组参数在任何机器上得到同一结果，不依赖服务端。</p>
+        <div class="formula" id="formulaBox"></div>
+        <p style="color:var(--muted);font-size:12px">拖动左侧任一参数，三维视图、图样、校核与备料会同时刷新；数值越界会收敛到合法区间并在顶部提示，不做静默截断。</p>
+      </div>
+    </div>
+
+    <!-- 图样 -->
+    <div class="pane" id="pane-draft" hidden>
+      <div class="card">
+        <div class="gh">三视图与配合详图
+          <div class="right">
+            <button class="btn sm" id="btnSvgOut">导出 SVG</button>
+            <button class="btn sm" id="btnPngOut">导出 PNG</button>
+          </div>
+        </div>
+        <div id="draftBox" style="display:grid;grid-template-columns:1fr 1fr;gap:10px"></div>
+      </div>
+      <div class="card explain">
+        <h3>图样说明</h3>
+        <p>主视图沿卯材宽度方向看，反映榫头插入深度与出榫；俯视图反映榫宽与配合间隙；左视图为卯材端面，榫眼四周留边是防劈裂的关键。详图把榫头与榫眼壁的间隙 <b>c</b> 放大 6 倍绘制。</p>
+        <p style="color:var(--muted);font-size:12px">图样按 1:1 比例换算到 SVG 用户单位，导出矢量文件可直接进 CAD 或印成 1:1 大样。</p>
+      </div>
+    </div>
+
+    <!-- 工艺 -->
+    <div class="pane" id="pane-craft" hidden>
+      <div class="craftGrid">
+        <div class="card span2">
+          <div class="gh">备料清单
+            <div class="right"><button class="btn sm" id="btnBomCsv">导出 CSV</button></div>
+          </div>
+          <div id="bomBox"></div>
+        </div>
+        <div class="card">
+          <div class="gh">下料排样 <span style="font-size:10.5px;color:var(--muted2);font-weight:400">原料 2000 mm</span></div>
+          <div id="layoutBox"></div>
+        </div>
+        <div class="card">
+          <div class="gh">成本构成 <span style="font-size:10.5px;color:var(--muted2);font-weight:400">单节点</span></div>
+          <div id="costBox"></div>
+        </div>
+        <div class="card span2">
+          <div class="gh">工序卡
+            <div class="right"><button class="btn sm" id="btnChainCsv">导出 CSV</button></div>
+          </div>
+          <div id="chainBox"></div>
+        </div>
+        <div class="card span2">
+          <div class="gh">辅料、刀具与工艺提示</div>
+          <div id="auxBox"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 档案 -->
+    <div class="pane" id="pane-archive" hidden>
+      <div class="craftGrid">
+        <div class="card">
+          <div class="gh">模板库</div>
+          <div class="tplGrid" id="tplList"></div>
+        </div>
+        <div class="card">
+          <div class="gh">配方库
+            <div class="right">
+              <button class="btn sm" id="btnSaveRecipe">存为配方</button>
+              <button class="btn sm" id="btnImportRecipe">导入</button>
+            </div>
+          </div>
+          <div class="list" id="recipeList"></div>
+        </div>
+        <div class="card">
+          <div class="gh">版本快照
+            <div class="right"><button class="btn sm" id="btnSnap">记快照</button></div>
+          </div>
+          <div class="list" id="versionList"></div>
+          <div id="diffBox" style="margin-top:9px"></div>
+        </div>
+        <div class="card">
+          <div class="gh">评论 · 锚定参数</div>
+          <div class="list" id="commentList"></div>
+          <div class="addbox">
+            <select id="cmtAnchor" style="border:1px solid var(--line);border-radius:8px;font-size:11.5px;padding:0 6px;color:var(--muted)"></select>
+            <input id="cmtText" placeholder="写下你的意见…">
+            <button class="btn sm" id="btnAddComment">添加</button>
+          </div>
+        </div>
+        <div class="card span2">
+          <div class="gh">导出与项目</div>
+          <div class="btnrow" id="exportBox"></div>
+          <div class="note" style="margin-top:11px">导出均为本地生成：OBJ / STL 为当前三维模型（可直接进 Blender、Rhino、切片软件）；图样 SVG 为矢量大样；备料与工序 CSV 为 UTF-8 带 BOM，Excel 直接打开不乱码。</div>
+        </div>
+        <div class="card span2">
+          <div class="gh">系统自检
+            <div class="right"><button class="btn sm primary" id="btnRunTest">运行自检</button></div>
+          </div>
+          <div class="selftest" id="selftestBox"></div>
+        </div>
+      </div>
+    </div>
+    <!-- 智能设计 -->
+    <div class="pane" id="pane-ai" hidden>
+      <div class="craftGrid">
+        <div class="card span2">
+          <div class="gh">多智能体协同设计
+            <div class="right">
+              <button class="btn sm primary" id="btnRunAgents">运行协同设计</button>
+              <button class="btn sm" id="btnExportHandoff">导出交接记录</button>
+            </div>
+          </div>
+          <div class="aiForm">
+            <div class="field aiTextRow">
+              <label>需求描述</label>
+              <textarea id="aiText" rows="2">在 140×140 截面内做一个承重 1.2 kN 的横枨节点，希望成本尽量低，正面不见榫头。</textarea>
+            </div>
+            <div class="aiGrid">
+              <div class="field"><label>设计荷载 F</label><input type="number" id="aiF" min="100" max="8000" step="50"><u>N</u></div>
+              <div class="field"><label>截面上限 W</label><input type="number" id="aiW" min="60" max="200" step="5"><u>mm</u></div>
+              <div class="field"><label>截面上限 H</label><input type="number" id="aiH" min="60" max="200" step="5"><u>mm</u></div>
+              <div class="field"><label>成本上限</label><input type="number" id="aiCost" min="20" max="2000" step="10"><u>元</u></div>
+              <div class="field"><label>节点类型</label><select id="aiJoint"></select></div>
+              <div class="field"><label>材种</label><select id="aiMat"></select></div>
+              <div class="field"><label>种群规模</label><input type="number" id="aiPop" min="12" max="80" step="4"><u>个</u></div>
+              <div class="field"><label>进化代数</label><input type="number" id="aiGen" min="5" max="60" step="5"><u>代</u></div>
+              <div class="field"><label>随机种子</label><input type="number" id="aiSeed" step="1"><u>—</u></div>
+            </div>
+          </div>
+          <div class="agentFlow" id="agentFlow"></div>
+          <div class="agentLog" id="agentLog"></div>
+          <div id="agentResult"></div>
+        </div>
+
+        <div class="card span2">
+          <div class="gh">Pareto 多目标优选（NSGA-II + AHP）
+            <div class="right"><span class="tagx" id="paretoStat"></span></div>
+          </div>
+          <div id="ahpBox"></div>
+          <div class="paretoWrap"><canvas id="paretoCanvas"></canvas></div>
+          <div id="paretoTable"></div>
+        </div>
+
+        <div class="card span2 explain">
+          <h3>这一页用了课程里的哪些方法</h3>
+          <p><b>多目标优化。</b>承载力要越大越好，成本与工时要越小越好，三个目标互相冲突，不存在唯一最优解。系统用 NSGA-II（快速非支配排序 + 拥挤度距离 + 锦标赛选择 + 交叉变异）搜索出 Pareto 前沿，前沿上的每个解都是「不牺牲别的目标就再也提不高」的非支配解。</p>
+          <p><b>约束处理。</b>参数耦合约束（榫宽比、边距、肩宽、长细比、底隙等）由内核的 <code>clampFor</code> 与可制造性检查统一给出；不可行解按 Deb 的约束支配规则参与排序，可行解永远优先于不可行解。</p>
+          <p><b>多准则决策。</b>前沿解之间怎么取舍，用 AHP 判断矩阵（1–9 标度）求权重，并做一致性检验（CR&lt;0.1）。权重可以直接改，也可以用四个情景按钮一键切换。</p>
+          <p><b>多智能体协同。</b>五个智能体按「需求解析 → 参数生成 → 强度校核 → 工艺成本 → 综合评审」串行协作，智能体之间只通过交接文件传递结构化数据，不靠聊天记录。每条交接记录都可以导出成 JSON 归档。</p>
+          <p style="color:var(--muted);font-size:12px">同一个随机种子 + 同一组约束，在任何机器上跑出来的前沿完全一致，便于复现与评审。</p>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ========== 右栏：指标与检查 ========== -->
+  <aside class="rail" id="railRight">
+    <div class="card">
+      <div class="gh">实时指标</div>
+      <div class="metrics" id="metricGrid"></div>
+    </div>
+    <div class="card">
+      <div class="gh">可制造性检查 <span id="chkSum" style="margin-left:auto;font-size:10.5px;font-weight:400;color:var(--muted2)"></span></div>
+      <div class="checks" id="checkList"></div>
+    </div>
+    <div class="card">
+      <div class="gh">快捷</div>
+      <div class="btnrow" id="quickBox"></div>
+    </div>
+  </aside>
+</main>
+
+<footer class="foot">榫卯智构 TengMu Studio V3.0 · 单文件离线可运行 · 原生 JavaScript + Canvas + SVG，无第三方依赖 · 内置 NSGA-II 多目标优化与五智能体协同流水线</footer>
+<div class="toast" id="toast"></div>
+<input type="file" id="filePick" accept=".json" hidden>
+
+<script>
+"use strict";
+/* ============================================================
+   0. 数据层：节点类型 / 材料 / 参数定义 / 模板
+   ============================================================ */
+const JOINTS = {
+  straight:{ name:"直榫", tag:"盲榫 · 平肩", desc:"最常用的半榫，榫头不穿透卯材，正面不见榫头。",
+             mode:"blind", keys:["L"] },
+  through:{ name:"透榫", tag:"穿榫 · 可加楔", desc:"榫头穿透卯材，出榫段可加木楔锁紧，抗拔最强。",
+             mode:"through", keys:["p"] },
+  dovetail:{ name:"燕尾榫", tag:"斜颈 · 抗拉拔", desc:"榫头端部斜向外张，形成机械锁定，箱角与抽屉常用。",
+             mode:"blind", keys:["L","alpha"], dovetail:true },
+  mitre:{ name:"格肩榫", tag:"45° 割角肩", desc:"榫肩做 45° 割角，转角处外观连续，多用于腿足与横枨。",
+             mode:"blind", keys:["L"], mitre:true }
+};
+
+const MATS = [
+  {id:"pine",  name:"樟子松",     density:500, price:18,  shear:1.8, bear:2.4, mc:10, note:"软木，易加工，适合打样"},
+  {id:"fir",   name:"杉木",       density:380, price:14,  shear:1.5, bear:2.0, mc:11, note:"轻软，尺寸稳定，宜做衬板"},
+  {id:"elm",   name:"榆木",       density:640, price:26,  shear:2.4, bear:3.2, mc:10, note:"纹理粗犷，韧性好，北方家具常用"},
+  {id:"ash",   name:"水曲柳",     density:700, price:32,  shear:2.6, bear:3.4, mc:9,  note:"硬度高，榫卯耐磨，宜做受力件"},
+  {id:"oak",   name:"白栎（橡木）",density:760, price:48,  shear:3.0, bear:3.8, mc:9,  note:"强度高，易劈裂，需控制边距"},
+  {id:"rose",  name:"缅甸花梨",   density:880, price:120, shear:3.4, bear:4.2, mc:8,  note:"硬重，纹理细，宜精细加工"},
+  {id:"bamboo",name:"竹集成材",   density:780, price:40,  shear:3.2, bear:4.0, mc:9,  note:"纵向强度高，横向需防开裂"}
+];
+
+const PDEF = [
+  {k:"HB", n:"卯材高",      u:"mm", min:300, max:900, step:10, g:"base"},
+  {k:"DB", n:"卯材厚",      u:"mm", min:40,  max:120, step:1,  g:"base"},
+  {k:"LA", n:"榫材肩长",    u:"mm", min:80,  max:400, step:5,  g:"base"},
+  {k:"W",  n:"截面宽 W",    u:"mm", min:60,  max:200, step:1,  g:"section"},
+  {k:"H",  n:"截面高 H",    u:"mm", min:60,  max:200, step:1,  g:"section"},
+  {k:"Tw", n:"榫宽 Tw",     u:"mm", min:14,  max:140, step:1,  g:"tenon"},
+  {k:"Th", n:"榫厚 Th",     u:"mm", min:14,  max:140, step:1,  g:"tenon"},
+  {k:"L",  n:"榫长 L",      u:"mm", min:20,  max:116, step:1,  g:"tenon", when:j=>j.mode!=="through"},
+  {k:"p",  n:"出榫量 p",    u:"mm", min:0,   max:60,  step:1,  g:"tenon", when:j=>j.mode==="through"},
+  {k:"c",  n:"配合间隙 c",  u:"mm", min:0,   max:4,   step:0.1,g:"tenon"},
+  {k:"r",  n:"端部倒角 r",  u:"mm", min:0,   max:12,  step:0.5,g:"tenon"},
+  {k:"alpha", n:"燕尾角 α", u:"°",  min:4,   max:14,  step:0.5,g:"tenon", when:j=>!!j.dovetail}
+];
+
+const PRESETS = [
+  {id:"p1", name:"标准直榫", sub:"教学基准件", joint:"straight", mat:"pine",
+   P:{HB:460,DB:70,LA:130,W:90,H:90,Tw:46,Th:40,L:76,c:1.5,r:6,alpha:10}, F:1200},
+  {id:"p2", name:"透榫大出榫", sub:"受力节点", joint:"through", mat:"ash",
+   P:{HB:520,DB:70,LA:150,W:100,H:90,Tw:50,Th:40,L:70,p:30,c:2,r:6,alpha:10}, F:2200},
+  {id:"p3", name:"燕尾箱角", sub:"抗拉拔", joint:"dovetail", mat:"oak",
+   P:{HB:420,DB:60,LA:150,W:120,H:100,Tw:40,Th:52,L:56,c:1,r:4,alpha:10}, F:1800},
+  {id:"p4", name:"格肩案腿", sub:"45° 割角", joint:"mitre", mat:"elm",
+   P:{HB:680,DB:80,LA:190,W:100,H:110,Tw:48,Th:46,L:74,c:1.5,r:8,alpha:10}, F:2600},
+  {id:"p5", name:"薄料小榫", sub:"细木作", joint:"straight", mat:"fir",
+   P:{HB:340,DB:50,LA:100,W:70,H:60,Tw:26,Th:22,L:44,c:0.6,r:3,alpha:10}, F:600},
+  {id:"p6", name:"宽厚料大榫", sub:"大木作", joint:"straight", mat:"rose",
+   P:{HB:820,DB:90,LA:240,W:150,H:130,Tw:80,Th:70,L:80,c:2,r:10,alpha:10}, F:4200}
+];
+
+const CHAIN_DEF = [
+  {id:"pick",  name:"选料 / 验料",  base:4,  note:"看纹理、含水率与缺陷"},
+  {id:"cut",   name:"截料",        base:3,  note:"按下料长留 10 mm 余量"},
+  {id:"plane", name:"刨光 / 压厚",  base:6,  note:"四面见光，基准面先立"},
+  {id:"mark",  name:"划线",        base:5,  note:"以肩为基准划榫眼线"},
+  {id:"saw",   name:"锯榫",        base:9,  note:"锯路贴线外侧，留修整量"},
+  {id:"chisel",name:"凿眼",        base:11, note:"先凿两端，再清中间"},
+  {id:"fit",   name:"修肩 / 倒角",  base:6,  note:"试插，修至能轻推入"},
+  {id:"asm",   name:"试装 / 加楔",  base:5,  note:"干装检查缝隙与方正"},
+  {id:"fin",   name:"打磨",        base:6,  note:"榫肩处不得磨圆"}
+];
+
+/* ============================================================
+   1. 状态与持久化
+   ============================================================ */
+const STORE_KEY = "tmstudio.v2";
+let store = {recipes:[], versions:[], comments:[], chain:{}};
+let state = {
+  joint:"straight",
+  mat:"pine",
+  params:{}, F:1200, req:2.0,
+  tab:"design",
+  view:{yaw:40, pitch:18, zoom:1, explode:0, labels:false, grid:true, spin:false, sel:null},
+  readonly:false
+};
+let G = null;          // 计算结果
+let SEG_VIEW = "iso";
+
+function loadStore(){
+  try{
+    const raw = localStorage.getItem(STORE_KEY);
+    if(raw) store = Object.assign({recipes:[],versions:[],comments:[],chain:{}}, JSON.parse(raw));
+  }catch(e){}
+  if(!store.recipes.length){
+    store.recipes = [
+      {id:"r1", name:"三股辫口沿·高篮", src:"竹艺社（第三方示例）· CC BY-NC 4.0",
+       joint:"mitre", mat:"bamboo", P:{HB:620,DB:78,LA:170,W:96,H:104,Tw:44,Th:42,L:70,c:1.4,r:6,alpha:10}, F:2000},
+      {id:"r2", name:"缠绕立筋·浅盘", src:"WeaveStudio 内置 · CC0",
+       joint:"straight", mat:"pine", P:{HB:360,DB:56,LA:110,W:84,H:74,Tw:38,Th:32,L:50,c:1.2,r:4,alpha:10}, F:900}
+    ];
+  }
+  saveStore();
+}
+function saveStore(){
+  try{ localStorage.setItem(STORE_KEY, JSON.stringify(store)); }catch(e){}
+}
+function mat(){ return MATS.find(m=>m.id===state.mat) || MATS[0]; }
+function uid(){ return Math.random().toString(36).slice(2,9); }
+function clamp(v,a,b){ v=Number(v); if(!isFinite(v)) v=a; return Math.min(b,Math.max(a,v)); }
+function fmt(v,d){ d=d==null?1:d; return (Math.round(v*Math.pow(10,d))/Math.pow(10,d)).toFixed(d); }
+function toast(msg){
+  const el=document.getElementById("toast");
+  el.textContent=msg; el.classList.add("on");
+  clearTimeout(el._t); el._t=setTimeout(()=>el.classList.remove("on"),1900);
+}
+
+/* ============================================================
+   2. 几何计算（唯一事实来源）
+   ============================================================ */
+function clampFor(jointId, P){
+  const j = JOINTS[jointId];
+  P.W  = clamp(P.W, 60, 200);
+  P.H  = clamp(P.H, 60, 200);
+  P.DB = clamp(P.DB, 40, Math.min(120, P.W));
+  P.HB = clamp(P.HB, 300, 900);
+  P.LA = clamp(P.LA, 80, 400);
+  P.Tw = clamp(P.Tw, Math.round(P.W*0.22), Math.round(P.W*0.70));
+  P.Th = clamp(P.Th, Math.round(P.H*0.22), Math.round(P.H*0.70));
+  P.c  = Math.round(clamp(P.c,0,4)*10)/10;
+  P.r  = Math.round(clamp(P.r,0,Math.min(12, Math.min(P.Tw,P.Th)/4))*2)/2;
+  P.alpha = Math.round(clamp(P.alpha,4,14)*2)/2;
+  P.p  = clamp(P.p, 0, 60);
+  P.L  = clamp(P.L, 20, Math.max(24, P.DB-4));
+  if(j.mode==="through") P.L = P.DB + P.p;
+  return P;
+}
+function clampParams(){ return clampFor(state.joint, state.params); }
+
+/* 纯函数内核：给定「节点类型 + 材种 + 参数 + 荷载 + 要求安全系数 + 工序开关」，
+   返回全部几何、承载、备料、工序与可制造性检查结果。
+   界面、图样、导出、多目标优化与多智能体流水线全部调用这一个函数，保证口径一致。 */
+function computeFor(jointId, matId, P, F, req, chainOn){
+  const j = JOINTS[jointId], M = MATS.find(m=>m.id===matId) || MATS[0];
+  const through = j.mode==="through";
+  const L = through ? P.DB + P.p : P.L;
+  const cavDepth = through ? P.DB : Math.min(P.L, P.DB-4);
+  const flare = j.dovetail ? 2*Math.tan(P.alpha*Math.PI/180)*L : 0;
+  const mouthW = P.Tw + 2*P.c;
+  const mouthH = P.Th + 2*P.c;
+  const tipW = P.Tw + flare;
+  const protr = through ? Math.max(0, L - P.DB) : 0;
+  const bottomGap = through ? 0 : Math.max(0, P.DB - cavDepth);
+
+  const yc = P.W/2, zc = P.HB/2;
+  const A = P.Tw * P.Th;                                   // 榫颈净截面 mm²
+  const areaAvg = (P.Tw + tipW)/2 * P.Th;
+  const Vtenon = areaAvg * L;                              // mm³
+  const Vcav = (mouthW + mouthW + flare)/2 * mouthH * cavDepth;
+  const Vpost = P.W * P.DB * P.HB;
+
+  // 承载力：顺纹剪切 / 挤压，取小值
+  const kDovetail = j.dovetail ? 1.25 : 1.0;
+  const Fshear = M.shear * A * kDovetail;
+  const Fbear  = M.bear * P.Tw * cavDepth * 0.8;
+  const Fcap   = Math.min(Fshear, Fbear);
+  const SF     = Fcap / Math.max(1, F);
+
+  // 备料
+  const lenTenon = P.LA + L;
+  const lenPost  = P.HB;
+  const blankT = lenTenon + 20, blankP = lenPost + 20;
+  const secT = P.W*P.H, secP = P.W*P.DB;
+  const volT = secT/1e6 * blankT/1000, volP = secP/1e6 * blankP/1000;
+  const wT = volT*M.density, wP = volP*M.density;
+  const cT = wT*M.price, cP = wP*M.price;
+
+  // 工序
+  const chain = CHAIN_DEF.map(n=>{
+    let m = n.base;
+    if(n.id==="saw") m += L/6;
+    if(n.id==="chisel") m += cavDepth/8;
+    if(n.id==="fit") m += P.r*0.4;
+    return {id:n.id, name:n.name, note:n.note, min:Math.round(m*10)/10, on: !(chainOn && chainOn[n.id]===false)};
+  });
+  const mins = chain.filter(n=>n.on).reduce((s,n)=>s+n.min,0);
+  const labor = mins/60*60;    // 60 元/工时
+
+  // 检查
+  const checks = [];
+  const add=(name,lv,val,target,msg,param)=>checks.push({name,lv,val,target,msg,param});
+  const twR = P.Tw/P.W, thR = P.Th/P.H;
+  add("榫宽比 Tw/W", twR<0.22||twR>0.7?"bad":(twR<0.30||twR>0.60?"warn":"pass"),
+      fmt(twR*100,1)+"%", "30%–60%", twR<0.30?"榫颈偏细，抗剪不足":(twR>0.60?"榫过宽，卯材两侧易崩边":"比例适中，肩部有足够承压面"), "Tw");
+  add("榫厚比 Th/H", thR<0.22||thR>0.7?"bad":(thR<0.30||thR>0.60?"warn":"pass"),
+      fmt(thR*100,1)+"%", "30%–60%", thR>0.60?"榫过厚，卯材上下壁过薄":"上下壁厚满足受力与加工要求", "Th");
+  const edge = (P.W - tipW - 2*P.c)/2;
+  add("榫眼两侧边距", edge<6?"bad":(edge<10?"warn":"pass"), fmt(edge,1)+" mm", "≥ 10 mm",
+      edge<10?"边距过小，顺纹易劈裂，建议减小榫宽":"边距充足，可承受挤压力", "Tw");
+  const shoulder = (P.H - P.Th)/2;
+  add("上下肩宽", shoulder<8?"bad":(shoulder<12?"warn":"pass"), fmt(shoulder,1)+" mm", "≥ 12 mm",
+      shoulder<12?"肩过窄，装配时易压溃":"肩部承压面足够", "Th");
+  add("榫长细比 L/Tw", L/P.Tw>3.2?"bad":((L/P.Tw)>2.6?"warn":"pass"), fmt(L/P.Tw,2), "≤ 2.6",
+      L/P.Tw>2.6?"榫头偏细长，端部易折断":"长细比合理", "L");
+  add("闷榫底隙", through?"pass":(bottomGap<2?"bad":(bottomGap<3?"warn":"pass")),
+      through?"—":fmt(bottomGap,1)+" mm", "3–5 mm",
+      through?"透榫无底隙，出榫段可加楔":(bottomGap<3?"榫头顶到眼底，胶液无处可去":"底隙留量合适，便于胶液流动"), through?undefined:"L");
+  add("配合间隙 c", P.c<0.2?"bad":(P.c>2.2?"warn":(P.c<0.6?"warn":"pass")), fmt(P.c,1)+" mm", "0.6–2.0 mm",
+      P.c<0.2?"接近零间隙，装配需强行敲入":(P.c>2.2?"间隙过大，胶缝厚、强度下降":"间隙与手作装配匹配"), "c");
+  add("端部倒角 r", (P.r>Math.min(P.Tw,P.Th)/5)?"warn":"pass", fmt(P.r,1)+" mm", "≤ "+fmt(Math.min(P.Tw,P.Th)/5,1)+" mm",
+      P.r>Math.min(P.Tw,P.Th)/5?"倒角过大，端部有效承压面减少":"倒角便于导入榫眼", "r");
+  if(j.dovetail){
+    add("燕尾角 α", (P.alpha<6||P.alpha>12)?"warn":"pass", fmt(P.alpha,1)+"°", "6°–12°",
+        "角度过小锁定不足，过大则卯材易崩", "alpha");
+  }
+  add("卯材截面削弱", (mouthW/P.W)>0.72?"bad":((mouthW/P.W)>0.62?"warn":"pass"),
+      fmt(mouthW/P.W*100,1)+"%", "≤ 62%",
+      (mouthW/P.W)>0.62?"榫眼占截面过大，卯材强度削弱明显":"削弱率在可接受范围", "Tw");
+  add("强度安全系数", SF<1.2?"bad":(SF<req?"warn":"pass"), fmt(SF,2), "≥ "+fmt(req,1),
+      SF<req?"当前荷载下安全系数不足，需加大榫颈或换硬材":"满足设计荷载要求", "Tw");
+  if(through){
+    add("出榫量 p", P.p<10?"warn":"pass", fmt(P.p,1)+" mm", "10–40 mm",
+        P.p<10?"出榫过短，加楔空间不足":"出榫长度可加楔锁紧", "p");
+  }else{
+    add("盲榫深度 L", (P.L > P.DB-4)?"warn":"pass", fmt(P.L,1)+" mm", "≤ "+fmt(P.DB-4,1)+" mm",
+        P.L>P.DB-4?"接近透底，建议改透榫或减小 L":"深度在卯材厚度以内", "L");
+  }
+
+  const badCount = checks.filter(c=>c.lv==="bad").length;
+  const warnCount = checks.filter(c=>c.lv==="warn").length;
+
+  return {
+    joint:j, M, P, through, L, cavDepth, flare, mouthW, mouthH, tipW, protr, bottomGap,
+    yc, zc, A, Vtenon, Vcav, Vpost, Fcap, Fshear, Fbear, SF,
+    lenTenon, lenPost, blankT, blankP, secT, secP, volT, volP, wT, wP, cT, cP,
+    chain, mins, labor, checks, badCount, warnCount,
+    cost: cT + cP + labor,
+    weight: wT + wP
+  };
+}
+function compute(){
+  return computeFor(state.joint, state.mat, clampParams(), state.F, state.req, store.chain);
+}
+
+/* ============================================================
+   3. 三维几何构建（多面体 + 画家算法，无 WebGL 依赖）
+   ============================================================ */
+function boxSolid(x0,x1,y0,y1,z0,z1){
+  const v=[[x0,y0,z0],[x1,y0,z0],[x1,y1,z0],[x0,y1,z0],[x0,y0,z1],[x1,y0,z1],[x1,y1,z1],[x0,y1,z1]];
+  const F=[[0,3,2,1],[4,5,6,7],[0,1,5,4],[1,2,6,5],[2,3,7,6],[3,0,4,7]];
+  return F.map(f=>f.map(i=>v[i]));
+}
+function rectProf(y0,y1,z0,z1){ return [[y0,z0],[y1,z0],[y1,z1],[y0,z1]]; }
+function insetProf(prof, d){
+  const cy = prof.reduce((s,p)=>s+p[0],0)/prof.length;
+  const cz = prof.reduce((s,p)=>s+p[1],0)/prof.length;
+  return prof.map(([y,z])=>{
+    const dy=y-cy, dz=z-cz, len=Math.hypot(dy,dz)||1;
+    return [y - dy/len*d, z - dz/len*d];
+  });
+}
+function loftSolid(pa, xa, pb, xb){
+  const n=pa.length, faces=[];
+  faces.push(pa.map(p=>[xa,p[0],p[1]]).slice().reverse());
+  faces.push(pb.map(p=>[xb,p[0],p[1]]));
+  for(let i=0;i<n;i++){
+    const a=pa[i], b=pa[(i+1)%n], c=pb[(i+1)%n], d=pb[i];
+    faces.push([[xa,a[0],a[1]],[xa,b[0],b[1]],[xb,c[0],c[1]],[xb,d[0],d[1]]]);
+  }
+  return faces;
+}
+
+function buildScene(){
+  const c = G, P = c.P, j = c.joint;
+  const y0 = 0, y1 = P.W;
+  const zc = c.zc, z0 = zc - P.H/2, z1 = zc + P.H/2;
+  const half = Math.max(P.H*1.30, 110);
+  const zA = Math.max(0, zc - half), zB = Math.min(P.HB, zc + half);
+  const clipped = (zA > 0.5) || (zB < P.HB - 0.5);
+  const my0 = c.yc - c.mouthW/2, my1 = c.yc + c.mouthW/2;
+  const mz0 = zc - c.mouthH/2, mz1 = zc + c.mouthH/2;
+  const parts = [];
+
+  /* ---------- 卯材（立柱）：端面带榫眼开口 ---------- */
+  const post = [];
+  const X1 = P.DB;
+  post.push([[X1,y0,zA],[X1,y1,zA],[X1,y1,zB],[X1,y0,zB]]);         // 背面
+  post.push([[0,y0,zB],[y1,y0,zB],[y1,y0,zA],[0,y0,zA]]);           // 侧面 y=0
+  post.push([[0,y1,zA],[y1,y1,zA],[y1,y1,zB],[0,y1,zB]]);           // 侧面 y=W
+  post.push([[0,y0,zB],[0,y1,zB],[y1,y1,zB],[y1,y0,zB]]);           // 顶
+  post.push([[0,y0,zA],[y1,y0,zA],[y1,y1,zA],[0,y1,zA]]);           // 底
+  // 前面 X=0：绕榫眼口的四片
+  const outer=[[y0,zA],[y1,zA],[y1,zB],[y0,zB]];
+  const inner=[[my0,mz0],[my1,mz0],[my1,mz1],[my0,mz1]];
+  for(let i=0;i<4;i++){
+    const a=outer[i], b=outer[(i+1)%4], d=inner[(i+1)%4], e=inner[i];
+    post.push([[0,a[0],a[1]],[0,b[0],b[1]],[0,d[0],d[1]],[0,e[0],e[1]]]);
+  }
+  const faces = post.map(p=>({p, col:"post"}));
+  // 榫眼内壁
+  const fw=(c.flare||0)/2;
+  const ci=[[my0,mz0],[my1,mz0],[my1,mz1],[my0,mz1]];
+  const co=[[my0-fw,mz0],[my1+fw,mz0],[my1+fw,mz1],[my0-fw,mz1]];
+  for(let i=0;i<4;i++){
+    const a=ci[i], b=ci[(i+1)%4], d=co[(i+1)%4], e=co[i];
+    faces.push({p:[[0,a[0],a[1]],[0,b[0],b[1]],[c.cavDepth,d[0],d[1]],[c.cavDepth,e[0],e[1]]], col:"cav"});
+  }
+  if(!c.through){
+    faces.push({p:[[c.cavDepth,co[0][0],co[0][1]],[c.cavDepth,co[1][0],co[1][1]],[c.cavDepth,co[2][0],co[2][1]],[c.cavDepth,co[3][0],co[3][1]]], col:"cav2"});
+  }
+  parts.push({id:"post", name:"卯材 · 立柱", faces, clip:clipped, zA, zB});
+
+  /* ---------- 榫材（横枨）：主体 + 榫头 ---------- */
+  const tf = [];
+  const L = c.L, r = P.r;
+  const tProf = rectProf(y0,y1,z0,z1);
+  if(j.mitre){
+    const m = Math.min(P.H*0.26, (P.H - P.Th)/2);
+    tf.push(...boxSolid(-P.LA, -m, y0, y1, z0, z1));
+    const ep = rectProf(y0, y1, z0+m, z1-m);
+    tf.push(...loftSolid(tProf, -m, ep, 0));
+  }else{
+    tf.push(...boxSolid(-P.LA, 0, y0, y1, z0, z1));
+  }
+  const tipFlare = c.flare/2;
+  const baseProf = rectProf(c.yc-P.Tw/2, c.yc+P.Tw/2, zc-P.Th/2, zc+P.Th/2);
+  const tipProf  = rectProf(c.yc-P.Tw/2-tipFlare, c.yc+P.Tw/2+tipFlare, zc-P.Th/2, zc+P.Th/2);
+  if(r>0.4 && L>r+2){
+    const midProf = rectProf(c.yc-P.Tw/2-tipFlare*(1-r/L), c.yc+P.Tw/2+tipFlare*(1-r/L), zc-P.Th/2, zc+P.Th/2);
+    tf.push(...loftSolid(baseProf, 0, midProf, L-r));
+    tf.push(...loftSolid(midProf, L-r, insetProf(tipProf, r*0.75), L));
+  }else{
+    tf.push(...loftSolid(baseProf, 0, tipProf, L));
+  }
+  parts.push({id:"tenon", name:"榫材 · 横枨", faces:tf.map(p=>({p, col:"tenon"}))});
+
+  return parts;
+}
+
+/* ============================================================
+   4. 三维渲染器
+   ============================================================ */
+const COLORS = {
+  post:[198,150,99], tenon:[224,184,136], cav:[112,80,50], cav2:[92,64,40], cut:[230,216,194]
+};
+const canvas = document.getElementById("scene");
+const ctx = canvas.getContext("2d");
+let CW=0, CH=0, DPR=1;
+let hitList = [];      // 用于点选
+let sceneCache = null;
+
+function fitCanvas(){
+  DPR = Math.min(2, window.devicePixelRatio||1);
+  const w = canvas.clientWidth||600, h = canvas.clientHeight||500;
+  if(CW===w && CH===h && canvas.width===Math.round(w*DPR)) return;
+  CW=w; CH=h;
+  canvas.width = Math.round(w*DPR); canvas.height = Math.round(h*DPR);
+  ctx.setTransform(DPR,0,0,DPR,0,0);
+}
+window.addEventListener("resize", ()=>{ fitCanvas(); if(state.tab==="design") render3D(); });
+
+function cameraFrame(){
+  const v = state.view;
+  const yaw = v.yaw*Math.PI/180, pitch = v.pitch*Math.PI/180;
+  const right = [Math.cos(yaw), Math.sin(yaw), 0];
+  const dir   = [Math.sin(yaw)*Math.cos(pitch), -Math.cos(yaw)*Math.cos(pitch), -Math.sin(pitch)];
+  const up    = [Math.sin(yaw)*Math.sin(pitch), -Math.cos(yaw)*Math.sin(pitch), Math.cos(pitch)];
+  return {right, dir, up};
+}
+function makeProjector(){
+  const {right, dir, up} = cameraFrame();
+  const c = G.P;
+  const bounds = sceneBounds();
+  const center = [(bounds.x0+bounds.x1)/2, (bounds.y0+bounds.y1)/2, (bounds.z0+bounds.z1)/2];
+  const sizeX = bounds.x1-bounds.x0, sizeY = bounds.y1-bounds.y0, sizeZ = bounds.z1-bounds.z0;
+  const fit = Math.min((CW-130)/(sizeX*1.05+sizeY*0.55+1), (CH-120)/(sizeZ*1.12+sizeY*0.5+1));
+  const scale = Math.max(0.35, Math.min(3.4, fit)) * state.view.zoom;
+  return {
+    scale, center,
+    p(pt){
+      const x=pt[0]-center[0], y=pt[1]-center[1], z=pt[2]-center[2];
+      const sx = x*right[0]+y*right[1]+z*right[2];
+      const sy = x*up[0]+y*up[1]+z*up[2];
+      const d  = x*dir[0]+y*dir[1]+z*dir[2];
+      return {x: CW/2 + sx*scale, y: CH/2 - sy*scale, d};
+    }
+  };
+}
+function sceneBounds(){
+  const c=G, P=c.P;
+  const half = Math.max(P.H*1.30, 110);
+  const zA = Math.max(0, c.zc-half), zB = Math.min(P.HB, c.zc+half);
+  const ex = state.view.explode * (G.L + 30);
+  return {x0:-P.LA-ex, x1:P.DB, y0:0, y1:P.W, z0:zA, z1:zB};
+}
+function normalOf(p){
+  let nx=0,ny=0,nz=0;
+  for(let i=0;i<p.length;i++){
+    const a=p[i], b=p[(i+1)%p.length];
+    nx += (a[1]-b[1])*(a[2]+b[2]);
+    ny += (a[2]-b[2])*(a[0]+b[0]);
+    nz += (a[0]-b[0])*(a[1]+b[1]);
+  }
+  const l=Math.hypot(nx,ny,nz)||1;
+  return [nx/l,ny/l,nz/l];
+}
+function shade(rgb, k){
+  return `rgb(${Math.round(Math.min(255,rgb[0]*k))},${Math.round(Math.min(255,rgb[1]*k))},${Math.round(Math.min(255,rgb[2]*k))})`;
+}
+function render3D(){
+  fitCanvas();
+  if(!G) return;
+  ctx.clearRect(0,0,CW,CH);
+  const proj = makeProjector();
+  const parts = sceneCache || (sceneCache = buildScene());
+  const ex = state.view.explode * (G.L + 30);
+  const L = (()=>{ const v=[-0.42,-0.52,0.78], l=Math.hypot(...v); return v.map(a=>a/l); })();
+
+  drawFloor(proj);
+
+  hitList = [];
+  const solid=[], cav=[];
+  for(const part of parts){
+    const dx = part.id==="tenon" ? -ex : 0;
+    for(const f of part.faces){
+      const pts3 = f.p.map(q=>[q[0]+dx,q[1],q[2]]);
+      const proj4 = pts3.map(q=>proj.p(q));
+      const depth = proj4.reduce((s,q)=>s+q.d,0)/proj4.length;
+      const n = normalOf(pts3);
+      const lit = 0.60 + 0.40*Math.abs(n[0]*L[0]+n[1]*L[1]+n[2]*L[2]);
+      const base = COLORS[f.col] || COLORS.post;
+      let k = lit;
+      if(f.col==="post") k *= 1.0;
+      if(f.col==="tenon") k *= 1.04;
+      if(f.col==="cav") k = 0.62;
+      if(f.col==="cav2") k = 0.52;
+      let rgb = base;
+      const sel = state.view.sel===part.id;
+      if(sel) rgb = [Math.min(255,base[0]*1.02+14), Math.min(255,base[1]*0.86+4), Math.min(255,base[2]*0.75)];
+      const item = {proj4, depth, col:shade(rgb,k), part:part.id, sel, edge: f.col==="cav"||f.col==="cav2"?"rgba(50,32,18,.35)":"rgba(74,48,24,.42)"};
+      solid.push(item);
+    }
+  }
+  solid.sort((a,b)=>b.depth-a.depth).forEach(it=>paintFace(it));
+
+  // 收集命中面（近→远）
+  hitList = solid.slice().sort((a,b)=>a.depth-b.depth).map(it=>({part:it.part, pts:it.proj4}));
+
+  if(state.view.labels) drawDims3(proj);
+  drawBreak(proj, ex);
+
+  // 选中卡
+  const card = document.getElementById("selCard");
+  if(state.view.sel){
+    const p = parts.find(x=>x.id===state.view.sel);
+    const c = G;
+    card.hidden = false;
+    card.innerHTML = p.id==="tenon"
+      ? `<b>榫材 · 横枨</b>
+         <div class="kv"><span>净截面</span><u>${c.P.W} × ${c.P.H} mm</u></div>
+         <div class="kv"><span>榫头长</span><u>${fmt(c.L,0)} mm</u></div>
+         <div class="kv"><span>榫宽 / 厚</span><u>${c.P.Tw} / ${c.P.Th} mm</u></div>
+         <div class="kv"><span>端部倒角</span><u>r${fmt(c.P.r,1)}</u></div>`
+      : `<b>卯材 · 立柱</b>
+         <div class="kv"><span>截面</span><u>${c.P.W} × ${c.P.DB} mm</u></div>
+         <div class="kv"><span>立柱高</span><u>${c.P.HB} mm</u></div>
+         <div class="kv"><span>榫眼口</span><u>${fmt(c.mouthW,1)} × ${fmt(c.mouthH,1)}</u></div>
+         <div class="kv"><span>眼深</span><u>${fmt(c.cavDepth,0)} mm</u></div>`;
+  }else card.hidden = true;
+}
+function paintFace(it){
+  const pts = it.proj4;
+  ctx.beginPath();
+  ctx.moveTo(pts[0].x, pts[0].y);
+  for(let i=1;i<pts.length;i++) ctx.lineTo(pts[i].x, pts[i].y);
+  ctx.closePath();
+  ctx.fillStyle = it.col;
+  ctx.fill();
+  ctx.lineWidth = it.sel?1.5:0.85;
+  ctx.strokeStyle = it.sel? "rgba(140,84,36,.95)" : it.edge;
+  ctx.stroke();
+}
+function drawFloor(proj){
+  if(!state.view.grid) return;
+  const c=G, P=c.P;
+  const half = Math.max(P.H*1.30, 110);
+  const zA = Math.max(0, c.zc-half);
+  const gx0=-P.LA-50, gx1=P.DB+50, gy0=-50, gy1=P.W+50;
+  const step=Math.max(20, Math.round((gx1-gx0)/9/10)*10);
+  ctx.save();
+  ctx.lineWidth=0.7;
+  ctx.strokeStyle="rgba(150,120,80,.20)";
+  for(let y=gy0; y<=gy1+0.1; y+=step){
+    const a=proj.p([gx0,y,zA]), b=proj.p([gx1,y,zA]);
+    ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke();
+  }
+  for(let x=gx0; x<=gx1+0.1; x+=step){
+    const a=proj.p([x,gy0,zA]), b=proj.p([x,gy1,zA]);
+    ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke();
+  }
+  // 地面投影阴影
+  const c1 = proj.p([-P.LA*0.55, P.W/2, zA]);
+  const c2 = proj.p([P.DB*0.55, P.W/2, zA]);
+  const rx = Math.abs(c2.x-c1.x)*1.15+26, ry = rx*0.30;
+  const gd = ctx.createRadialGradient(c1.x+rx*0.45, c1.y+4, 2, c1.x+rx*0.45, c1.y+4, rx);
+  gd.addColorStop(0,"rgba(96,66,34,.10)"); gd.addColorStop(1,"rgba(96,66,34,0)");
+  ctx.fillStyle = gd;
+  ctx.beginPath(); ctx.ellipse(c1.x+rx*0.45, c1.y+4, rx, ry, 0, 0, Math.PI*2); ctx.fill();
+  ctx.restore();
+}
+function dimText(x,y,txt){
+  ctx.save();
+  ctx.font = "500 11px 'Noto Sans SC',sans-serif";
+  const w = ctx.measureText(txt).width;
+  ctx.fillStyle = "rgba(255,253,248,.9)";
+  ctx.strokeStyle = "rgba(176,140,98,.5)";
+  ctx.lineWidth = 0.8;
+  const h = 17;
+  const rx = x-w/2-5, ry = y-h/2;
+  ctx.beginPath();
+  ctx.roundRect ? ctx.roundRect(rx,ry,w+10,h,5) : ctx.rect(rx,ry,w+10,h);
+  ctx.fill(); ctx.stroke();
+  ctx.fillStyle = "#7d4a1f";
+  ctx.textAlign="center"; ctx.textBaseline="middle";
+  ctx.fillText(txt, x, y+0.5);
+  ctx.restore();
+}
+function drawDim3(proj, a, b, txt, ox, oy){
+  const pa = proj.p(a), pb = proj.p(b);
+  const A = {x:pa.x+(ox||0), y:pa.y+(oy||0)}, B = {x:pb.x+(ox||0), y:pb.y+(oy||0)};
+  ctx.save();
+  ctx.strokeStyle = "rgba(122,71,32,.5)";
+  ctx.lineWidth = 0.9;
+  ctx.setLineDash([3,3]);
+  ctx.beginPath(); ctx.moveTo(pa.x,pa.y); ctx.lineTo(A.x,A.y); ctx.moveTo(pb.x,pb.y); ctx.lineTo(B.x,B.y); ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.beginPath(); ctx.moveTo(A.x,A.y); ctx.lineTo(B.x,B.y); ctx.stroke();
+  [[A,B],[B,A]].forEach(([p1,q])=>{
+    const ang = Math.atan2(q.y-p1.y, q.x-p1.x);
+    ctx.beginPath();
+    ctx.moveTo(p1.x,p1.y); ctx.lineTo(p1.x+6*Math.cos(ang-0.4), p1.y+6*Math.sin(ang-0.4));
+    ctx.moveTo(p1.x,p1.y); ctx.lineTo(p1.x+6*Math.cos(ang+0.4), p1.y+6*Math.sin(ang+0.4));
+    ctx.stroke();
+  });
+  ctx.restore();
+  dimText((A.x+B.x)/2, (A.y+B.y)/2, txt);
+}
+function drawDims3(proj){
+  const c=G, P=c.P;
+  const zt = c.zc+P.H/2, zb = c.zc-P.H/2;
+  const zB = Math.min(P.HB, c.zc+Math.max(P.H*1.30,110));
+  drawDim3(proj, [-P.LA,0,zb], [0,0,zb], `LA ${P.LA}`, 0, 24);
+  drawDim3(proj, [-P.LA,0,zb], [-P.LA,P.W,zb], `W ${P.W}`, -26, 6);
+  drawDim3(proj, [0,0,zb], [P.DB,0,zb], `DB ${P.DB}`, 0, 26);
+}
+function drawBreak(proj, ex){
+  const c=G, P=c.P;
+  const half = Math.max(P.H*1.62, 150);
+  if(c.zc-half <= 0.5 && c.zc+half >= P.HB-0.5) return;
+  const y = P.DB*0.5;
+  ctx.save();
+  ctx.strokeStyle = "rgba(122,71,32,.5)";
+  ctx.setLineDash([5,4]); ctx.lineWidth=1;
+  if(c.zc-half > 0.5){
+    const a = proj.p([0,P.W*0.06,Math.max(0,c.zc-half)]), b = proj.p([P.DB,P.W*0.06,Math.max(0,c.zc-half)]);
+    ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke();
+  }
+  if(c.zc+half < P.HB-0.5){
+    const a = proj.p([0,P.W*0.06,Math.min(P.HB,c.zc+half)]), b = proj.p([P.DB,P.W*0.06,Math.min(P.HB,c.zc+half)]);
+    ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke();
+  }
+  ctx.restore();
+}
+
+/* ---- 交互：轨道 / 缩放 / 点选 ---- */
+let drag = null;
+canvas.addEventListener("pointerdown", e=>{
+  if(state.readonly && false) return;
+  drag = {x:e.clientX, y:e.clientY, yaw:state.view.yaw, pitch:state.view.pitch, moved:false};
+  canvas.setPointerCapture(e.pointerId);
+  canvas.classList.add("grabbing");
+});
+canvas.addEventListener("pointermove", e=>{
+  if(!drag){
+    const hit = pick(e);
+    canvas.classList.toggle("pick", !!hit);
+    return;
+  }
+  const dx = e.clientX-drag.x, dy = e.clientY-drag.y;
+  if(Math.abs(dx)+Math.abs(dy) > 2) drag.moved = true;
+  state.view.yaw = drag.yaw + dx*0.42;
+  state.view.pitch = Math.max(-82, Math.min(84, drag.pitch + dy*0.32));
+  render3D();
+});
+canvas.addEventListener("pointerup", e=>{
+  canvas.classList.remove("grabbing");
+  if(drag && !drag.moved){
+    const hit = pick(e);
+    state.view.sel = hit ? (state.view.sel===hit.part ? null : hit.part) : null;
+    render3D();
+  }
+  drag = null;
+});
+canvas.addEventListener("wheel", e=>{
+  e.preventDefault();
+  state.view.zoom = Math.max(0.5, Math.min(3.2, state.view.zoom * (e.deltaY>0?0.92:1.08)));
+  render3D();
+},{passive:false});
+canvas.addEventListener("dblclick", ()=>{ setView("iso"); });
+
+function pick(e){
+  const r = canvas.getBoundingClientRect();
+  const x = e.clientX-r.left, y = e.clientY-r.top;
+  for(const h of hitList){
+    if(pointInPoly(x,y,h.pts)) return h;
+  }
+  return null;
+}
+function pointInPoly(x,y,pts){
+  let inside=false;
+  for(let i=0,j=pts.length-1;i<pts.length;j=i++){
+    const xi=pts[i].x, yi=pts[i].y, xj=pts[j].x, yj=pts[j].y;
+    if(((yi>y)!==(yj>y)) && (x < (xj-xi)*(y-yi)/(yj-yi)+xi)) inside=!inside;
+  }
+  return inside;
+}
+
+/* ---- 视角与分解动画 ---- */
+function setView(v){
+  SEG_VIEW = v;
+  const V = {iso:[40,18], front:[0,0], top:[0,84], left:[90,0]}[v] || [40,18];
+  state.view.yaw = V[0]; state.view.pitch = V[1]; state.view.zoom = 1;
+  if(v==="top"){ state.view.yaw = 0; state.view.pitch = 84; }
+  if(v==="front"){ state.view.yaw = 0; state.view.pitch = 2; }
+  if(v==="left"){ state.view.yaw = 90; state.view.pitch = 2; }
+  document.querySelectorAll("#viewSeg button").forEach(b=>b.classList.toggle("on", b.dataset.view===v));
+  render3D();
+}
+let explodeAnim = null;
+function animateExplode(to){
+  const from = state.view.explode;
+  if(explodeAnim) cancelAnimationFrame(explodeAnim);
+  const t0 = performance.now();
+  const step = ()=>{
+    const t = Math.min(1, (performance.now()-t0)/320);
+    const e = 1-Math.pow(1-t,3);
+    state.view.explode = from + (to-from)*e;
+    sceneCache = null;
+    render3D();
+    if(t<1) explodeAnim = requestAnimationFrame(step);
+  };
+  step();
+}
+let spinRAF = null;
+function toggleSpin(on){
+  if(spinRAF){ cancelAnimationFrame(spinRAF); spinRAF=null; }
+  if(!on) return;
+  const loop = ()=>{
+    state.view.yaw -= 0.28;
+    render3D();
+    spinRAF = requestAnimationFrame(loop);
+  };
+  spinRAF = requestAnimationFrame(loop);
+}
+
+/* ============================================================
+   5. 左栏参数控件
+   ============================================================ */
+function sliderRow(d){
+  const P = state.params;
+  return `<div class="rrow" data-k="${d.k}">
+    <div class="rl"><span class="rn">${d.n}<em>${d.k}</em></span>
+      <span class="rv"><input class="num" type="number" data-k="${d.k}" min="${d.min}" max="${d.max}" step="${d.step}" value="${P[d.k]}"><u>${d.u}</u></span>
+    </div>
+    <input class="rng" type="range" data-k="${d.k}" min="${d.min}" max="${d.max}" step="${d.step}" value="${P[d.k]}">
+  </div>`;
+}
+function buildRail(){
+  const rail = document.getElementById("railLeft");
+  rail.innerHTML = `
+  <div class="card">
+    <div class="gh">节点基底</div>
+    <div class="jointSeg" id="jointSeg">
+      ${Object.entries(JOINTS).map(([k,j])=>`<button data-j="${k}" class="${state.joint===k?"on":""}"><b>${j.name}</b><span>${j.tag}</span></button>`).join("")}
+    </div>
+    <div style="height:10px"></div>
+    <div class="note" id="jointNote" style="margin-bottom:10px"></div>
+    ${PDEF.filter(d=>d.g==="base").map(sliderRow).join("")}
+  </div>
+  <div class="card">
+    <div class="gh">构件截面</div>
+    ${PDEF.filter(d=>d.g==="section").map(sliderRow).join("")}
+    <div class="note" id="secNote"></div>
+  </div>
+  <div class="card">
+    <div class="gh">榫头与配合</div>
+    ${PDEF.filter(d=>d.g==="tenon").map(sliderRow).join("")}
+    <div class="note dark" id="tenonNote"></div>
+  </div>
+  <div class="card">
+    <div class="gh">材料与荷载</div>
+    <div class="field"><label>材种</label><select id="matSel">
+      ${MATS.map(m=>`<option value="${m.id}" ${state.mat===m.id?"selected":""}>${m.name}</option>`).join("")}
+    </select></div>
+    <div class="rrow"><div class="rl"><span class="rn">设计荷载 F<em>N</em></span>
+      <span class="rv"><input class="num" id="loadNum" type="number" min="100" max="8000" step="50" value="${state.F}"><u>N</u></span></div>
+      <input class="rng" id="loadRange" type="range" min="100" max="8000" step="50" value="${state.F}"></div>
+    <div class="rrow"><div class="rl"><span class="rn">要求安全系数<em>≥</em></span>
+      <span class="rv"><input class="num" id="reqNum" type="number" min="1.2" max="4" step="0.1" value="${state.req}"><u>—</u></span></div>
+      <input class="rng" id="reqRange" type="range" min="1.2" max="4" step="0.1" value="${state.req}"></div>
+    <div class="note" id="matNote"></div>
+  </div>
+  <div class="card">
+    <div class="gh">模板 <span style="margin-left:auto;font-size:10.5px;color:var(--muted2);font-weight:400">点击载入</span></div>
+    <div class="presets" id="presetList">
+      ${PRESETS.map(p=>`<button data-p="${p.id}">${p.name}<span>${p.sub}</span></button>`).join("")}
+    </div>
+  </div>`;
+
+  rail.querySelectorAll("#jointSeg button").forEach(b=>{
+    b.addEventListener("click", ()=>{
+      state.joint = b.dataset.j;
+      clampParams();
+      syncRail(); sceneCache=null; G=compute(); schedule(true);
+    });
+  });
+  rail.querySelectorAll("input").forEach(inp=>{
+    inp.addEventListener("input", e=>{
+      const k=e.target.dataset.k;
+      if(k){
+        state.params[k] = Number(e.target.value);
+        clampParams(); sceneCache=null; G=compute();
+        syncRail(); schedule(k);
+      }
+    });
+    inp.addEventListener("change", e=>{
+      if(e.target.classList.contains("num")){ syncRail(); }
+    });
+  });
+  document.getElementById("matSel").addEventListener("change", e=>{
+    state.mat = e.target.value; G=compute(); schedule(true);
+  });
+  document.getElementById("loadRange").addEventListener("input", e=>{
+    state.F = Number(e.target.value); G=compute(); syncRail(); schedule(true);
+  });
+  document.getElementById("loadNum").addEventListener("input", e=>{
+    state.F = clamp(e.target.value,100,8000); G=compute(); syncRail(); schedule(true);
+  });
+  document.getElementById("reqRange").addEventListener("input", e=>{
+    state.req = Number(e.target.value); G=compute(); syncRail(); schedule(true);
+  });
+  document.getElementById("reqNum").addEventListener("input", e=>{
+    state.req = clamp(e.target.value,1.2,4); G=compute(); syncRail(); schedule(true);
+  });
+  rail.querySelectorAll("#presetList button").forEach(b=>{
+    b.addEventListener("click", ()=>{
+      const p = PRESETS.find(x=>x.id===b.dataset.p);
+      state.joint = p.joint; state.mat = p.mat;
+      state.params = Object.assign({}, state.params, p.P);
+      state.F = p.F;
+      G = compute();
+      syncRail(); sceneCache=null;
+      document.getElementById("matSel").value = state.mat;
+      schedule(true);
+      toast(`已载入模板：${p.name}`);
+    });
+  });
+}
+function updateRangeFill(el){
+  const min=Number(el.min), max=Number(el.max), v=Number(el.value);
+  const pct = Math.max(0, Math.min(100, (v-min)/(max-min)*100));
+  el.style.background = `linear-gradient(90deg,#9a5f2c 0%,#9a5f2c ${pct}%,#ece2d2 ${pct}%,#ece2d2 100%)`;
+  el.style.backgroundSize = "100% 4px";
+  el.style.backgroundRepeat = "no-repeat";
+  el.style.backgroundPosition = "center";
+}
+function syncRail(){
+  const P = state.params;
+  document.querySelectorAll("#railLeft .rrow[data-k]").forEach(row=>{
+    const k = row.dataset.k;
+    const def = PDEF.find(d=>d.k===k);
+    const hide = def && def.when && !def.when(JOINTS[state.joint]);
+    row.classList.toggle("hide", !!hide);
+    const num = row.querySelector(".num"), rng = row.querySelector(".rng");
+    if(num && document.activeElement!==num && Number(num.value)!==P[k]) num.value = P[k];
+    if(rng){
+      rng.min = def?def.min:rng.min; rng.max = def?def.max:rng.max;
+      rng.value = P[k]; updateRangeFill(rng);
+    }
+  });
+  // 联动上下限
+  const tw = document.querySelector('#railLeft .rrow[data-k="Tw"] .rng');
+  if(tw){ tw.min = Math.round(P.W*0.22); tw.max = Math.round(P.W*0.70); }
+  const th = document.querySelector('#railLeft .rrow[data-k="Th"] .rng');
+  if(th){ th.min = Math.round(P.H*0.22); th.max = Math.round(P.H*0.70); }
+  const Lr = document.querySelector('#railLeft .rrow[data-k="L"] .rng');
+  if(Lr){ Lr.min = 20; Lr.max = Math.max(24, P.DB-4); }
+
+  document.querySelectorAll("#jointSeg button").forEach(b=>b.classList.toggle("on", b.dataset.j===state.joint));
+  document.getElementById("jointNote").innerHTML = `<b>${JOINTS[state.joint].name}</b> · ${JOINTS[state.joint].desc}`;
+  document.getElementById("secNote").innerHTML = `截面 ${P.W} × ${P.H} mm，卯材为 <b>${P.W} × ${P.DB}</b> mm 的立柱；截面比 <b>${fmt(P.H/P.W,2)}</b>。`;
+  document.getElementById("tenonNote").innerHTML =
+    `榫眼口 <b>${fmt(G.mouthW,1)} × ${fmt(G.mouthH,1)}</b> mm　眼深 <b>${fmt(G.cavDepth,0)}</b> mm` +
+    (G.through ? `　出榫 <b>${fmt(G.protr,1)}</b> mm` : `　底隙 <b>${fmt(G.bottomGap,1)}</b> mm`);
+  const M = mat();
+  document.getElementById("matNote").innerHTML =
+    `<b>${M.name}</b>　密度 ${M.density} kg/m³　单价 ${M.price} 元/kg<br>顺纹许用剪 ${M.shear} MPa　许用挤压 ${M.bear} MPa　含水率 ${M.mc}%`;
+  const loadNum = document.getElementById("loadNum"), loadRange = document.getElementById("loadRange");
+  if(loadNum && document.activeElement!==loadNum && Number(loadNum.value)!==state.F) loadNum.value = state.F;
+  if(loadRange){ loadRange.value = state.F; updateRangeFill(loadRange); }
+  const reqNum = document.getElementById("reqNum"), reqRange = document.getElementById("reqRange");
+  if(reqNum && document.activeElement!==reqNum && Number(reqNum.value)!==state.req) reqNum.value = state.req;
+  if(reqRange){ reqRange.value = state.req; updateRangeFill(reqRange); }
+  document.querySelectorAll("#presetList button").forEach(b=>b.classList.remove("on"));
+  document.getElementById("matSel").value = state.mat;
+  if(state.readonly){
+    document.querySelectorAll("#railLeft input, #railLeft select, #railLeft button").forEach(el=>el.disabled=true);
+  }
+}
+function focusParam(k){
+  switchTab("design");
+  const row = document.querySelector(`#railLeft .rrow[data-k="${k}"]`);
+  if(!row) return;
+  document.getElementById("railLeft").scrollTo({top:row.offsetTop-120, behavior:"smooth"});
+  row.classList.remove("focus"); void row.offsetWidth; row.classList.add("focus");
+}
+
+/* ============================================================
+   6. 渲染编排
+   ============================================================ */
+let pending = null, pendingFocus = null;
+function schedule(full){
+  if(full) pendingFocus = true;
+  if(pending) return;
+  pending = requestAnimationFrame(()=>{
+    pending = null;
+    renderAll(pendingFocus); pendingFocus = null;
+  });
+}
+function renderAll(full){
+  G = compute();
+  const c = G;
+  document.getElementById("hudTitle").textContent = `${c.joint.name} · ${c.joint.tag.split("·")[0].trim()}`;
+  document.getElementById("hudSub").textContent =
+    `${c.P.W}×${c.P.H} 截面 · 榫长 ${fmt(c.L,0)} · ${c.joint.dovetail?`α ${fmt(c.P.alpha,1)}°`:`肩 ${fmt(c.P.r,1)}`}`;
+
+  const st = document.getElementById("statusChip"), stt = document.getElementById("statusTxt");
+  if(c.badCount){ st.dataset.lv="bad"; stt.textContent = `${c.badCount} 项不合格 · ${c.warnCount} 项提醒`; }
+  else if(c.warnCount){ st.dataset.lv="warn"; stt.textContent = `${c.warnCount} 项提醒`; }
+  else { st.dataset.lv="ok"; stt.textContent = "参数合法 · 检查通过"; }
+
+  document.getElementById("strip").innerHTML = `
+    <div><span>榫头体积</span><b>${fmt(c.Vtenon/1000,1)}<u>cm³</u></b></div>
+    <div><span>单节点工时</span><b>${fmt(c.mins,0)}<u>min</u></b></div>
+    <div><span>节点承载力</span><b>${fmt(c.Fcap/1000,2)}<u>kN</u></b></div>
+    <div><span>安全系数</span><b>${fmt(c.SF,2)}<u>/ 需 ${fmt(state.req,1)}</u></b></div>
+    <div><span>单节点成本</span><b>¥${fmt(c.cost,1)}</b></div>`;
+
+  document.getElementById("metricGrid").innerHTML = [
+    ["榫头体积", fmt(c.Vtenon/1000,1), "cm³"],
+    ["榫眼去除", fmt(c.Vcav/1000,1), "cm³"],
+    ["节点承载力", fmt(c.Fcap/1000,2), "kN"],
+    ["安全系数", fmt(c.SF,2), "≥"+fmt(state.req,1)],
+    ["两构件总重", fmt(c.weight,2), "kg"],
+    ["单节点工时", fmt(c.mins,0), "min"],
+    ["材料成本", "¥"+fmt(c.cT+c.cP,1), ""],
+    ["含工成本", "¥"+fmt(c.cost,1), ""]
+  ].map(([n,v,u])=>`<div><span>${n}</span><b>${v}${u?`<u>${u}</u>`:""}</b></div>`).join("");
+
+  renderChecks();
+  renderBOM(); renderLayout(); renderCost(); renderChain(); renderAux();
+  renderFormulas();
+  if(state.tab==="design"){ sceneCache=null; render3D(); }
+  if(state.tab==="draft") renderDraft();
+  syncRail();
+  saveCurrent();
+}
+function renderChecks(){
+  const c=G;
+  document.getElementById("chkSum").textContent = `${c.checks.length} 项 · ${c.checks.filter(x=>x.lv==="pass").length} 通过`;
+  document.getElementById("checkList").innerHTML = c.checks.map((x,i)=>`
+    <div class="chk" data-lv="${x.lv}" data-k="${x.param||""}">
+      <i></i><div class="ct"><span class="cn">${x.name}</span><span class="cv">${x.val}</span></div>
+    </div>`).join("");
+  document.querySelectorAll("#checkList .chk").forEach(el=>{
+    el.addEventListener("click", ()=>{
+      const k = el.dataset.k;
+      if(k) focusParam(k);
+      const x = c.checks[Array.from(el.parentNode.children).indexOf(el)];
+      toast(`${x.name}｜目标 ${x.target}｜${x.msg}`);
+    });
+    el.title = "点击定位";
+  });
+}
+
+/* ============================================================
+   7. 二维图样（SVG）
+   ============================================================ */
+const DW=560, DH=372;
+function mkFrame(xmin,xmax,zmin,zmax,pad){
+  const s=Math.min((DW-2*pad)/(xmax-xmin),(DH-2*pad)/(zmax-zmin));
+  return {s, X:v=>(DW-(xmin+xmax)*s)/2+v*s, Y:v=>(DH+(zmin+zmax)*s)/2-v*s};
+}
+function sDimH(x1,x2,y,txt){
+  const m=(x1+x2)/2;
+  return '<g stroke="#96714a" stroke-width=".9" fill="none">'+
+    `<line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}"/>`+
+    `<line x1="${x1}" y1="${y-3.5}" x2="${x1}" y2="${y+3.5}"/>`+
+    `<line x1="${x2}" y1="${y-3.5}" x2="${x2}" y2="${y+3.5}"/></g>`+
+    `<text x="${m}" y="${y-5}" text-anchor="middle" font-size="10.5" fill="#7d4a1f" style="paint-order:stroke" stroke="#fdfaf3" stroke-width="3.5">${txt}</text>`;
+}
+function sDimV(y1,y2,x,txt){
+  const m=(y1+y2)/2;
+  return '<g stroke="#96714a" stroke-width=".9" fill="none">'+
+    `<line x1="${x}" y1="${y1}" x2="${x}" y2="${y2}"/>`+
+    `<line x1="${x-3.5}" y1="${y1}" x2="${x+3.5}" y2="${y1}"/>`+
+    `<line x1="${x-3.5}" y1="${y2}" x2="${x+3.5}" y2="${y2}"/></g>`+
+    `<text x="${x+7}" y="${m}" text-anchor="middle" font-size="10.5" fill="#7d4a1f" style="paint-order:stroke" stroke="#fdfaf3" stroke-width="3.5" transform="rotate(90 ${x+7} ${m})">${txt}</text>`;
+}
+function draftCards(){
+  const c=G, P=c.P, j=c.joint;
+  const half=Math.max(P.H*1.15,100);
+  const zA=Math.max(0,c.zc-half), zB=Math.min(P.HB,c.zc+half);
+  const z0=c.zc-P.H/2, z1=c.zc+P.H/2;
+  const my0=c.yc-c.mouthW/2, my1=c.yc+c.mouthW/2;
+  const mz0=c.zc-c.mouthH/2, mz1=c.zc+c.mouthH/2;
+  const cards=[];
+
+  /* ---- 主视图 ---- */
+  {
+    const f=mkFrame(-P.LA, P.DB, zA, zB, 46);
+    const X=f.X, Y=f.Y, s=f.s;
+    let g="";
+    g+=`<rect x="${X(-P.LA)}" y="${Y(z1)}" width="${P.LA*s}" height="${P.H*s}" fill="#e2c093" stroke="#7d5a34" stroke-width="1.3"/>`;
+    g+=`<rect x="${X(0)}" y="${Y(zB)}" width="${P.DB*s}" height="${(zB-zA)*s}" fill="#c9a172" stroke="#7d5a34" stroke-width="1.3"/>`;
+    g+=`<rect x="${X(0)}" y="${Y(mz1)}" width="${c.cavDepth*s}" height="${c.mouthH*s}" fill="#f4e9d5" fill-opacity=".72" stroke="#a97c48" stroke-width="1" stroke-dasharray="6 4"/>`;
+    g+=`<rect x="${X(0)}" y="${Y(c.zc+P.Th/2)}" width="${c.L*s}" height="${P.Th*s}" fill="#e6c497" fill-opacity=".55" stroke="#8a5a28" stroke-width="1.1" stroke-dasharray="7 4"/>`;
+    if(c.protr>0){
+      g+=`<rect x="${X(P.DB)}" y="${Y(c.zc+P.Th/2)}" width="${c.protr*s}" height="${P.Th*s}" fill="#eed3ab" stroke="#8a6a44" stroke-width="1.1"/>`;
+      g+=`<line x1="${X(P.DB)}" y1="${Y(zA)}" x2="${X(P.DB)}" y2="${Y(zB)}" stroke="#7d5a34" stroke-width=".8" stroke-dasharray="4 5"/>`;
+    }
+    g+=`<line x1="${X(-P.LA)-10}" y1="${Y(c.zc)}" x2="${X(P.DB)+12}" y2="${Y(c.zc)}" stroke="#b08a5c" stroke-width=".7" stroke-dasharray="12 3 2 3"/>`;
+    g+=sDimH(X(0), X(c.cavDepth), Y(zA)+30, `眼深 ${fmt(c.cavDepth,0)}`);
+    g+=sDimH(X(0), X(c.L), Y(z1)-14, `L ${fmt(c.L,0)}`);
+    if(c.protr>0) g+=sDimH(X(P.DB), X(P.DB)+c.protr*s, Y(z1)-34, `p ${fmt(c.protr,0)}`);
+    g+=sDimH(X(-P.LA), X(0), Y(zA)+54, `LA ${P.LA}`);
+    g+=sDimV(Y(z1), Y(z0), X(-P.LA)-22, `H ${P.H}`);
+    g+=sDimV(Y(c.zc+P.Th/2), Y(c.zc-P.Th/2), X(-P.LA)-48, `Th ${P.Th}`);
+    g+=`<text x="${X(P.DB/2)}" y="${Y(zB)-12}" text-anchor="middle" font-size="10.5" fill="#7d5a34">卯材</text>`;
+    g+=`<text x="${X(-P.LA/2)}" y="${Y(z1)-12}" text-anchor="middle" font-size="10.5" fill="#7d5a34">榫材</text>`;
+    if(zA>0.5) g+=`<text x="${X(P.DB/2)}" y="${Y(zA)+15}" text-anchor="middle" font-size="9" fill="#a4947e">卯材高 ${P.HB}（截断）</text>`;
+    cards.push({t:"主视图（沿卯材宽度方向）", g});
+  }
+
+  /* ---- A–A 水平剖面 ---- */
+  {
+    const f=mkFrame(-P.LA, P.DB+2, 0, P.W, 46);
+    const X=f.X, Y=f.Y, s=f.s;
+    let g="";
+    g+=`<rect x="${X(-P.LA)}" y="${Y(P.W)}" width="${P.LA*s}" height="${P.W*s}" fill="#e2c093" stroke="#7d5a34" stroke-width="1.3"/>`;
+    g+=`<rect x="${X(0)}" y="${Y(P.W)}" width="${P.DB*s}" height="${P.W*s}" fill="#c9a172" stroke="#7d5a34" stroke-width="1.3"/>`;
+    g+=`<rect x="${X(0)}" y="${Y(my0)}" width="${c.cavDepth*s}" height="${c.mouthW*s}" fill="#fbf6ea" stroke="#8a6a44" stroke-width=".9" stroke-dasharray="6 4"/>`;
+    g+=`<rect x="${X(0)}" y="${Y(c.yc+P.Tw/2)}" width="${c.L*s}" height="${P.Tw*s}" fill="#eed3ab" stroke="#8a6a44" stroke-width="1.1"/>`;
+    if(c.protr>0) g+=`<rect x="${X(P.DB)}" y="${Y(c.yc+P.Tw/2)}" width="${c.protr*s}" height="${P.Tw*s}" fill="#eed3ab" stroke="#8a6a44" stroke-width="1.1"/>`;
+    g+=`<line x1="${X(-P.LA)-10}" y1="${Y(c.yc)}" x2="${X(P.DB)+8}" y2="${Y(c.yc)}" stroke="#b08a5c" stroke-width=".7" stroke-dasharray="12 3 2 3"/>`;
+    g+=sDimH(X(-P.LA), X(P.DB), Y(0)+28, `W ${P.W}`);
+    g+=sDimV(Y(c.yc+P.Tw/2), Y(c.yc-P.Tw/2), X(-P.LA)-22, `Tw ${P.Tw}`);
+    g+=sDimV(Y(my1), Y(my0), X(P.DB)+24, `眼宽 ${fmt(c.mouthW,1)}`);
+    g+=`<text x="${X(0)+7}" y="${Y(P.W)+16}" font-size="10" fill="#a4392b">A</text>`;
+    g+=`<text x="${X(0)+7}" y="${Y(0)-6}" font-size="10" fill="#a4392b">A</text>`;
+    cards.push({t:"A–A 剖面（俯视 · 过榫头中线）", g});
+  }
+
+  /* ---- 左视图：卯材端面 ---- */
+  {
+    const f=mkFrame(0, P.W, zA, zB, 54);
+    const X=f.X, Y=f.Y, s=f.s;
+    let g="";
+    g+=`<rect x="${X(0)}" y="${Y(zB)}" width="${P.W*s}" height="${(zB-zA)*s}" fill="#c9a172" stroke="#7d5a34" stroke-width="1.3"/>`;
+    g+=`<rect x="${X(my0)}" y="${Y(mz1)}" width="${c.mouthW*s}" height="${c.mouthH*s}" fill="#f6efe2" stroke="#8a6a44" stroke-width="1.1" stroke-dasharray="7 4"/>`;
+    g+=`<line x1="${X(P.W/2)}" y1="${Y(zB)-8}" x2="${X(P.W/2)}" y2="${Y(zA)+8}" stroke="#b08a5c" stroke-width=".7" stroke-dasharray="10 3 2 3"/>`;
+    g+=sDimH(X(0), X(P.W), Y(zA)+30, `W ${P.W}`);
+    g+=sDimH(X(0), X(my0), Y(zA)+52, `边距 ${fmt((P.W-c.mouthW)/2,1)}`);
+    g+=sDimH(X(my0), X(my1), Y(mz1)-12, `眼宽 ${fmt(c.mouthW,1)}`);
+    g+=sDimV(Y(mz1), Y(mz0), X(P.W)+22, `眼高 ${fmt(c.mouthH,1)}`);
+    g+=`<text x="${X(P.W/2)}" y="${Y(zB)-14}" text-anchor="middle" font-size="10" fill="#7d5a34">榫眼口（虚线）</text>`;
+    cards.push({t:"左视图（卯材端面 · 防劈裂边距）", g});
+  }
+
+  /* ---- 配合详图 ---- */
+  {
+    const K=14;
+    const gapPx=Math.max(9, P.c*K);
+    const cx=DW/2-20, cy=DH/2+12;
+    let g="";
+    g+=`<rect x="${cx-160}" y="${cy-76}" width="160" height="152" fill="#c9a172" stroke="#7d5a34" stroke-width="1.3"/>`;
+    g+=`<rect x="${cx+gapPx}" y="${cy-56}" width="150" height="112" fill="#eed3ab" stroke="#8a6a44" stroke-width="1.1"/>`;
+    g+=`<line x1="${cx}" y1="${cy-104}" x2="${cx}" y2="${cy+104}" stroke="#a4392b" stroke-width=".9" stroke-dasharray="6 4"/>`;
+    g+=`<line x1="${cx+gapPx}" y1="${cy-104}" x2="${cx+gapPx}" y2="${cy+104}" stroke="#a4392b" stroke-width=".9" stroke-dasharray="6 4"/>`;
+    g+=sDimH(cx, cx+gapPx, cy-118, `c ${fmt(P.c,1)}`);
+    g+=`<text x="${cx-80}" y="${cy-88}" text-anchor="middle" font-size="11" fill="#7d5a34">榫眼壁</text>`;
+    g+=`<text x="${cx+gapPx+75}" y="${cy+96}" text-anchor="middle" font-size="11" fill="#7d5a34">榫头</text>`;
+    g+=`<text x="${cx+gapPx+75}" y="${cy+114}" text-anchor="middle" font-size="9.5" fill="#a4947e">单侧间隙按 ×${K} 绘制</text>`;
+    cards.push({t:"配合详图（榫头 / 眼壁间隙）", g});
+  }
+  return cards;
+}
+function renderDraft(){
+  const cards = draftCards();
+  document.getElementById("draftBox").innerHTML = cards.map(cd=>
+    '<div class="drawCard"><h4>'+cd.t+'</h4><svg viewBox="0 0 '+DW+' '+DH+'" xmlns="http://www.w3.org/2000/svg">'+cd.g+'</svg></div>'
+  ).join("");
+}
+
+/* ============================================================
+   8. 备料 / 排样 / 工序 / 辅料
+   ============================================================ */
+function renderBOM(){
+  const c=G, P=c.P;
+  const rows=[
+    {n:"榫材 · 横枨", sec:`${P.W}×${P.H}`, net:c.lenTenon, blank:c.blankT, vol:c.volT, w:c.wT, cost:c.cT, note:"一端做榫头"},
+    {n:"卯材 · 立柱", sec:`${P.W}×${P.DB}`, net:c.lenPost, blank:c.blankP, vol:c.volP, w:c.wP, cost:c.cP, note:c.through?"透眼":"盲眼"}
+  ];
+  document.getElementById("bomBox").innerHTML =
+  '<table><thead><tr><th>构件</th><th>规格 mm</th><th class="num">净长</th><th class="num">下料长</th><th class="num">材积 m³</th><th class="num">重量 kg</th><th class="num">料价 ¥</th><th>加工</th></tr></thead><tbody>'+
+  rows.map(r=>`<tr><td>${r.n}</td><td>${r.sec}</td><td class="num">${fmt(r.net,0)}</td><td class="num">${fmt(r.blank,0)}</td><td class="num">${r.vol.toFixed(4)}</td><td class="num">${fmt(r.w,2)}</td><td class="num">${fmt(r.cost,1)}</td><td style="color:var(--muted2);font-size:11px">${r.note}</td></tr>`).join("")+
+  '</tbody><tfoot><tr><td colspan="4">合计（下料余量 20 mm/件）</td><td class="num">'+(c.volT+c.volP).toFixed(4)+'</td><td class="num">'+fmt(c.weight,2)+'</td><td class="num">'+fmt(c.cT+c.cP,1)+'</td><td></td></tr></tfoot></table>'+
+  '<div style="display:flex;gap:18px;flex-wrap:wrap;margin-top:10px;font-size:11.5px;color:var(--muted)">'+
+    `<span>料价 ¥${fmt(c.cT+c.cP,1)}</span>`+
+    `<span>工时 ${fmt(c.mins,0)} min · 人工 ¥${fmt(c.labor,1)}</span>`+
+    `<span>单节点综合成本 <b style="color:var(--acc2)">¥${fmt(c.cost,1)}</b></span>`+
+    `<span>净材积利用率 ${fmt((c.Vtenon+c.Vpost-c.Vcav)/((c.volT+c.volP)*1e9)*100,1)}%</span>`+
+  '</div>';
+}
+function nest(pieces, cap, mode){
+  let list = pieces.slice();
+  if(mode==="best") list.sort((a,b)=>b.len-a.len);
+  const bars=[];
+  for(const p of list){
+    let done=false;
+    for(const b of bars){
+      if(b.used + p.len <= cap){ b.items.push(p); b.used += p.len; done=true; break; }
+    }
+    if(!done) bars.push({items:[p], used:p.len});
+  }
+  return bars;
+}
+function renderLayout(){
+  const c=G, cap=2000;
+  const pieces=[];
+  for(let i=1;i<=4;i++) pieces.push({name:"榫材 "+i, len:c.blankT, kind:"t"});
+  for(let i=1;i<=2;i++) pieces.push({name:"卯材 "+i, len:c.blankP, kind:"p"});
+  const A=nest(pieces,cap,"first"), B=nest(pieces,cap,"best");
+  const total=pieces.reduce((s,x)=>s+x.len,0);
+  const stat=(bars)=>({n:bars.length, util:total/(bars.length*cap)*100, waste:bars.reduce((s,b)=>s+(cap-b.used),0)});
+  const sa=stat(A), sb=stat(B);
+  const better = sb.n<=sa.n ? "最优适应" : "首次适应";
+  document.getElementById("layoutBox").innerHTML =
+  '<table><thead><tr><th>策略</th><th class="num">用原木</th><th class="num">利用率</th><th class="num">余料 mm</th></tr></thead><tbody>'+
+  `<tr><td>首次适应</td><td class="num">${sa.n} 根</td><td class="num">${fmt(sa.util,1)}%</td><td class="num">${fmt(sa.waste,0)}</td></tr>`+
+  `<tr><td>最优适应（降序）</td><td class="num">${sb.n} 根</td><td class="num">${fmt(sb.util,1)}%</td><td class="num">${fmt(sb.waste,0)}</td></tr>`+
+  '</tbody></table>'+
+  '<div class="lgd"><i style="background:#c08f59"></i>榫材 4 根<i style="background:#9a6b3c"></i>卯材 2 根<i style="background:#efe7d8;border:1px solid var(--line2)"></i>余料</div>'+
+  '<div style="margin-top:9px">'+
+  B.map((b,i)=>`<div class="barrow"><div class="bl">原木 #${i+1}<u>已用 ${fmt(b.used,0)} / 2000 mm</u></div>`+
+    '<div class="bar">'+
+    b.items.map(it=>`<div title="${it.name} ${Math.round(it.len)} mm" style="width:${it.len/cap*100}%;background:${it.kind==="t"?"#c08f59":"#9a6b3c"}"></div>`).join("")+
+    `<div style="flex:1"></div></div>`+
+    `<div class="bv">余 ${fmt(cap-b.used,0)} mm · 利用 ${fmt(b.used/cap*100,1)}%</div></div>`).join("")+
+  '</div><div class="note" style="margin-top:10px">按 4 根横枨 + 2 根立柱计；建议 <b>'+better+'</b>，共 <b>'+Math.min(sa.n,sb.n)+'</b> 根 2000 mm 原木，余料可留作样榫试装。</div>';
+}
+function renderCost(){
+  const c=G, mat=c.cT+c.cP, lab=c.labor, tot=Math.max(mat+lab,1);
+  const pct=x=>fmt(x/tot*100,1);
+  document.getElementById("costBox").innerHTML =
+   '<div class="costbar"><div style="width:'+(mat/tot*100)+'%;background:#c08f59"></div><div style="width:'+(lab/tot*100)+'%;background:#8b6b47"></div></div>'+
+   '<div class="costlist">'+
+     `<div><i style="background:#c08f59"></i>材料 <b>¥${fmt(mat,1)}</b><u>${pct(mat)}%</u></div>`+
+     `<div><i style="background:#8b6b47"></i>人工 <b>¥${fmt(lab,1)}</b><u>${pct(lab)}%</u></div>`+
+   '</div>'+
+   `<div class="costtot">单节点合计 <b>¥${fmt(c.cost,1)}</b><u>工时 ${fmt(c.mins,0)} min × 60 元/工时</u></div>`+
+   `<div class="note" style="margin-top:9px">每 10 件节点约 <b>¥${fmt(c.cost*10,0)}</b>；人工占 ${pct(lab)}%，减工时比换料更直接地降本。</div>`;
+}
+function renderChain(){
+  const c=G;
+  document.getElementById("chainBox").innerHTML =
+  '<div class="chain">'+c.chain.map((n,i)=>`<div class="node ${n.on?"on":""}"><span class="idx">${i+1}</span><span class="nm">${n.name}<span style="display:block;font-size:10px;color:var(--muted2)">${n.note}</span></span><span class="tm">${n.min} min</span><input type="checkbox" data-node="${n.id}" ${n.on?"checked":""}></div>`).join("")+'</div>'+
+  `<div class="note dark" style="margin-top:10px">合计工时 <b>${fmt(c.mins,1)} min</b>（约 ${fmt(c.mins/60,2)} 工时）· 人工 <b>¥${fmt(c.labor,1)}</b>　按 60 元/工时计。</div>`;
+  document.querySelectorAll("#chainBox input[data-node]").forEach(el=>{
+    el.addEventListener("change", ()=>{
+      store.chain[el.dataset.node] = el.checked;
+      saveStore(); G=compute(); renderAll(false);
+    });
+  });
+}
+function renderAux(){
+  const c=G, P=c.P;
+  const glue = ((c.Vcav/1000)*0.9 + 3).toFixed(1);
+  const tips = {
+    straight:["划线以肩为基准，先锯榫再凿眼，眼口略小于榫 0.1–0.2 mm 靠修肩找正。","闷榫底部留 3–5 mm 容胶腔，避免顶实后胶液无路可走。","试装以手掌推力能到位为准，不可用锤硬砸。"],
+    through:["透榫出榫段锯十字缝加木楔，楔长约为出榫量的 2/3。","加楔前先干装定位，涂胶后一次敲到位，防止楔偏。","外露榫头可留 2 mm 后期刨平，避免崩边。"],
+    dovetail:["斜颈需从卯材侧面滑入，装配顺序要写进工序卡。","燕尾角控制在 6°–12°，过大时卯材边角易崩。","先在废料上试切一组，确认滑配手感再上活。"],
+    mitre:["45° 割角与榫肩一次锯成，避免二次修整破坏接缝。","割角处可贴薄胶纸定位，防止涂胶后滑移。","试装重点看外侧接缝是否严丝合缝。"]
+  }[state.joint];
+  document.getElementById("auxBox").innerHTML =
+  '<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px"><div>'+
+  '<table><thead><tr><th>辅料</th><th class="num">用量</th><th>说明</th></tr></thead><tbody>'+
+  `<tr><td>木工胶（PVA）</td><td class="num">${glue} g</td><td style="color:var(--muted2)">榫头与眼壁双面涂胶</td></tr>`+
+  `<tr><td>木楔</td><td class="num">${c.through?"1 件":"—"}</td><td style="color:var(--muted2)">${c.through?"出榫段锯缝加楔":"闷榫不需要"}</td></tr>`+
+  '<tr><td>砂纸</td><td class="num">P120 / P240</td><td style="color:var(--muted2)">榫肩不得磨圆</td></tr>'+
+  '<tr><td>蜡 / 油</td><td class="num">少量</td><td style="color:var(--muted2)">装配面薄涂可防胶死</td></tr>'+
+  '</tbody></table>'+
+  `<div class="note" style="margin-top:10px">刀具：锯（锯路 ${fmt(1.2+Math.min(2,P.Tw/20),1)} mm）· 凿（${Math.max(6,Math.round(P.Th/4)*2)} / ${Math.max(6,Math.round(P.Tw/4)*2)} mm）· 划线刀 · 角尺。</div>`+
+  '</div><div>'+
+  `<div class="note dark" style="line-height:1.85"><b>工艺提示（${c.joint.name}）</b><br>${tips.map((t,i)=>`${i+1}. ${t}`).join("<br>")}</div>`+
+  `<div class="note" style="margin-top:10px">当前配合：榫眼口比榫头每侧大 <b>${fmt(P.c,1)} mm</b>，属于<b>${P.c<0.6?"轻打入":(P.c>2?"松配":"手推入")}</b>。含水率 ${mat().mc}%，加工后 48 h 内完成装配为宜。</div>`+
+  '</div></div>';
+}
+function renderFormulas(){
+  const c=G, P=c.P;
+  document.getElementById("formulaBox").innerHTML =
+    `榫眼口 = Tw + 2c = ${P.Tw} + 2×${fmt(P.c,1)} = <b>${fmt(c.mouthW,1)} × ${fmt(c.mouthH,1)}</b> mm`+
+    `　｜　榫长 = ${c.through?`DB + p = ${P.DB} + ${P.p}`:`L = ${P.L}`} = <b>${fmt(c.L,0)}</b> mm<br>`+
+    `承载 = min(τ许用·Tw·Th, σ挤压·Tw·眼深·0.8) = <b>${fmt(c.Fcap/1000,2)} kN</b>　｜　安全系数 = 承载 / F = <b>${fmt(c.SF,2)}</b>`+
+    (c.joint.dovetail?`<br>燕尾端宽 = Tw + 2L·tanα = <b>${fmt(c.tipW,1)}</b> mm，斜度提供抗拉拔锁定`:"");
+}
+
+/* ============================================================
+   9. 档案：模板 / 配方 / 版本 / 评论
+   ============================================================ */
+function renderTemplates(){
+  document.getElementById("tplList").innerHTML = PRESETS.map(p=>
+    `<div class="tpl" data-p="${p.id}"><b>${p.name}</b><span>${JOINTS[p.joint].name} · ${p.sub}</span><span>榫材 ${p.P.W}×${p.P.H} · 榫长 ${p.P.L} mm</span><em>点击套用 →</em></div>`
+  ).join("");
+  document.querySelectorAll("#tplList .tpl").forEach(el=>{
+    el.addEventListener("click", ()=>{
+      const p=PRESETS.find(x=>x.id===el.dataset.p);
+      applyPreset(p); toast(`已套用模板：${p.name}`);
+    });
+  });
+}
+function applyPreset(p){
+  state.joint=p.joint; state.mat=p.mat;
+  state.params=Object.assign({}, state.params, p.P);
+  state.F=p.F;
+  G=compute(); sceneCache=null; syncRail();
+  document.getElementById("matSel").value=state.mat;
+  renderAll(true);
+}
+function renderRecipes(){
+  const box=document.getElementById("recipeList");
+  if(!store.recipes.length){
+    box.innerHTML='<div class="empty">还没有配方。调好参数后点「存为配方」，<br>下次可一键复用或导出给同行。</div>'; return;
+  }
+  box.innerHTML = store.recipes.map(r=>
+    `<div class="li"><div class="grow"><b>${r.name}</b><span>${JOINTS[r.joint]?JOINTS[r.joint].name:""} · ${r.P.W}×${r.P.H} · ${r.src||"本地保存"}</span></div>
+     <div class="acts"><button data-apply="${r.id}">套用</button><button data-exp="${r.id}">导出</button><button data-del="${r.id}">删</button></div></div>`
+  ).join("");
+  box.querySelectorAll("[data-apply]").forEach(b=>b.addEventListener("click",()=>{
+    const r=store.recipes.find(x=>x.id===b.dataset.apply);
+    state.joint=r.joint; state.mat=r.mat; state.params=Object.assign({},state.params,r.P); state.F=r.F||1200;
+    G=compute(); sceneCache=null; syncRail(); document.getElementById("matSel").value=state.mat; renderAll(true);
+    toast(`已套用配方：${r.name}`);
+  }));
+  box.querySelectorAll("[data-exp]").forEach(b=>b.addEventListener("click",()=>{
+    const r=store.recipes.find(x=>x.id===b.dataset.exp);
+    download(JSON.stringify({app:"TengMuStudio",version:2,recipe:r},null,2), `${r.name}.json`, "application/json");
+  }));
+  box.querySelectorAll("[data-del]").forEach(b=>b.addEventListener("click",()=>{
+    store.recipes=store.recipes.filter(x=>x.id!==b.dataset.del);
+    saveStore(); renderRecipes(); toast("配方已删除");
+  }));
+}
+function renderVersions(){
+  const box=document.getElementById("versionList");
+  if(!store.versions.length){
+    box.innerHTML='<div class="empty">还没有快照。点「记快照」保存当前参数，<br>之后可对比差异或一键回滚。</div>'; return;
+  }
+  box.innerHTML = store.versions.map(v=>
+    `<div class="li"><div class="grow"><b>${v.name}</b><span>${new Date(v.ts).toLocaleString("zh-CN",{hour12:false})} · ${JOINTS[v.joint]?JOINTS[v.joint].name:""} · ${v.P.W}×${v.P.H}</span></div>
+     <div class="acts"><button data-diff="${v.id}">对比</button><button data-back="${v.id}">恢复</button><button data-vdel="${v.id}">删</button></div></div>`
+  ).join("");
+  box.querySelectorAll("[data-diff]").forEach(b=>b.addEventListener("click",()=>showDiff(b.dataset.diff)));
+  box.querySelectorAll("[data-back]").forEach(b=>b.addEventListener("click",()=>{
+    const v=store.versions.find(x=>x.id===b.dataset.back);
+    state.joint=v.joint; state.mat=v.mat; state.params=Object.assign({},state.params,v.P); state.F=v.F||1200;
+    G=compute(); sceneCache=null; syncRail(); document.getElementById("matSel").value=state.mat; renderAll(true);
+    toast(`已恢复到：${v.name}`);
+  }));
+  box.querySelectorAll("[data-vdel]").forEach(b=>b.addEventListener("click",()=>{
+    store.versions=store.versions.filter(x=>x.id!==b.dataset.vdel); saveStore(); renderVersions();
+  }));
+}
+function showDiff(id){
+  const v=store.versions.find(x=>x.id===id);
+  const box=document.getElementById("diffBox");
+  if(!v){ box.innerHTML=""; return; }
+  const diffs=[];
+  PDEF.forEach(d=>{
+    const a=v.P[d.k], b=state.params[d.k];
+    if(a!=null && b!=null && Math.abs(a-b)>1e-6) diffs.push(`${d.n}：${fmt(a,1)} → ${fmt(b,1)} ${d.u}`);
+  });
+  if(v.joint!==state.joint) diffs.unshift(`节点类型：${JOINTS[v.joint].name} → ${JOINTS[state.joint].name}`);
+  if(v.mat!==state.mat) diffs.unshift(`材种：${MATS.find(m=>m.id===v.mat).name} → ${mat().name}`);
+  box.innerHTML = `<div class="note ${diffs.length?"dark":""}"><b>与「${v.name}」相比</b><br>${
+    diffs.length? diffs.map(x=>"· "+x).join("<br>") : "参数完全一致，没有改动。"}</div>`;
+}
+function renderComments(){
+  const box=document.getElementById("commentList");
+  const list=store.comments.slice().sort((a,b)=>b.ts-a.ts);
+  box.innerHTML = list.length ? list.map(cm=>
+    `<div class="comment"><div class="meta"><b>${cm.anchor||"整体"}</b><span>${new Date(cm.ts).toLocaleString("zh-CN",{hour12:false})}</span><span style="margin-left:auto;cursor:pointer;color:var(--muted2)" data-cdel="${cm.id}">删除</span></div><div>${escapeHtml(cm.text)}</div></div>`
+  ).join("") : '<div class="empty">选中一个参数作为锚点，写下意见；<br>工匠打开分享链接就能看到对应位置。</div>';
+  box.querySelectorAll("[data-cdel]").forEach(b=>b.addEventListener("click",()=>{
+    store.comments=store.comments.filter(x=>x.id!==b.dataset.cdel); saveStore(); renderComments();
+  }));
+  box.querySelectorAll(".comment .meta b").forEach(b=>b.addEventListener("click",()=>{
+    const k=PDEF.find(d=>d.n===b.textContent||d.k===b.textContent);
+    if(k) focusParam(k.k);
+  }));
+  const sel=document.getElementById("cmtAnchor");
+  if(sel) sel.innerHTML = '<option value="整体">整体</option>' + PDEF.map(d=>`<option value="${d.k}">${d.n}</option>`).join("");
+}
+function escapeHtml(s){
+  return String(s).replace(/[&<>"']/g, m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+}
+
+/* ============================================================
+   10. 导出
+   ============================================================ */
+function download(text, name, type){
+  const blob = new Blob([text], {type: type||"text/plain;charset=utf-8"});
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(blob); a.download=name;
+  document.body.appendChild(a); a.click();
+  setTimeout(()=>{URL.revokeObjectURL(a.href); a.remove();},400);
+  toast(`已导出 ${name}`);
+}
+function exportPNG(){
+  render3D();
+  const off=document.createElement("canvas");
+  off.width=canvas.width; off.height=canvas.height;
+  const c2=off.getContext("2d");
+  c2.fillStyle="#fffdf8"; c2.fillRect(0,0,off.width,off.height);
+  c2.drawImage(canvas,0,0);
+  off.toBlob(b=>{
+    const a=document.createElement("a");
+    a.href=URL.createObjectURL(b); a.download=`榫卯_${JOINTS[state.joint].name}.png`;
+    document.body.appendChild(a); a.click();
+    setTimeout(()=>{URL.revokeObjectURL(a.href); a.remove();},400);
+    toast("已导出 PNG");
+  });
+}
+function exportSVG(){
+  const cards=draftCards();
+  const W=DW*2+36, H=DH*2+80;
+  let inner=`<rect width="${W}" height="${H}" fill="#fffdf8"/>`;
+  inner+=`<text x="24" y="32" font-size="18" font-family="Noto Serif SC,serif" fill="#7d4a1f">榫卯节点图样 · ${JOINTS[state.joint].name}</text>`;
+  inner+=`<text x="24" y="50" font-size="11" fill="#8a7a63">${G.P.W}×${G.P.H} 截面 · 榫长 ${fmt(G.L,0)} · 配合 ${fmt(G.P.c,1)} mm · 单位 mm · ${new Date().toLocaleDateString("zh-CN")}</text>`;
+  cards.forEach((cd,i)=>{
+    const x=18+(i%2)*DW, y=64+Math.floor(i/2)*DH;
+    inner+=`<g transform="translate(${x},${y})"><rect x="0" y="0" width="${DW}" height="${DH}" fill="#fdfaf3" stroke="#e2d7c5"/>`+
+      `<text x="14" y="20" font-size="11" fill="#7d6d59">${cd.t}</text>${cd.g}</g>`;
+  });
+  const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${inner}</svg>`;
+  download(svg, `榫卯图样_${JOINTS[state.joint].name}.svg`, "image/svg+xml");
+}
+function exportOBJ(){
+  const parts=buildScene();
+  let obj=`# TengMu Studio / 榫卯节点 ${JOINTS[state.joint].name} / 单位 mm\n`;
+  let vi=1;
+  for(const part of parts){
+    obj+=`o ${part.id}\n`;
+    const verts=[], faces=[];
+    for(const f of part.faces){
+      const idx=[];
+      for(const p of f.p){ verts.push(p); idx.push(vi++); }
+      faces.push(idx);
+    }
+    verts.forEach(p=>obj+=`v ${p[0].toFixed(2)} ${p[1].toFixed(2)} ${p[2].toFixed(2)}\n`);
+    faces.forEach(f=>obj+=`f ${f.join(" ")}\n`);
+  }
+  download(obj, `榫卯节点_${JOINTS[state.joint].name}.obj`, "text/plain");
+}
+function exportSTL(){
+  const parts=buildScene();
+  let out=`solid tengmu_${state.joint}\n`;
+  for(const part of parts){
+    for(const f of part.faces){
+      for(let i=1;i<f.p.length-1;i++){
+        const a=f.p[0], b=f.p[i], c=f.p[i+1];
+        out+=" facet normal 0 0 0\n  outer loop\n";
+        [a,b,c].forEach(v=>out+=`   vertex ${v[0].toFixed(3)} ${v[1].toFixed(3)} ${v[2].toFixed(3)}\n`);
+        out+="  endloop\n endfacet\n";
+      }
+    }
+  }
+  out+=`endsolid tengmu_${state.joint}`;
+  download(out, `榫卯节点_${JOINTS[state.joint].name}.stl`, "text/plain");
+}
+function exportBomCsv(){
+  const c=G, P=c.P;
+  const rows=[
+    ["构件","规格(mm)","净长(mm)","下料长(mm)","材积(m³)","重量(kg)","料价(元)","加工"],
+    ["榫材·横枨",`${P.W}×${P.H}`,fmt(c.lenTenon,0),fmt(c.blankT,0),c.volT.toFixed(5),fmt(c.wT,3),fmt(c.cT,2),"一端做榫头"],
+    ["卯材·立柱",`${P.W}×${P.DB}`,fmt(c.lenPost,0),fmt(c.blankP,0),c.volP.toFixed(5),fmt(c.wP,3),fmt(c.cP,2),c.through?"透眼":"盲眼"]
+  ];
+  download("\ufeff"+rows.map(r=>r.map(x=>`"${x}"`).join(",")).join("\r\n"), `备料清单_${JOINTS[state.joint].name}.csv`, "text/csv;charset=utf-8");
+}
+function exportChainCsv(){
+  const c=G;
+  const rows=[["序号","工序","说明","工时(min)","启用"]];
+  c.chain.forEach((n,i)=>rows.push([i+1,n.name,n.note,n.min,n.on?"是":"否"]));
+  rows.push(["","合计","",c.mins,""]);
+  download("\ufeff"+rows.map(r=>r.map(x=>`"${x}"`).join(",")).join("\r\n"), `工序卡_${JOINTS[state.joint].name}.csv`, "text/csv;charset=utf-8");
+}
+function exportParams(){
+  const data={app:"TengMuStudio",version:2,joint:state.joint,mat:state.mat,params:state.params,F:state.F,req:state.req};
+  download(JSON.stringify(data,null,2), `榫卯参数_${JOINTS[state.joint].name}.json`, "application/json");
+}
+function exportProject(){
+  const data={app:"TengMuStudio",version:2,project:true,joint:state.joint,mat:state.mat,params:state.params,F:state.F,req:state.req,
+    chain:store.chain,runtime:{mins:G.mins,cost:G.cost,Fcap:G.Fcap,SF:G.SF}};
+  download(JSON.stringify(data,null,2), `榫卯项目_${JOINTS[state.joint].name}.json`, "application/json");
+}
+function buildExportBox(){
+  const items=[["PNG 渲染图","png"],["SVG 图样","svg"],["参数 JSON","json"],["项目 JSON","project"],["OBJ 模型","obj"],["STL 模型","stl"],["备料 CSV","bom"],["工序 CSV","chain"],["读取项目","load"]];
+  document.getElementById("exportBox").innerHTML = items.map(([n,k])=>`<button class="btn sm" data-ex="${k}">${n}</button>`).join("");
+  document.querySelectorAll("#exportBox [data-ex]").forEach(b=>b.addEventListener("click",()=>{
+    const k=b.dataset.ex;
+    if(k==="png") exportPNG();
+    else if(k==="svg") exportSVG();
+    else if(k==="json") exportParams();
+    else if(k==="project") exportProject();
+    else if(k==="obj") exportOBJ();
+    else if(k==="stl") exportSTL();
+    else if(k==="bom") exportBomCsv();
+    else if(k==="chain") exportChainCsv();
+    else if(k==="load") document.getElementById("filePick").click();
+  }));
+}
+function importFile(file){
+  const rd=new FileReader();
+  rd.onload=()=>{
+    try{
+      const d=JSON.parse(rd.result);
+      const src = d.project? d : (d.recipe? d.recipe : d);
+      const P0 = src.params || src.P;
+      if(src.joint) state.joint=src.joint;
+      if(src.mat) state.mat=src.mat;
+      if(P0) state.params=Object.assign({}, state.params, P0);
+      if(src.F) state.F=src.F;
+      if(src.req) state.req=src.req;
+      if(d.chain) store.chain=d.chain;
+      G=compute(); sceneCache=null; syncRail();
+      document.getElementById("matSel").value=state.mat;
+      renderAll(true); saveStore();
+      toast("已载入："+(src.name||"参数文件"));
+    }catch(e){ toast("文件解析失败，请检查 JSON 格式"); }
+  };
+  rd.readAsText(file);
+}
+
+/* ============================================================
+   11. 分享 / 快照 / 自检
+   ============================================================ */
+function shareLink(){
+  const payload={j:state.joint,m:state.mat,P:state.params,F:state.F,r:state.req};
+  const b64=btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
+  const url=location.href.split("#")[0]+"#p="+b64;
+  const done=()=>toast("只读链接已复制，可直接发给工匠");
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(url).then(done).catch(()=>window.prompt("复制下面的只读链接：", url));
+  }else{
+    window.prompt("复制下面的只读链接：", url);
+  }
+}
+function applyHash(){
+  const h=location.hash;
+  if(!h.startsWith("#p=")) return false;
+  try{
+    const d=JSON.parse(decodeURIComponent(escape(atob(h.slice(3)))));
+    state.joint=d.j||"straight"; state.mat=d.m||"pine";
+    state.params=Object.assign({},state.params,d.P||{});
+    state.F=d.F||1200; state.req=d.r||2.0;
+    state.readonly=true;
+    return true;
+  }catch(e){ return false; }
+}
+function snapshot(){
+  const name=(prompt("给这个版本起个名字：", `${JOINTS[state.joint].name} · ${new Date().toLocaleTimeString("zh-CN",{hour12:false})}`)||"").trim();
+  if(!name) return;
+  store.versions.unshift({id:uid(), ts:Date.now(), name, joint:state.joint, mat:state.mat, P:Object.assign({},state.params), F:state.F, req:state.req});
+  store.versions=store.versions.slice(0,12);
+  saveStore(); renderVersions(); toast("已记录快照："+name);
+}
+function runSelfTest(silent){
+  const c=compute();
+  const results=[];
+  const ok=(name,cond,detail)=>results.push({name, ok:!!cond, detail});
+  const sc=buildScene();
+  ok("几何体积为正", c.Vtenon>0 && c.Vcav>0, `榫头 ${fmt(c.Vtenon/1000,1)} / 去除 ${fmt(c.Vcav/1000,1)} cm³`);
+  ok("榫眼口 = Tw + 2c", Math.abs(c.mouthW-(c.P.Tw+2*c.P.c))<1e-6, `${fmt(c.mouthW,2)} mm`);
+  ok("榫长与出榫一致", c.through? Math.abs(c.protr-(c.L-c.P.DB))<1e-6 : true, c.through?`p=${fmt(c.protr,1)}`:"盲榫无出榫");
+  ok("眼深不超过卯材厚", c.cavDepth<=c.P.DB+1e-6, `${fmt(c.cavDepth,1)} / ${c.P.DB}`);
+  ok("承载力有限且为正", isFinite(c.Fcap) && c.Fcap>0, `${fmt(c.Fcap/1000,2)} kN`);
+  ok("安全系数有效", isFinite(c.SF) && c.SF>0, fmt(c.SF,2));
+  ok("备料长大于净长", c.blankT>c.lenTenon && c.blankP>c.lenPost, `${fmt(c.blankT,0)} / ${fmt(c.blankP,0)} mm`);
+  ok("检查项已求值", c.checks.every(x=>x.val!=null && x.val!==""), `${c.checks.length} 项`);
+  ok("三维多面体可构建", sc.every(p=>p.faces.length>0), sc.map(p=>p.faces.length).join(" + ")+" 面");
+  ok("导出面数充足", sc.reduce((s,p)=>s+p.faces.length,0)>10, "OBJ / STL 可生成");
+  const cfgT={joint:"straight",mat:"pine",F:state.F,req:state.req,Wmax:140,Hmax:140,costMax:200,
+              pop:16,gens:8,seed:7,base:Object.assign({},state.params)};
+  const r1=nsga2(cfgT), r2=nsga2(cfgT);
+  ok("优化器可复现", r1.front.length>0 && r1.front.map(s=>s.obj.join(",")).join("|")===r2.front.map(s=>s.obj.join(",")).join("|"),
+     `${r1.front.length} 个前沿解，两次一致`);
+  ok("前沿解全部可行", r1.front.every(s=>s.feasible && s.viol===0), "约束违背度为 0");
+  const a1=ahpWeights(1/5,1,5);
+  ok("AHP 权重归一且一致", a1.ok && Math.abs(a1.w[0]+a1.w[1]+a1.w[2]-1)<1e-9, `CR=${fmt(a1.CR,3)}`);
+  const passed=results.filter(r=>r.ok).length;
+  document.getElementById("selftestBox").innerHTML =
+    `<div style="margin-bottom:8px;font-size:11.5px;color:var(--muted)">${passed}/${results.length} 项通过 · ${new Date().toLocaleTimeString("zh-CN",{hour12:false})}</div>`+
+    results.map(r=>`<div class="row" data-ok="${r.ok?1:0}"><i></i>${r.name}<span>${r.detail||""}</span></div>`).join("");
+  document.getElementById("selftestBox").dataset.done="1";
+  if(!silent) toast(`自检完成：${passed}/${results.length} 通过`);
+}
+
+/* ============================================================
+   13. 智能设计：多目标优化（NSGA-II）+ AHP 决策 + 多智能体协同流水线
+   ============================================================ */
+
+/* ---- 13.1 目标向量与评价函数 ---- */
+const OBJ_DEF = [
+  {k:"cap",  n:"节点承载力", u:"kN",  dir:"max"},
+  {k:"cost", n:"单节点成本", u:"元",  dir:"min"},
+  {k:"mins", n:"单节点工时", u:"min", dir:"min"}
+];
+
+/* 把内核结果映射成「目标 + 约束违背度」。约束处理沿用 Deb 的约束支配：
+   可行解永远支配不可行解；两个都不可行时，违背度小者胜。 */
+function evaluate(jointId, matId, P, F, req, costMax){
+  const P2 = clampFor(jointId, Object.assign({}, P));
+  const M = MATS.find(m=>m.id===matId) || MATS[0];
+  const c = computeFor(jointId, matId, P2, F, req, null);
+  const overCost = costMax ? Math.max(0, (c.cost - costMax)/costMax) : 0;
+  const viol = c.badCount + Math.max(0, req - c.SF)*2 + overCost*2;
+  return {
+    joint:jointId, mat:matId, matName:M.name, P:P2, c,
+    cap:c.Fcap/1000, cost:c.cost, mins:c.mins, sf:c.SF, weight:c.weight,
+    bad:c.badCount, warn:c.warnCount, viol,
+    feasible:(c.badCount===0 && c.SF>=req && overCost===0)
+  };
+}
+
+/* ---- 13.2 可复现随机数（mulberry32）：同一个种子在任何机器上结果一致 ---- */
+function makeRng(seed){
+  let a = (seed>>>0) || 1;
+  return function(){
+    a = (a + 0x6D2B79F5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+/* ---- 13.3 决策变量与搜索空间 ----
+   染色体 x = [W, H, DB, rTw, rTh, rL]
+   rTw / rTh 是榫宽、榫厚相对截面的比例，rL 是榫长相对卯材厚的比例。
+   用比例编码而不是绝对尺寸，是为了让交叉变异后的个体天然落在耦合约束内。 */
+function spaceBounds(cfg){
+  return [
+    [60, cfg.Wmax], [60, cfg.Hmax], [40, Math.min(120, cfg.Wmax)],
+    [0.22, 0.70], [0.22, 0.70], [0.30, 1.00]
+  ];
+}
+function decode(x, base, cfg){
+  const P = Object.assign({}, base);
+  P.W  = Math.round(x[0]);
+  P.H  = Math.round(x[1]);
+  P.DB = Math.round(x[2]);
+  P.Tw = Math.round(P.W*x[3]);
+  P.Th = Math.round(P.H*x[4]);
+  if(JOINTS[cfg.joint].mode==="through"){
+    P.p = Math.round(12 + x[5]*28);
+    P.L = P.DB + P.p;
+  }else{
+    P.L = Math.round(Math.max(20, (P.DB-4)*x[5]));
+  }
+  return clampFor(cfg.joint, P);
+}
+function seedChromosomes(cfg){
+  const B = spaceBounds(cfg), seeds = [];
+  const fit = (v,i)=>clamp(v, B[i][0], B[i][1]);
+  const P = state.params;
+  if(cfg.joint===state.joint){
+    const through = JOINTS[cfg.joint].mode==="through";
+    const rL = through ? (P.p-12)/28 : P.L/Math.max(1,(P.DB-4));
+    seeds.push([fit(P.W,0), fit(P.H,1), fit(P.DB,2), fit(P.Tw/P.W,3), fit(P.Th/P.H,4), fit(rL,5)]);
+  }
+  seeds.push([fit(90,0), fit(90,1), fit(70,2), 0.45, 0.45, 0.85]);
+  seeds.push([fit(110,0), fit(100,1), fit(80,2), 0.52, 0.48, 0.70]);
+  seeds.push([fit(76,0), fit(70,1), fit(52,2), 0.36, 0.40, 0.95]);
+  return seeds;
+}
+
+/* ---- 13.4 NSGA-II ---- */
+function makeInd(x, cfg){
+  const P = decode(x, cfg.base, cfg);
+  const ev = evaluate(cfg.joint, cfg.mat, P, cfg.F, cfg.req, cfg.costMax);
+  return {x:x.slice(), P:P, ev:ev, obj:[ev.cap, ev.cost, ev.mins],
+          viol:ev.viol, feasible:ev.feasible, rank:0, crowd:0};
+}
+function dominates(a, b){
+  if(a.feasible && !b.feasible) return true;
+  if(!a.feasible && b.feasible) return false;
+  if(!a.feasible && !b.feasible) return a.viol < b.viol;
+  let better = false;
+  for(let i=0;i<OBJ_DEF.length;i++){
+    const dir = OBJ_DEF[i].dir==="max" ? 1 : -1;
+    const d = dir*(a.obj[i]-b.obj[i]);
+    if(d < -1e-9) return false;
+    if(d > 1e-9) better = true;
+  }
+  return better;
+}
+function fastSort(pop){
+  const n = pop.length;
+  const S = pop.map(()=>[]), nD = pop.map(()=>0), fronts = [[]];
+  for(let p=0;p<n;p++){
+    for(let q=0;q<n;q++){
+      if(p===q) continue;
+      if(dominates(pop[p], pop[q])) S[p].push(q);
+      else if(dominates(pop[q], pop[p])) nD[p]++;
+    }
+    if(nD[p]===0){ pop[p].rank = 0; fronts[0].push(p); }
+  }
+  let i = 0;
+  while(i<fronts.length && fronts[i].length){
+    const next = [];
+    for(const p of fronts[i]){
+      for(const q of S[p]){
+        nD[q]--;
+        if(nD[q]===0){ pop[q].rank = i+1; next.push(q); }
+      }
+    }
+    if(next.length) fronts.push(next);
+    i++;
+  }
+  return fronts;
+}
+function crowdDist(pop, front){
+  const L = front.length;
+  if(!L) return;
+  front.forEach(p=>{ pop[p].crowd = 0; });
+  if(L<=2){ front.forEach(p=>{ pop[p].crowd = Infinity; }); return; }
+  for(let m=0;m<OBJ_DEF.length;m++){
+    const s = front.slice().sort((a,b)=>pop[a].obj[m]-pop[b].obj[m]);
+    pop[s[0]].crowd = Infinity;
+    pop[s[L-1]].crowd = Infinity;
+    const range = pop[s[L-1]].obj[m] - pop[s[0]].obj[m];
+    if(range <= 1e-9) continue;
+    for(let k=1;k<L-1;k++){
+      pop[s[k]].crowd += (pop[s[k+1]].obj[m] - pop[s[k-1]].obj[m]) / range;
+    }
+  }
+}
+function tourney(pop, rng){
+  const a = pop[Math.floor(rng()*pop.length)];
+  const b = pop[Math.floor(rng()*pop.length)];
+  if(a.rank !== b.rank) return a.rank < b.rank ? a : b;
+  return a.crowd >= b.crowd ? a : b;
+}
+function crossover(p1, p2, B, rng){
+  const x = [];
+  for(let i=0;i<B.length;i++){
+    if(rng() < 0.9){
+      const t = rng();
+      x.push(clamp(p1.x[i]*t + p2.x[i]*(1-t), B[i][0], B[i][1]));
+    }else{
+      x.push(rng() < 0.5 ? p1.x[i] : p2.x[i]);
+    }
+  }
+  return x;
+}
+function mutate(x, B, rng, pm){
+  const y = x.slice();
+  for(let i=0;i<B.length;i++){
+    if(rng() < pm){
+      const span = B[i][1] - B[i][0];
+      const step = (rng() < 0.5 ? -1 : 1) * span * 0.25 * rng();
+      y[i] = clamp(y[i] + step, B[i][0], B[i][1]);
+    }
+  }
+  return y;
+}
+function nsga2(cfg){
+  const rng = makeRng(cfg.seed);
+  const B = spaceBounds(cfg);
+  const rnd = k => B[k][0] + rng()*(B[k][1]-B[k][0]);
+  const seeds = seedChromosomes(cfg);
+  let pop = [];
+  for(let i=0;i<cfg.pop;i++){
+    pop.push(makeInd(i<seeds.length ? seeds[i] : B.map((_,k)=>rnd(k)), cfg));
+  }
+  const history = [];
+  for(let g=0; g<cfg.gens; g++){
+    const fronts = fastSort(pop);
+    fronts.forEach(f=>crowdDist(pop, f));
+    const kids = [];
+    while(kids.length < cfg.pop){
+      const p1 = tourney(pop, rng), p2 = tourney(pop, rng);
+      kids.push(makeInd(mutate(crossover(p1, p2, B, rng), B, rng, 1/B.length), cfg));
+    }
+    const all = pop.concat(kids);
+    const fs = fastSort(all);
+    const next = [];
+    for(const f of fs){
+      crowdDist(all, f);
+      if(next.length + f.length <= cfg.pop){
+        f.forEach(i=>next.push(all[i]));
+      }else{
+        const sorted = f.slice().sort((a,b)=>all[b].crowd - all[a].crowd);
+        for(const i of sorted){
+          if(next.length >= cfg.pop) break;
+          next.push(all[i]);
+        }
+        break;
+      }
+    }
+    pop = next;
+    const feas = pop.filter(x=>x.feasible);
+    history.push({
+      gen:g+1,
+      front: feas.length,
+      bestCost: feas.length ? Math.min.apply(null, feas.map(x=>x.obj[1])) : null,
+      bestCap:  feas.length ? Math.max.apply(null, feas.map(x=>x.obj[0])) : null
+    });
+  }
+  const fronts = fastSort(pop);
+  fronts.forEach(f=>crowdDist(pop, f));
+  const front = fronts[0].map(i=>pop[i]).filter(x=>x.feasible);
+  const nearest = pop.slice().sort((a,b)=>a.viol-b.viol)[0];
+  return {pop, front, history, nearest};
+}
+
+/* ---- 13.5 AHP：判断矩阵 → 权重 + 一致性检验 ---- */
+const AHP_SCALE = [1/9, 1/7, 1/5, 1/3, 1, 3, 5, 7, 9];
+const AHP_SCALE_LABEL = ["1/9","1/7","1/5","1/3","1","3","5","7","9"];
+function ahpWeights(a12, a13, a23){
+  const A = [
+    [1, a12, a13],
+    [1/a12, 1, a23],
+    [1/a13, 1/a23, 1]
+  ];
+  const w = A.map(row=>Math.pow(row.reduce((s,v)=>s*v,1), 1/3));
+  const sum = w.reduce((s,v)=>s+v,0);
+  const wn = w.map(v=>v/sum);
+  const Aw = A.map(row=>row.reduce((s,v,i)=>s+v*wn[i],0));
+  const lam = Aw.reduce((s,v,i)=>s+v/wn[i],0)/3;
+  const CI = (lam-3)/2;
+  const CR = CI/0.58;                      // n=3 时 RI=0.58
+  return {A, w:wn, lam, CI, CR, ok:CR<0.1};
+}
+function scoreSolutions(list, w){
+  if(!list.length) return [];
+  const mins=[Infinity,Infinity,Infinity], maxs=[-Infinity,-Infinity,-Infinity];
+  list.forEach(s=>s.obj.forEach((v,i)=>{ mins[i]=Math.min(mins[i],v); maxs[i]=Math.max(maxs[i],v); }));
+  return list.map(s=>{
+    let sc = 0;
+    for(let i=0;i<OBJ_DEF.length;i++){
+      const range = maxs[i]-mins[i];
+      const norm = range<=1e-9 ? 1
+        : (OBJ_DEF[i].dir==="max" ? (s.obj[i]-mins[i])/range : (maxs[i]-s.obj[i])/range);
+      sc += w[i]*norm;
+    }
+    /* 提醒项是软约束：不改变支配关系，但每项扣 0.05 分，避免带工艺隐患的解排到前面 */
+    const penalty = 0.05 * (s.ev ? s.ev.warn : 0);
+    return Object.assign({}, s, {score:sc - penalty, penalty});
+  }).sort((a,b)=>b.score-a.score);
+}
+
+/* ---- 13.6 多智能体：角色卡与交接契约 ---- */
+const AGENTS = [
+  {id:"A1", name:"需求解析智能体", role:"把自然语言需求与约束表单翻译成可计算的设计目标",
+   in:"需求文本 + 约束表单", out:"目标向量、候选节点与材种、搜索空间"},
+  {id:"A2", name:"参数生成智能体", role:"在约束空间内用 NSGA-II 搜索候选参数集",
+   in:"搜索空间 + 种子", out:"候选种群与 Pareto 前沿"},
+  {id:"A3", name:"强度校核智能体", role:"逐个调用内核校核承载力与可制造性，剔除不可行解",
+   in:"候选种群", out:"校核表（承载 / 安全系数 / 不合格项）"},
+  {id:"A4", name:"工艺成本智能体", role:"按工序卡与备料规则核算工时、材料与单节点成本",
+   in:"可行解", out:"工艺成本表"},
+  {id:"A5", name:"综合评审智能体", role:"用 AHP 权重对前沿解排序，给出推荐方案、理由与风险",
+   in:"前沿解 + AHP 权重", out:"推荐方案 + 评审意见"}
+];
+
+/* A1 的解析规则是显式的关键词表，不是黑箱：命中哪条规则就写进交接文件 */
+function parseRequirement(cfg){
+  const t = String(cfg.text||"");
+  const hit = kw => t.indexOf(kw) >= 0;
+  const flags = {
+    承载优先: hit("尽量强")||hit("更高强度")||hit("强度越高")||hit("重载")||hit("受力大")||hit("大荷载")||hit("抗拉")||hit("拉拔"),
+    成本优先: hit("成本低")||hit("尽量低")||hit("便宜")||hit("低成本")||hit("省钱")||hit("预算")||hit("经济")||hit("控制成本"),
+    工时优先: hit("省工")||hit("批量")||hit("效率")||hit("快"),
+    抗拉拔:   hit("抗拉")||hit("拉拔")||hit("箱角")||hit("抽屉"),
+    正面隐蔽: hit("正面不见")||hit("隐蔽")||hit("暗榫"),
+    硬材:     hit("硬木")||hit("花梨")||hit("橡木")||hit("白栎")||hit("水曲柳"),
+    轻量:     hit("轻")||hit("便携")
+  };
+  /* 承载力达标已经是硬约束，所以默认把权重压向成本与工时；
+     只有需求文本明确要求「更强」时，才把权重推向承载力。 */
+  let a12 = 1/3, a13 = 1, a23 = 3;
+  if(flags.承载优先 && flags.成本优先){ a12 = 1; a13 = 3; a23 = 3; }
+  else if(flags.承载优先){ a12 = 5; a13 = 5; a23 = 1; }
+  else if(flags.成本优先){ a12 = 1/5; a13 = 1; a23 = 5; }
+  else if(flags.工时优先){ a12 = 1; a13 = 1/5; a23 = 1/5; }
+
+  let joints = ["straight","through","mitre","dovetail"];
+  if(flags.抗拉拔) joints = ["dovetail","straight"];
+  else if(flags.正面隐蔽) joints = ["straight","mitre"];
+  if(cfg.joint && cfg.joint!=="auto") joints = [cfg.joint];
+
+  let mats = MATS.map(m=>m.id);
+  if(flags.硬材) mats = ["oak","rose","ash"];
+  else if(flags.成本优先) mats = ["pine","fir","elm"];
+  else if(flags.轻量) mats = ["fir","pine","bamboo"];
+  if(cfg.mat && cfg.mat!=="auto") mats = [cfg.mat];
+
+  return {
+    flags, a12, a13, a23,
+    joints: joints.slice(0,2),
+    mats: mats.slice(0,2),
+    goals:{
+      承载力下限_kN: fmt(cfg.F*cfg.req/1000,2),
+      成本上限_元: cfg.costMax,
+      截面上限_mm: cfg.Wmax+"×"+cfg.Hmax,
+      要求安全系数: cfg.req
+    },
+    space:{ 决策变量:"W, H, DB, Tw/W, Th/H, L/(DB-4)", 编码:"比例编码 + clampFor 兜底" }
+  };
+}
+
+function runAgents(cfg){
+  const log = [];
+  const handoff = (from, to, payload)=>{
+    log.push({seq:log.length+1, from, to, ts:new Date().toISOString().slice(11,19), payload});
+  };
+  const goal = parseRequirement(cfg);
+  handoff("用户", "A1", {需求文本:cfg.text, 约束:{F:cfg.F, req:cfg.req, Wmax:cfg.Wmax, Hmax:cfg.Hmax, costMax:cfg.costMax}});
+  handoff("A1", "A2", {命中规则:goal.flags, 目标:goal.goals, 候选节点:goal.joints, 候选材种:goal.mats, 搜索空间:goal.space});
+
+  const combos = [];
+  goal.joints.forEach((j,ji)=>goal.mats.forEach((m,mi)=>{
+    combos.push({joint:j, mat:m, key:j+"/"+m, ci:combos.length});
+  }));
+  const runs = combos.map((cb, k)=>{
+    const sub = Object.assign({}, cfg, {joint:cb.joint, mat:cb.mat, seed:(cfg.seed + k*7919)>>>0});
+    const r = nsga2(sub);
+    return {cb, r};
+  });
+  const front = [];
+  runs.forEach(({cb, r})=>{
+    r.front.forEach(ind=>{ ind.combo = cb; front.push(ind); });
+  });
+  handoff("A2", "A3", {
+    组合数:combos.length,
+    组合:combos.map(c=>JOINTS[c.joint].name+"·"+MATS.find(m=>m.id===c.mat).name),
+    种群:cfg.pop, 代数:cfg.gens, 评估次数:combos.length*cfg.pop*(cfg.gens+1),
+    前沿解:front.length
+  });
+
+  const verified = front.map(s=>({
+    节点:JOINTS[s.ev.joint].name, 材种:s.ev.matName,
+    承载力_kN:fmt(s.ev.cap,2), 安全系数:fmt(s.ev.sf,2),
+    不合格项:s.ev.bad, 提醒项:s.ev.warn
+  }));
+  const rejected = runs.reduce((s,{r})=>s + (r.pop.length - r.front.length), 0);
+  handoff("A3", "A4", {校核通过:front.length, 剔除:rejected, 校核表:verified.slice(0,6)});
+
+  const costed = front.map(s=>({
+    节点:JOINTS[s.ev.joint].name, 材种:s.ev.matName,
+    工时_min:fmt(s.ev.mins,0), 材料_元:fmt(s.ev.c.cT+s.ev.c.cP,1),
+    单节点成本_元:fmt(s.ev.cost,1), 总重_kg:fmt(s.ev.weight,2)
+  }));
+  handoff("A4", "A5", {工艺成本表:costed.slice(0,6), 成本上限:cfg.costMax});
+
+  const ahp = ahpWeights(goal.a12, goal.a13, goal.a23);
+  const ranked = scoreSolutions(front, ahp.w);
+  const best = ranked[0] || null;
+  handoff("A5", "用户", best ? {
+    推荐:JOINTS[best.ev.joint].name+"·"+best.ev.matName+" "+best.P.W+"×"+best.P.H,
+    承载力_kN:fmt(best.ev.cap,2), 成本_元:fmt(best.ev.cost,1), 工时_min:fmt(best.ev.mins,0),
+    得分:fmt(best.score,3), 权重:ahp.w.map(v=>fmt(v,3))
+  } : {推荐:null, 原因:"当前约束下没有可行解"});
+  return {goal, combos, runs, front, ranked, best, ahp, log};
+}
+
+/* ---- 13.7 智能设计页：状态、渲染与事件 ---- */
+let ai = {cfg:null, res:null, front:[], ranked:[], ahp:{a12:1/3,a13:1,a23:3}, playing:false, hit:[]};
+const AI_COLORS = ["#9a5f2c","#3f5c4b","#7d4a1f","#b0741c","#5c6f84","#8a5a7a"];
+
+function aiReadForm(){
+  const num = (id,d,lo,hi)=>{ const el=document.getElementById(id); const v=el?Number(el.value):d; return clamp(isFinite(v)&&v? v : d, lo, hi); };
+  return {
+    text: (document.getElementById("aiText").value||"").trim(),
+    F: num("aiF", state.F, 100, 8000),
+    req: state.req,
+    Wmax: num("aiW", 140, 60, 200),
+    Hmax: num("aiH", 140, 60, 200),
+    costMax: num("aiCost", 200, 20, 2000),
+    joint: document.getElementById("aiJoint").value,
+    mat: document.getElementById("aiMat").value,
+    pop: Math.round(num("aiPop", 30, 12, 80)),
+    gens: Math.round(num("aiGen", 20, 5, 60)),
+    seed: Math.round(num("aiSeed", 20261214, 1, 2147483647)),
+    base: Object.assign({}, state.params)
+  };
+}
+function aiFillForm(){
+  const set=(id,v)=>{ const el=document.getElementById(id); if(el) el.value=v; };
+  set("aiF", state.F); set("aiW", 140); set("aiH", 140); set("aiCost", 200);
+  set("aiPop", 30); set("aiGen", 20); set("aiSeed", 20261214);
+  const j=document.getElementById("aiJoint"), m=document.getElementById("aiMat");
+  if(j && !j.options.length){
+    j.innerHTML = `<option value="auto">自动（由 A1 判定）</option>` +
+      Object.entries(JOINTS).map(([k,v])=>`<option value="${k}">${v.name}</option>`).join("");
+  }
+  if(m && !m.options.length){
+    m.innerHTML = `<option value="auto">自动（由 A1 判定）</option>` +
+      MATS.map(x=>`<option value="${x.id}">${x.name}</option>`).join("");
+  }
+}
+function renderAgentFlow(done){
+  const box=document.getElementById("agentFlow");
+  if(!box) return;
+  box.innerHTML = AGENTS.map((a,i)=>`
+    <div class="ag ${i<done?"done":""} ${i===done?"run":""}">
+      <div class="agid">${a.id}</div>
+      <div class="agname">${a.name}</div>
+      <div class="agrole">${a.role}</div>
+      <div class="agio">入：${a.in}　→　出：${a.out}</div>
+    </div>`).join("");
+}
+function logRow(m){
+  const p = JSON.stringify(m.payload, null, 1).replace(/</g,"&lt;");
+  return `<div class="lg"><div class="lgh"><b>${m.seq}</b>${m.from} → ${m.to}<span>${m.ts}</span></div><pre>${p}</pre></div>`;
+}
+function buildOpinion(best, ranked, res, cfg){
+  const reasons = [], risks = [];
+  const ahp = ahpWeights(ai.ahp.a12, ai.ahp.a13, ai.ahp.a23);
+  reasons.push(`AHP 权重：承载 ${fmt(ahp.w[0]*100,0)}% · 成本 ${fmt(ahp.w[1]*100,0)}% · 工时 ${fmt(ahp.w[2]*100,0)}%，一致性 CR=${fmt(ahp.CR,3)}${ahp.ok?"（通过）":"（未通过，建议调整判断）"}`);
+  const hitFlags = Object.keys(res.goal.flags).filter(k=>res.goal.flags[k]);
+  reasons.push(`A1 命中规则：${hitFlags.length?hitFlags.join("、"):"无（按默认成本优先）"}；判定矩阵 a12=${fmt(res.goal.a12,2)}、a13=${fmt(res.goal.a13,2)}、a23=${fmt(res.goal.a23,2)}`);
+  if(res.goal.flags.抗拉拔) reasons.push("需求文本命中「抗拉拔」，候选节点收敛为燕尾榫与直榫");
+  if(res.goal.flags.正面隐蔽) reasons.push("需求文本命中「正面隐蔽」，候选节点收敛为直榫与格肩榫");
+  reasons.push(`在 ${ranked.length} 个前沿解中综合得分最高（${fmt(best.score,3)}）${best.penalty>0?`，其中提醒项扣分 ${fmt(best.penalty,2)}`:"，无提醒项扣分"}`);
+  reasons.push(`承载力 ${fmt(best.ev.cap,2)} kN ≥ 目标 ${fmt(cfg.F*cfg.req/1000,2)} kN，安全系数 ${fmt(best.ev.sf,2)}`);
+  reasons.push(`单节点成本 ¥${fmt(best.ev.cost,1)} ≤ 上限 ¥${fmt(cfg.costMax)}，工时 ${fmt(best.ev.mins,0)} min`);
+  if(best.ev.warn>0){
+    risks.push(`仍有 ${best.ev.warn} 项提醒：${best.ev.c.checks.filter(c=>c.lv==="warn").map(c=>c.name).join("、")}`);
+  }
+  risks.push("前沿解只覆盖本系统内置的四种节点与七种材种，实际选型还要看纹理、含水率与批量工艺");
+  risks.push("工时按 60 元/工时估算，换工价后成本排序会变，需重新运行");
+  return {reasons, risks};
+}
+function solLine(s){
+  const j=JOINTS[s.ev.joint];
+  return `${j.name} · ${s.ev.matName} · ${s.P.W}×${s.P.H} 截面 · 榫 ${s.P.Tw}×${s.P.Th}` +
+    (j.mode==="through" ? ` · 出榫 ${s.P.p}` : ` · 榫长 ${s.P.L}`) +
+    ` · 卯材 ${s.P.W}×${s.P.DB}`;
+}
+function renderAgentResult(){
+  const box=document.getElementById("agentResult");
+  if(!box) return;
+  if(!ai.front.length){
+    const near = ai.res && ai.res.runs.length ? ai.res.runs.map(r=>r.r.nearest).sort((a,b)=>a.viol-b.viol)[0] : null;
+    box.innerHTML = `<div class="note" style="border-color:#e8c7c0;background:#fdf0ee;color:#8d2f22">
+      当前约束下没有可行解。${near?`最接近可行的是 ${JOINTS[near.ev.joint].name}·${near.ev.matName}（违背度 ${fmt(near.viol,2)}，安全系数 ${fmt(near.ev.sf,2)}，成本 ¥${fmt(near.ev.cost,1)}）。`:""}
+      建议：放宽截面上限、降低设计荷载、换更硬的材种，或把成本上限调高后重新运行。</div>`;
+    return;
+  }
+  const best = ai.ranked[0];
+  const op = buildOpinion(best, ai.ranked, ai.res, ai.cfg);
+  const alts = ai.ranked.slice(1,4);
+  box.innerHTML = `
+    <div class="rec">
+      <div class="recH"><span class="tagx">A5 推荐</span><b>${solLine(best)}</b>
+        <button class="btn sm primary" id="btnApplyBest" style="margin-left:auto">应用到当前设计</button></div>
+      <div class="recM">
+        <div><span>承载力</span><b>${fmt(best.ev.cap,2)}<u>kN</u></b></div>
+        <div><span>安全系数</span><b>${fmt(best.ev.sf,2)}<u>≥${fmt(ai.cfg.req,1)}</u></b></div>
+        <div><span>单节点成本</span><b>¥${fmt(best.ev.cost,1)}</b></div>
+        <div><span>工时</span><b>${fmt(best.ev.mins,0)}<u>min</u></b></div>
+        <div><span>综合得分</span><b>${fmt(best.score,3)}</b></div>
+      </div>
+      <div class="recB">
+        <div><h4>评审理由</h4><ul>${op.reasons.map(r=>`<li>${r}</li>`).join("")}</ul></div>
+        <div><h4>风险与边界</h4><ul>${op.risks.map(r=>`<li>${r}</li>`).join("")}</ul></div>
+      </div>
+      ${alts.length?`<div class="alt"><span>备选</span>${alts.map((s,i)=>
+        `<button class="btn sm" data-alt="${i}">${JOINTS[s.ev.joint].name}·${s.ev.matName} ¥${fmt(s.ev.cost,1)} · ${fmt(s.ev.cap,2)}kN</button>`).join("")}</div>`:""}
+    </div>`;
+  document.getElementById("btnApplyBest").addEventListener("click", ()=>applySolution(best));
+  box.querySelectorAll("[data-alt]").forEach(b=>{
+    b.addEventListener("click", ()=>applySolution(alts[Number(b.dataset.alt)]));
+  });
+}
+function renderAhp(){
+  const box=document.getElementById("ahpBox");
+  if(!box) return;
+  const a=ai.ahp, r=ahpWeights(a.a12,a.a13,a.a23);
+  const sel=(id,val)=>`<select id="${id}">${AHP_SCALE.map((v,i)=>
+    `<option value="${i}" ${Math.abs(v-val)<1e-6?"selected":""}>${AHP_SCALE_LABEL[i]}</option>`).join("")}</select>`;
+  box.innerHTML = `
+    <div class="ahpRow">
+      <div class="ahpItem"><span>承载力 vs 成本</span>${sel("ahpA12",a.a12)}</div>
+      <div class="ahpItem"><span>承载力 vs 工时</span>${sel("ahpA13",a.a13)}</div>
+      <div class="ahpItem"><span>成本 vs 工时</span>${sel("ahpA23",a.a23)}</div>
+      <div class="ahpPresets">
+        <button class="btn sm" data-pre="cap">承载优先</button>
+        <button class="btn sm" data-pre="cost">成本优先</button>
+        <button class="btn sm" data-pre="time">工时优先</button>
+        <button class="btn sm" data-pre="balance">均衡</button>
+      </div>
+    </div>
+    <div class="ahpOut">
+      权重　承载 <b>${fmt(r.w[0]*100,1)}%</b>　成本 <b>${fmt(r.w[1]*100,1)}%</b>　工时 <b>${fmt(r.w[2]*100,1)}%</b>
+      <span>λmax=${fmt(r.lam,3)}　CI=${fmt(r.CI,3)}　CR=${fmt(r.CR,3)}　${r.ok?"一致性通过":"一致性未通过，建议调整判断"}</span>
+    </div>`;
+  const bind=(id,key)=>{
+    document.getElementById(id).addEventListener("change", e=>{
+      ai.ahp[key] = AHP_SCALE[Number(e.target.value)];
+      rerank();
+    });
+  };
+  bind("ahpA12","a12"); bind("ahpA13","a13"); bind("ahpA23","a23");
+  const PRESETS={cap:{a12:5,a13:5,a23:1}, cost:{a12:1/5,a13:1,a23:5}, time:{a12:1,a13:1/5,a23:1/5}, balance:{a12:1,a13:1,a23:1}};
+  box.querySelectorAll("[data-pre]").forEach(b=>{
+    b.addEventListener("click", ()=>{ ai.ahp = Object.assign({}, PRESETS[b.dataset.pre]); rerank(); });
+  });
+}
+function rerank(){
+  const r = ahpWeights(ai.ahp.a12, ai.ahp.a13, ai.ahp.a23);
+  ai.ranked = scoreSolutions(ai.front, r.w);
+  renderAhp(); renderAgentResult(); drawPareto(); renderParetoTable();
+}
+function drawPareto(){
+  const cv=document.getElementById("paretoCanvas");
+  if(!cv) return;
+  const dpr=Math.min(2, window.devicePixelRatio||1);
+  const W=cv.clientWidth||640, H=cv.clientHeight||300;
+  cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr);
+  const ctx=cv.getContext("2d");
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  ctx.clearRect(0,0,W,H);
+  ai.hit=[];
+  if(!ai.front.length){
+    ctx.fillStyle="#a4947e"; ctx.font="12px sans-serif";
+    ctx.fillText("运行协同设计后，这里显示 Pareto 前沿（横轴成本、纵轴承载力）", 16, H/2);
+    return;
+  }
+  const pad={l:54,r:18,t:18,b:38};
+  const xs=ai.front.map(s=>s.obj[1]), ys=ai.front.map(s=>s.obj[0]);
+  const x0=Math.min.apply(null,xs), x1=Math.max.apply(null,xs);
+  const y0=Math.min.apply(null,ys), y1=Math.max.apply(null,ys);
+  const fx=v=>pad.l + (x1===x0?0.5:(v-x0)/(x1-x0))*(W-pad.l-pad.r);
+  const fy=v=>H-pad.b - (y1===y0?0.5:(v-y0)/(y1-y0))*(H-pad.t-pad.b);
+  ctx.strokeStyle="#efe7d8"; ctx.lineWidth=1;
+  for(let i=0;i<=4;i++){
+    const yy=pad.t+(H-pad.t-pad.b)*i/4;
+    ctx.beginPath(); ctx.moveTo(pad.l,yy); ctx.lineTo(W-pad.r,yy); ctx.stroke();
+    const v=y1-(y1-y0)*i/4;
+    ctx.fillStyle="#a4947e"; ctx.font="10.5px sans-serif"; ctx.textAlign="right";
+    ctx.fillText(fmt(v,2), pad.l-6, yy+3);
+  }
+  ctx.strokeStyle="#e2d7c5";
+  ctx.beginPath(); ctx.moveTo(pad.l,pad.t); ctx.lineTo(pad.l,H-pad.b); ctx.lineTo(W-pad.r,H-pad.b); ctx.stroke();
+  ctx.fillStyle="#7d6d59"; ctx.textAlign="center"; ctx.font="11px sans-serif";
+  ctx.fillText("单节点成本（元）", (pad.l+W-pad.r)/2, H-10);
+  ctx.save(); ctx.translate(14,(pad.t+H-pad.b)/2); ctx.rotate(-Math.PI/2);
+  ctx.fillText("节点承载力（kN）", 0, 0); ctx.restore();
+  ctx.textAlign="left";
+  const best=ai.ranked[0];
+  ai.front.forEach(s=>{
+    const px=fx(s.obj[1]), py=fy(s.obj[0]);
+    const col=AI_COLORS[(s.combo?s.combo.ci:0)%AI_COLORS.length];
+    const r=Math.max(3, Math.min(9, 3+ (s.obj[2]-Math.min.apply(null,ai.front.map(z=>z.obj[2])))/40));
+    ctx.fillStyle=col; ctx.globalAlpha=0.78;
+    ctx.beginPath(); ctx.arc(px,py,r,0,Math.PI*2); ctx.fill();
+    ctx.globalAlpha=1;
+    ai.hit.push({x:px,y:py,s});
+  });
+  if(best){
+    const px=fx(best.obj[1]), py=fy(best.obj[0]);
+    ctx.strokeStyle="#a4392b"; ctx.lineWidth=2;
+    ctx.beginPath(); ctx.arc(px,py,10,0,Math.PI*2); ctx.stroke();
+    ctx.fillStyle="#a4392b"; ctx.font="11px sans-serif";
+    ctx.fillText("推荐", px+13, py+4);
+  }
+  const combos=[];
+  ai.front.forEach(s=>{ if(s.combo && combos.indexOf(s.combo.key)<0) combos.push(s.combo.key); });
+  ctx.font="10.5px sans-serif";
+  combos.forEach((k,i)=>{
+    const label=JOINTS[k.split("/")[0]].name+"·"+MATS.find(m=>m.id===k.split("/")[1]).name;
+    ctx.fillStyle=AI_COLORS[i%AI_COLORS.length];
+    ctx.fillRect(pad.l+12, pad.t+6+i*14, 8, 8);
+    ctx.fillStyle="#7d6d59";
+    ctx.fillText(label, pad.l+24, pad.t+14+i*14);
+  });
+}
+function renderParetoTable(){
+  const box=document.getElementById("paretoTable");
+  if(!box) return;
+  const stat=document.getElementById("paretoStat");
+  if(stat) stat.textContent = ai.front.length ? `前沿 ${ai.front.length} 解 · 组合 ${ai.res.combos.length} · 评估 ${ai.res.combos.length*ai.cfg.pop*(ai.cfg.gens+1)} 次` : "";
+  if(!ai.front.length){ box.innerHTML=""; return; }
+  const rows=ai.ranked.slice(0,12).map((s,i)=>`
+    <tr data-row="${i}">
+      <td>${i+1}</td>
+      <td>${JOINTS[s.ev.joint].name}</td>
+      <td>${s.ev.matName}</td>
+      <td class="num">${s.P.W}×${s.P.H}</td>
+      <td class="num">${s.P.Tw}×${s.P.Th}</td>
+      <td class="num">${JOINTS[s.ev.joint].mode==="through"?s.P.p:s.P.L}</td>
+      <td class="num">${fmt(s.ev.cap,2)}</td>
+      <td class="num">${fmt(s.ev.sf,2)}</td>
+      <td class="num">¥${fmt(s.ev.cost,1)}</td>
+      <td class="num">${fmt(s.ev.mins,0)}</td>
+      <td class="num">${fmt(s.score,3)}</td>
+      <td><button class="btn sm" data-apply="${i}">应用</button></td>
+    </tr>`).join("");
+  box.innerHTML = `
+    <div class="tblWrap">
+    <table>
+      <thead><tr><th>#</th><th>节点</th><th>材种</th><th class="num">截面</th><th class="num">榫宽×厚</th>
+        <th class="num">榫长/出榫</th><th class="num">承载 kN</th><th class="num">安全系数</th>
+        <th class="num">成本</th><th class="num">工时 min</th><th class="num">得分</th><th></th></tr></thead>
+      <tbody>${rows}</tbody>
+    </table>
+    </div>
+    <div class="note" style="margin-top:9px">点击表格行、散点或「应用」按钮，都可以把该解写回左侧参数区并刷新三维视图、图样与备料。</div>`;
+  box.querySelectorAll("[data-apply]").forEach(b=>{
+    b.addEventListener("click", e=>{ e.stopPropagation(); applySolution(ai.ranked[Number(b.dataset.apply)]); });
+  });
+  box.querySelectorAll("tbody tr").forEach(tr=>{
+    tr.addEventListener("click", ()=>applySolution(ai.ranked[Number(tr.dataset.row)]));
+  });
+}
+function applySolution(s){
+  if(!s) return;
+  state.joint = s.ev.joint;
+  state.mat = s.ev.mat;
+  state.params = Object.assign({}, state.params, s.P);
+  sceneCache = null;
+  G = compute();
+  syncRail();
+  schedule(true);
+  toast(`已应用：${JOINTS[s.ev.joint].name} · ${s.ev.matName} ${s.P.W}×${s.P.H}`);
+}
+function exportHandoff(){
+  if(!ai.res){ toast("先运行一次协同设计"); return; }
+  const data = {
+    app:"TengMuStudio", version:3, kind:"agent-handoff",
+    created:new Date().toISOString(),
+    cfg:{text:ai.cfg.text, F:ai.cfg.F, req:ai.cfg.req, Wmax:ai.cfg.Wmax, Hmax:ai.cfg.Hmax,
+         costMax:ai.cfg.costMax, pop:ai.cfg.pop, gens:ai.cfg.gens, seed:ai.cfg.seed},
+    goal:ai.res.goal,
+    ahp:ai.ahp,
+    front:ai.front.map(s=>({joint:s.ev.joint, mat:s.ev.mat, params:s.P,
+      cap_kN:Number(fmt(s.ev.cap,3)), cost:Number(fmt(s.ev.cost,2)), mins:Number(fmt(s.ev.mins,1)), sf:Number(fmt(s.ev.sf,3))})),
+    log:ai.res.log
+  };
+  download(JSON.stringify(data,null,2), "协同设计交接记录.json", "application/json;charset=utf-8");
+}
+function runAgentPipeline(){
+  if(ai.playing) return;
+  const btn=document.getElementById("btnRunAgents");
+  ai.cfg = aiReadForm();
+  ai.res = runAgents(ai.cfg);
+  ai.front = ai.res.front;
+  ai.ahp = {a12:ai.res.goal.a12, a13:ai.res.goal.a13, a23:ai.res.goal.a23};
+  ai.ranked = scoreSolutions(ai.front, ai.res.ahp.w);
+  ai.playing = true;
+  if(btn) btn.disabled = true;
+  const logBox=document.getElementById("agentLog");
+  renderAgentFlow(0);
+  logBox.innerHTML="";
+  let i=0;
+  const step=()=>{
+    if(i>=ai.res.log.length){
+      renderAgentFlow(AGENTS.length);
+      ai.playing=false;
+      if(btn) btn.disabled=false;
+      renderAhp(); renderAgentResult(); drawPareto(); renderParetoTable();
+      return;
+    }
+    logBox.insertAdjacentHTML("beforeend", logRow(ai.res.log[i++]));
+    renderAgentFlow(Math.min(AGENTS.length, i));
+    logBox.scrollTop = logBox.scrollHeight;
+    setTimeout(step, 240);
+  };
+  step();
+}
+
+/* ============================================================
+   12. Tab / 事件 / 初始化
+   ============================================================ */
+function switchTab(t){
+  state.tab=t;
+  document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on", b.dataset.tab===t));
+  ["design","draft","craft","archive","ai"].forEach(k=>{
+    document.getElementById("pane-"+k).hidden = (k!==t);
+  });
+  if(t==="design") render3D();
+  if(t==="draft") renderDraft();
+  if(t==="ai"){ aiFillForm(); renderAgentFlow(ai.res?AGENTS.length:0);
+    if(ai.front.length){ renderAhp(); renderAgentResult(); }
+    drawPareto(); renderParetoTable(); }
+  if(t==="archive"){
+    renderRecipes(); renderVersions(); renderComments();
+    const sb=document.getElementById("selftestBox");
+    if(sb && !sb.dataset.done) runSelfTest(true);
+  }
+  window.scrollTo({top:0,behavior:"instant"});
+}
+function wireTop(){
+  document.querySelectorAll("#nav button").forEach(b=>b.addEventListener("click",()=>switchTab(b.dataset.tab)));
+  document.querySelectorAll("#viewSeg button").forEach(b=>b.addEventListener("click",()=>setView(b.dataset.view)));
+  document.getElementById("tgExplode").addEventListener("change", e=>animateExplode(e.target.checked?1:0));
+  document.getElementById("tgLabels").addEventListener("change", e=>{ state.view.labels=e.target.checked; render3D(); });
+  document.getElementById("tgGrid").addEventListener("change", e=>{ state.view.grid=e.target.checked; render3D(); });
+  document.getElementById("tgSpin").addEventListener("change", e=>toggleSpin(e.target.checked));
+  document.getElementById("btnZoomIn").addEventListener("click", ()=>{ state.view.zoom=Math.min(3.2,state.view.zoom*1.12); render3D(); });
+  document.getElementById("btnZoomOut").addEventListener("click", ()=>{ state.view.zoom=Math.max(0.5,state.view.zoom*0.9); render3D(); });
+  document.getElementById("btnReset").addEventListener("click", ()=>{ animateExplode(1); setView("iso"); document.getElementById("tgExplode").checked=true; });
+  document.getElementById("btnSelfTest").addEventListener("click", ()=>{ switchTab("archive"); runSelfTest(); });
+  document.getElementById("btnExportGo").addEventListener("click", ()=>switchTab("archive"));
+  document.getElementById("btnSvgOut").addEventListener("click", exportSVG);
+  document.getElementById("btnPngOut").addEventListener("click", exportPNG);
+  document.getElementById("btnBomCsv").addEventListener("click", exportBomCsv);
+  document.getElementById("btnChainCsv").addEventListener("click", exportChainCsv);
+  document.getElementById("btnRunTest").addEventListener("click", runSelfTest);
+  document.getElementById("btnSnap").addEventListener("click", snapshot);
+  document.getElementById("btnSaveRecipe").addEventListener("click", ()=>{
+    const name=(prompt("配方名称：", `${JOINTS[state.joint].name}·${mat().name}·${state.params.W}×${state.params.H}`)||"").trim();
+    if(!name) return;
+    store.recipes.unshift({id:uid(), name, src:"本地保存 · "+new Date().toLocaleDateString("zh-CN"),
+      joint:state.joint, mat:state.mat, P:Object.assign({},state.params), F:state.F});
+    saveStore(); renderRecipes(); toast("配方已保存");
+  });
+  document.getElementById("btnImportRecipe").addEventListener("click", ()=>document.getElementById("filePick").click());
+  document.getElementById("btnAddComment").addEventListener("click", ()=>{
+    const txt=document.getElementById("cmtText").value.trim();
+    if(!txt){ toast("先写点内容"); return; }
+    store.comments.unshift({id:uid(), ts:Date.now(), anchor:document.getElementById("cmtAnchor").value, text:txt});
+    saveStore(); document.getElementById("cmtText").value=""; renderComments(); toast("评论已添加");
+  });
+  document.getElementById("cmtText").addEventListener("keydown", e=>{ if(e.key==="Enter") document.getElementById("btnAddComment").click(); });
+  document.getElementById("filePick").addEventListener("change", e=>{
+    const f=e.target.files[0]; if(f) importFile(f); e.target.value="";
+  });
+  document.getElementById("btnExitRo").addEventListener("click", ()=>{
+    state.readonly=false;
+    history.replaceState(null,"",location.pathname+location.search);
+    document.getElementById("readonlyBar").hidden=true;
+    document.querySelectorAll("#railLeft input,#railLeft select,#railLeft button").forEach(el=>el.disabled=false);
+    toast("已退出只读，可继续编辑");
+  });
+  document.getElementById("quickBox").innerHTML =
+    '<button class="btn sm" id="qPng">导出 PNG</button><button class="btn sm" id="qSnap">记快照</button><button class="btn sm" id="qShare">分享链接</button><button class="btn sm" id="qRecipe">存为配方</button>';
+  document.getElementById("qPng").addEventListener("click", exportPNG);
+  document.getElementById("qSnap").addEventListener("click", snapshot);
+  document.getElementById("qShare").addEventListener("click", shareLink);
+  document.getElementById("qRecipe").addEventListener("click", ()=>document.getElementById("btnSaveRecipe").click());
+  document.getElementById("btnRunAgents").addEventListener("click", runAgentPipeline);
+  document.getElementById("btnExportHandoff").addEventListener("click", exportHandoff);
+  document.getElementById("paretoCanvas").addEventListener("click", e=>{
+    if(!ai.hit.length) return;
+    const r=e.currentTarget.getBoundingClientRect();
+    const x=e.clientX-r.left, y=e.clientY-r.top;
+    let best=null, bd=1e9;
+    ai.hit.forEach(h=>{ const d=Math.hypot(h.x-x,h.y-y); if(d<bd){ bd=d; best=h; } });
+    if(best && bd<=14) applySolution(best.s);
+  });
+  window.addEventListener("resize", ()=>{ if(state.tab==="ai") drawPareto(); });
+}
+let saveTimer=null;
+function saveCurrent(){
+  clearTimeout(saveTimer);
+  saveTimer=setTimeout(()=>{
+    store.last={joint:state.joint, mat:state.mat, params:Object.assign({},state.params), F:state.F, req:state.req};
+    saveStore();
+  }, 700);
+}
+function init(){
+  loadStore();
+  state.params={HB:460,DB:70,LA:130,W:90,H:90,Tw:46,Th:40,L:76,p:0,c:1.5,r:6,alpha:10};
+  if(store.last){
+    state.joint=store.last.joint||"straight"; state.mat=store.last.mat||"pine";
+    state.params=Object.assign({},state.params,store.last.params||{});
+    state.F=store.last.F||1200; state.req=store.last.req||2.0;
+  }
+  const ro=applyHash();
+  if(ro) document.getElementById("readonlyBar").hidden=false;
+  G=compute();
+  buildRail();
+  aiFillForm(); renderAgentFlow(0);
+  renderTemplates(); renderRecipes(); renderVersions(); renderComments(); buildExportBox();
+  wireTop();
+  state.view.explode=1;
+  document.getElementById("tgExplode").checked=true;
+  fitCanvas();
+  renderAll(true);
+  render3D();
+  if(state.readonly){
+    document.querySelectorAll("#railLeft input,#railLeft select,#railLeft button").forEach(el=>el.disabled=true);
+    ["btnSnap","btnSaveRecipe","btnAddComment"].forEach(id=>{ const el=document.getElementById(id); if(el) el.disabled=true; });
+  }
+}
+init();
+</script>
+</body>
+</html>

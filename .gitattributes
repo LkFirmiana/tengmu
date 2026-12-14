@@ -1,0 +1,30 @@
+# 统一换行符：仓库内存 LF，检出时按平台自动转换
+* text=auto
+
+# 明确按二进制处理，不做换行转换
+*.glb binary
+*.gltf binary
+*.stl binary
+*.obj binary
+*.fbx binary
+*.step binary
+*.stp binary
+*.3mf binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.zip binary
+*.docx binary
+*.pptx binary
+*.pdf binary
+
+# Markdown 与源码统一 LF
+*.md text eol=lf
+*.py text eol=lf
+*.js text eol=lf
+*.ts text eol=lf
+*.json text eol=lf
+*.html text eol=lf
+*.css text eol=lf
