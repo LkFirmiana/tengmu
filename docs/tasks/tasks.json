@@ -1,0 +1,230 @@
+{
+  "project": "榫卯智构 TengMu Studio",
+  "updated": "2026-12-14",
+  "schema_version": 2,
+  "states": ["pending", "in_progress", "review", "done", "blocked"],
+  "state_rule": "pending → in_progress → review → done；卡住则置 blocked 并写 blocked_by；不许跳级，done 必须有 evidence",
+  "fields": {
+    "id": "任务号，T01 递增，永不复用",
+    "title": "动词开头，一句话说清做什么",
+    "phase": "所属阶段：setup / vertical-slice / core / boundary / integration",
+    "owner": "负责人，本项目全部为 P0；智能体不是负责人，只在 category 里标注参与方",
+    "depends_on": "依赖的任务号数组，空数组表示可立即开工",
+    "blocked_by": "卡在哪、需要谁解决；为空表示未卡",
+    "category": "任务分类，便于按类查看",
+    "deliverable": "交付物落在哪个文件或目录",
+    "acceptance": "验收步骤，每条可执行、可观察，含失败情形",
+    "evidence": "证据位置，docs/evidence/<任务号>.md",
+    "status": "状态，见 states 与 state_rule"
+  },
+  "tasks": [
+    {
+      "id": "T01",
+      "title": "填项目说明",
+      "phase": "setup",
+      "owner": "P0",
+      "depends_on": [],
+      "blocked_by": "",
+      "category": "起步",
+      "deliverable": "项目说明.md 全文",
+      "acceptance": [
+        "第一节的「做什么」「给谁用」「用户最后得到什么」三项均有实际内容，无占位符",
+        "第五节角色与目录边界表按「1 名成员 + 5 个智能体」的实际配置写明",
+        "全文通读无自相矛盾"
+      ],
+      "evidence": "docs/evidence/T01.md",
+      "status": "done"
+    },
+    {
+      "id": "T02",
+      "title": "写需求规格",
+      "phase": "setup",
+      "owner": "P0",
+      "depends_on": ["T01"],
+      "blocked_by": "",
+      "category": "起步",
+      "deliverable": "docs/specs/spec.md 全文",
+      "acceptance": [
+        "「首版用户能做成什么」不少于 3 条，全部动词开头、可当场验证",
+        "「明确不做」至少 3 条，每条写了原因",
+        "「首版成功判据」能用一句具体场景描述",
+        "全文不出现具体技术选型或代码"
+      ],
+      "evidence": "docs/evidence/T02.md",
+      "status": "done"
+    },
+    {
+      "id": "T03",
+      "title": "定义内核接口契约与设计规则",
+      "phase": "setup",
+      "owner": "P0",
+      "depends_on": ["T02"],
+      "blocked_by": "",
+      "category": "契约",
+      "deliverable": "docs/design/design.md、docs/design/rules.md、docs/design/adr/",
+      "acceptance": [
+        "每个接口都有 JSON 示例与字段表，含字段名、类型、单位、取值范围",
+        "写明失败形态（非法输入表现为参数被收敛，而不是报错）",
+        "规则库覆盖参数范围、几何关系、承载力、备料成本、工序工时、检查项、节点类型",
+        "规则库与代码逐条对照，检查项数量一致"
+      ],
+      "evidence": "docs/evidence/T03.md",
+      "status": "done"
+    },
+    {
+      "id": "T04",
+      "title": "初始化 git 仓库",
+      "phase": "setup",
+      "owner": "P0",
+      "depends_on": ["T01"],
+      "blocked_by": "",
+      "category": "起步",
+      "deliverable": "本地仓库 + 首次提交",
+      "acceptance": [
+        "git init 后在 main 分支完成首次提交",
+        ".gitignore 与 .gitattributes 已提交",
+        "提交信息带任务号"
+      ],
+      "evidence": "docs/evidence/T04.md",
+      "status": "done"
+    },
+    {
+      "id": "T05",
+      "title": "抽出纯函数内核并统一计算口径",
+      "phase": "vertical-slice",
+      "owner": "P0",
+      "depends_on": ["T03"],
+      "blocked_by": "",
+      "category": "垂直切片",
+      "deliverable": "index.html 中的 clampFor 与 computeFor",
+      "acceptance": [
+        "基准参数算出的承载力、安全系数、成本、工时、检查项数与改造前完全一致",
+        "界面、图样、导出、优化器、智能体五处均调用同一函数",
+        "代码中不存在第二处承载力或成本计算"
+      ],
+      "evidence": "docs/evidence/T05.md",
+      "status": "done"
+    },
+    {
+      "id": "T06",
+      "title": "实现 NSGA-II 多目标优化",
+      "phase": "core",
+      "owner": "P0",
+      "depends_on": ["T05"],
+      "blocked_by": "",
+      "category": "核心",
+      "deliverable": "index.html 中的 evaluate、makeRng、nsga2",
+      "acceptance": [
+        "单组合搜索能返回非空前沿，前沿解全部可行",
+        "同一种子连续运行两次，前沿完全一致",
+        "约束支配规则生效：不可行解不进入前沿"
+      ],
+      "evidence": "docs/evidence/T06.md",
+      "status": "done"
+    },
+    {
+      "id": "T07",
+      "title": "实现 AHP 决策与综合评分",
+      "phase": "core",
+      "owner": "P0",
+      "depends_on": ["T06"],
+      "blocked_by": "",
+      "category": "核心",
+      "deliverable": "index.html 中的 ahpWeights、scoreSolutions",
+      "acceptance": [
+        "权重之和为 1，CR 小于 0.1 判为通过",
+        "提醒项每项扣 0.05 分，不改变前沿",
+        "推荐解与次优解的得分差可解释"
+      ],
+      "evidence": "docs/evidence/T07.md",
+      "status": "done"
+    },
+    {
+      "id": "T08",
+      "title": "实现五智能体协同流水线",
+      "phase": "core",
+      "owner": "P0",
+      "depends_on": ["T07"],
+      "blocked_by": "",
+      "category": "核心",
+      "deliverable": "index.html 中的 AGENTS、parseRequirement、runAgents",
+      "acceptance": [
+        "A1 能从需求文本解析出目标向量、候选节点与材种",
+        "A2 产出的前沿解数量与评估次数可核对",
+        "交接记录覆盖 A1 到 A5 全链路，可导出成文件",
+        "推荐解满足承载力与成本约束"
+      ],
+      "evidence": "docs/evidence/T08.md",
+      "status": "done"
+    },
+    {
+      "id": "T09",
+      "title": "做智能设计面板与交互",
+      "phase": "boundary",
+      "owner": "P0",
+      "depends_on": ["T08"],
+      "blocked_by": "",
+      "category": "边界",
+      "deliverable": "index.html 中的 pane-ai 与相关渲染函数",
+      "acceptance": [
+        "导航可切换到智能设计页，表单默认值完整",
+        "运行后出现推荐卡片、评审理由、风险、备选、Pareto 图、AHP 控件",
+        "点击「应用到当前设计」后参数区与三维视图切换到该方案",
+        "窄宽度下表单与卡片不溢出"
+      ],
+      "evidence": "docs/evidence/T09.md",
+      "status": "done"
+    },
+    {
+      "id": "T10",
+      "title": "写自动化测试并做浏览器实测",
+      "phase": "integration",
+      "owner": "P0",
+      "depends_on": ["T09"],
+      "blocked_by": "",
+      "category": "集成",
+      "deliverable": "docs/tests/test_app.js + 浏览器实测记录",
+      "acceptance": [
+        "测试脚本不依赖浏览器即可运行，输出基准数值、优化、AHP、流水线四组结果",
+        "浏览器里同一输入连续运行两次，结果完全一致",
+        "测试与浏览器结果不一致时能说明原因"
+      ],
+      "evidence": "docs/evidence/T10.md",
+      "status": "done"
+    },
+    {
+      "id": "T11",
+      "title": "补齐协作文档",
+      "phase": "integration",
+      "owner": "P0",
+      "depends_on": ["T10"],
+      "blocked_by": "",
+      "category": "集成",
+      "deliverable": "docs/ 下的约定、门禁、评审、交接、证据、任务清单",
+      "acceptance": [
+        "课程模板要求的文档目录全部有对应文件",
+        "每条 done 任务都有证据文件",
+        "门禁清单的每一条都有判定结论与依据位置"
+      ],
+      "evidence": "docs/evidence/T11.md",
+      "status": "done"
+    },
+    {
+      "id": "T12",
+      "title": "发布系统并写部署说明",
+      "phase": "integration",
+      "owner": "P0",
+      "depends_on": ["T11"],
+      "blocked_by": "",
+      "category": "集成",
+      "deliverable": "在线地址 + docs/deploy.md",
+      "acceptance": [
+        "发布状态为 finished，无错误日志",
+        "部署说明写明本地运行方式、更新方式与已知限制",
+        "未放开的可见范围在文档里写明处理方式"
+      ],
+      "evidence": "docs/evidence/T12.md",
+      "status": "done"
+    }
+  ]
+}
