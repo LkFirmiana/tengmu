@@ -4,11 +4,11 @@
 
 | 项 | 值 |
 |---|---|
-| 系统名称 | 榫卯智构 TengMu Studio V3.0 |
+| 系统名称 | 榫卯智构 TengMu Studio V3.1 |
 | 在线地址 | https://lcnsi6iclcuo.doubao.link/app/app_17kyzx9edb4 |
 | 应用 ID | `app_17kyzx9edb4` |
 | 发布方式 | 单文件 HTML 发布，产物即 `index.html` |
-| 发布状态 | 2026-12-14 发布完成，release 状态 `finished`，无错误日志 |
+| 发布状态 | 2026-12-14 覆盖发布完成，release `7719121977210473477` 状态 `finished`，无错误日志 |
 
 > 可见范围：已放开为「任何人可查看」（`link_share_entity = anyone_readable`），任课教师凭链接即可打开，无需登录。
 
