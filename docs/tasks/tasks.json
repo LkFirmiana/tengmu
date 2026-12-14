@@ -200,7 +200,7 @@
       "depends_on": ["T10"],
       "blocked_by": "",
       "category": "集成",
-      "deliverable": "docs/ 下的约定、门禁、评审、交接、证据、任务清单",
+      "deliverable": "docs/ 下的约定、门禁、评审、交接、证据、原型说明、任务清单",
       "acceptance": [
         "课程模板要求的文档目录全部有对应文件",
         "每条 done 任务都有证据文件",
