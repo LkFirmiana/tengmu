@@ -57,7 +57,7 @@
       "id": "T03",
       "title": "定义内核接口契约与设计规则",
       "phase": "setup",
-      "owner": "吴俊",
+      "owner": "项楚浚",
       "depends_on": ["T02"],
       "blocked_by": "",
       "category": "契约",
@@ -126,7 +126,7 @@
       "id": "T07",
       "title": "实现 AHP 决策与综合评分",
       "phase": "core",
-      "owner": "吴俊",
+      "owner": "项楚浚",
       "depends_on": ["T06"],
       "blocked_by": "",
       "category": "核心",
@@ -161,7 +161,7 @@
       "id": "T09",
       "title": "做智能设计面板与交互",
       "phase": "boundary",
-      "owner": "吴俊",
+      "owner": "项楚浚",
       "depends_on": ["T08"],
       "blocked_by": "",
       "category": "边界",
@@ -282,7 +282,7 @@
       "id": "T16",
       "title": "多准则决策对比：熵权法、TOPSIS 与秩相关",
       "phase": "core",
-      "owner": "吴俊",
+      "owner": "项楚浚",
       "depends_on": ["T11"],
       "blocked_by": "",
       "category": "核心",
@@ -299,7 +299,7 @@
       "id": "T17",
       "title": "多人 + 多智能体协同工作台",
       "phase": "boundary",
-      "owner": "吴俊",
+      "owner": "项楚浚",
       "depends_on": ["T08", "T11"],
       "blocked_by": "",
       "category": "协同",
@@ -318,7 +318,7 @@
       "id": "T18",
       "title": "知识组件库与技能包",
       "phase": "boundary",
-      "owner": "吴俊",
+      "owner": "项楚浚",
       "depends_on": ["T04"],
       "blocked_by": "",
       "category": "知识",
@@ -416,6 +416,23 @@
         "模板库、配方库、版本快照与项目导出可用"
       ],
       "evidence": "docs/evidence/T23.md",
+      "status": "done"
+    },
+    {
+      "id": "T24",
+      "title": "按实际贡献调整分工",
+      "phase": "integration",
+      "owner": "项楚浚",
+      "depends_on": ["T23"],
+      "blocked_by": "",
+      "category": "收尾",
+      "deliverable": "项目说明.md 第五节、docs/tasks/tasks.json、docs/evidence/T03 / T07 / T09 / T16 / T17 / T18、docs/design/adr/ADR-001-单文件架构.md",
+      "acceptance": [
+        "吴俊的分工只保留基础版 V2.0，并按其产品的设计工坊、图样、工艺、档案四个页签逐项列出",
+        "不在吴俊产品范围内的 V3.0 / V4.0 任务改记到实际完成人名下，证据文件的执行人同步",
+        "GitHub 上不新增协作者或贡献者，提交历史不改写"
+      ],
+      "evidence": "docs/evidence/T24.md",
       "status": "done"
     }
   ]
