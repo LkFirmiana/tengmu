@@ -51,14 +51,14 @@ input,select{font-family:inherit}
 }
 .brand b{display:block;font-family:"Noto Serif SC",serif;font-size:16.5px;letter-spacing:1.5px;line-height:1.15}
 .brand span{display:block;font-size:10.5px;color:var(--muted2);letter-spacing:1.6px;text-transform:uppercase;margin-top:2px}
-.nav{display:flex;gap:2px;background:var(--panel2);border:1px solid var(--line);border-radius:11px;padding:3px}
+.nav{display:flex;gap:2px;background:var(--panel2);border:1px solid var(--line);border-radius:11px;padding:3px;flex:0 0 auto}
 .nav button{
-  border:0;background:transparent;padding:7px 15px;border-radius:8px;
+  border:0;background:transparent;padding:7px 15px;border-radius:8px;white-space:nowrap;
   font-size:13.5px;color:var(--muted);letter-spacing:.6px;transition:.16s;
 }
 .nav button:hover{color:var(--ink)}
 .nav button.on{background:var(--panel);color:var(--acc2);font-weight:600;box-shadow:0 1px 4px rgba(90,60,30,.1)}
-.topact{margin-left:auto;display:flex;align-items:center;gap:9px}
+.topact{margin-left:auto;display:flex;align-items:center;gap:9px;flex:0 0 auto}
 .chip{
   display:inline-flex;align-items:center;gap:6px;font-size:12px;
   padding:5px 11px;border-radius:20px;border:1px solid var(--line);
@@ -470,8 +470,72 @@ input[type=range]::-moz-range-track{background:transparent!important}
 .ahpOut{font-size:11.5px;color:var(--muted);background:var(--panel2);border:1px solid var(--line2);border-radius:9px;padding:8px 10px;margin-bottom:11px}
 .ahpOut b{color:var(--acc2);font-variant-numeric:tabular-nums}
 .ahpOut span{display:block;margin-top:3px;font-size:10.5px;color:var(--muted2);font-variant-numeric:tabular-nums}
-.paretoWrap{border:1px solid var(--line2);border-radius:11px;background:linear-gradient(#fdfaf3,#fffdf8);padding:6px;margin-bottom:11px}
+.paretoWrap{border:1px solid var(--line2);border-radius:11px;background:linear-gradient(#fdfaf3,#fffdf8);padding:6px;margin-bottom:11px;position:relative}
 #paretoCanvas{width:100%;height:300px;display:block;cursor:pointer}
+
+/* ================= V3.1：撤销重做 / 快捷键 / 分析面板 / 打印 ================= */
+.iconbtn{
+  width:30px;height:30px;border-radius:8px;border:1px solid var(--line);background:var(--panel);
+  display:grid;place-items:center;font-size:14px;color:var(--muted);transition:.15s;line-height:1;flex:0 0 auto;
+}
+.iconbtn:hover:not(:disabled){color:var(--acc2);border-color:#d8c4a6;background:#fff}
+.iconbtn:disabled{opacity:.32;cursor:not-allowed}
+.helppop{
+  position:fixed;top:66px;right:18px;z-index:60;width:292px;
+  background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;
+  box-shadow:0 14px 34px -14px rgba(80,55,25,.6);font-size:12px;line-height:1.75;color:var(--muted);
+}
+.helppop h5{font-size:12.5px;color:var(--acc2);margin-bottom:6px;font-weight:600;letter-spacing:.4px}
+.helppop .rowx{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:2px 0}
+.helppop kbd{
+  font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10.5px;background:var(--panel2);
+  border:1px solid var(--line);border-radius:4px;padding:1px 5px;color:var(--ink);
+}
+.ptip{
+  position:absolute;pointer-events:none;z-index:5;min-width:148px;
+  background:rgba(43,37,30,.94);color:#fff;border-radius:9px;padding:7px 9px;
+  font-size:11px;line-height:1.7;box-shadow:0 8px 20px -10px rgba(0,0,0,.5);
+  transform:translate(14px,-50%);white-space:nowrap;
+}
+.ptip b{color:#f3d9b0;font-weight:600}
+.subh{font-size:11.5px;color:var(--acc2);font-weight:600;margin:0 0 6px;letter-spacing:.3px}
+.kpiRow{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line2);border:1px solid var(--line2);border-radius:10px;overflow:hidden;margin-bottom:12px}
+.kpiRow div{background:var(--panel);padding:8px 10px}
+.kpiRow span{display:block;font-size:10.5px;color:var(--muted2)}
+.kpiRow b{display:block;font-size:14.5px;color:var(--acc2);font-weight:600;font-variant-numeric:tabular-nums;margin-top:1px}
+.kpiRow b u{text-decoration:none;font-size:10px;color:var(--muted);font-weight:400;margin-left:2px}
+.sensWrap{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.miniBar{height:6px;border-radius:3px;background:var(--line2);overflow:hidden;min-width:60px}
+.miniBar i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),var(--acc2))}
+.cmpTab td.up{color:#3f5c4b;font-weight:600}
+.cmpTab td.dn{color:#a4392b;font-weight:600}
+#convCanvas{width:100%;height:190px;display:block}
+.rateBox{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;margin-top:11px}
+.rateBox .field{margin-bottom:0;min-width:0}
+.rateBox .field input{
+  flex:1;border:1px solid var(--line);border-radius:8px;padding:5px 8px;font-size:12.5px;
+  background:#fff;color:var(--ink);min-width:0;
+}
+.rateBox .field input:focus{outline:none;border-color:var(--acc)}
+.rateBox .field u{text-decoration:none;font-size:10px;color:var(--muted2);flex:0 0 auto}
+#paretoTable tbody tr{cursor:pointer}
+#paretoTable tbody tr:hover{background:var(--panel2)}
+#paretoTable tbody tr.selRow{background:var(--accS)}
+.progress{height:3px;border-radius:2px;background:var(--line2);overflow:hidden;margin:0 0 12px}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--acc),var(--acc2));transition:width .22s}
+
+@media print{
+  .top,.robar,.rail,.foot,.toast,.vbar,.gh .right,.btn,.iconbtn,.note,.helppop{display:none!important}
+  body{background:#fff!important;color:#000}
+  .shell{display:block;padding:0;max-width:none}
+  .main,.pane{display:block}
+  .card{border:0;box-shadow:none;padding:0;margin:0 0 8mm}
+  .gh{border-bottom:1px solid #999;padding-bottom:3px;margin-bottom:5px}
+  #draftBox{grid-template-columns:1fr 1fr!important;gap:6mm}
+  .drawCard{border:1px solid #bbb;break-inside:avoid;page-break-inside:avoid}
+  .explain{display:none}
+  @page{size:A4 landscape;margin:10mm}
+}
 
 </style>
 </head>
@@ -480,7 +544,7 @@ input[type=range]::-moz-range-track{background:transparent!important}
 <header class="top">
   <div class="brand">
     <div class="mark">榫</div>
-    <div><b>榫卯智构</b><span>TengMu Studio · V3.0</span></div>
+    <div><b>榫卯智构</b><span>TengMu Studio · V3.1</span></div>
   </div>
   <nav class="nav" id="nav">
     <button data-tab="design" class="on">设计工坊</button>
@@ -490,11 +554,22 @@ input[type=range]::-moz-range-track{background:transparent!important}
     <button data-tab="ai">智能设计</button>
   </nav>
   <div class="topact">
+    <button class="iconbtn" id="btnUndo" title="撤销（Ctrl+Z）" disabled>↶</button>
+    <button class="iconbtn" id="btnRedo" title="重做（Ctrl+Y）" disabled>↷</button>
+    <button class="iconbtn" id="btnHelp" title="快捷键">?</button>
     <span class="chip" id="statusChip"><i></i><span id="statusTxt">参数合法</span></span>
     <button class="btn sm ghost" id="btnSelfTest">自检</button>
     <button class="btn sm primary" id="btnExportGo">导出</button>
   </div>
 </header>
+<div class="helppop" id="helpPop" hidden>
+  <h5>快捷键</h5>
+  <div class="rowx"><span>切换页面</span><span><kbd>1</kbd>–<kbd>5</kbd></span></div>
+  <div class="rowx"><span>撤销 / 重做</span><span><kbd>Ctrl</kbd>+<kbd>Z</kbd> / <kbd>Y</kbd></span></div>
+  <div class="rowx"><span>复位视角</span><span><kbd>R</kbd></span></div>
+  <div class="rowx"><span>运行协同设计</span><span><kbd>Ctrl</kbd>+<kbd>Enter</kbd></span></div>
+  <div class="rowx"><span>关闭本面板</span><span><kbd>Esc</kbd></span></div>
+</div>
 
 <div class="robar" id="readonlyBar" hidden>
   <span>👁 只读分享视图：参数已随链接锁定，修改请点右侧「另存为我的方案」。</span>
@@ -560,6 +635,7 @@ input[type=range]::-moz-range-track{background:transparent!important}
           <div class="right">
             <button class="btn sm" id="btnSvgOut">导出 SVG</button>
             <button class="btn sm" id="btnPngOut">导出 PNG</button>
+            <button class="btn sm" id="btnPrint">打印</button>
           </div>
         </div>
         <div id="draftBox" style="display:grid;grid-template-columns:1fr 1fr;gap:10px"></div>
@@ -587,6 +663,11 @@ input[type=range]::-moz-range-track{background:transparent!important}
         <div class="card">
           <div class="gh">成本构成 <span style="font-size:10.5px;color:var(--muted2);font-weight:400">单节点</span></div>
           <div id="costBox"></div>
+          <div class="rateBox">
+            <div class="field"><label>工价</label><input type="number" id="rateLabor" min="20" max="300" step="5"><u>元/工时</u></div>
+            <div class="field"><label>材料单价</label><input type="number" id="rateMat" min="1" max="1000" step="1"><u>元/kg</u></div>
+          </div>
+          <div class="note" id="rateNote" style="margin-top:8px"></div>
         </div>
         <div class="card span2">
           <div class="gh">工序卡
@@ -673,6 +754,7 @@ input[type=range]::-moz-range-track{background:transparent!important}
               <div class="field"><label>随机种子</label><input type="number" id="aiSeed" step="1"><u>—</u></div>
             </div>
           </div>
+          <div class="progress" id="aiProgress"><i></i></div>
           <div class="agentFlow" id="agentFlow"></div>
           <div class="agentLog" id="agentLog"></div>
           <div id="agentResult"></div>
@@ -680,11 +762,37 @@ input[type=range]::-moz-range-track{background:transparent!important}
 
         <div class="card span2">
           <div class="gh">Pareto 多目标优选（NSGA-II + AHP）
-            <div class="right"><span class="tagx" id="paretoStat"></span></div>
+            <div class="right">
+              <span class="tagx" id="paretoStat"></span>
+              <button class="btn sm" id="btnExportFront">导出前沿 CSV</button>
+            </div>
           </div>
           <div id="ahpBox"></div>
-          <div class="paretoWrap"><canvas id="paretoCanvas"></canvas></div>
+          <div class="paretoWrap"><canvas id="paretoCanvas"></canvas><div class="ptip" id="paretoTip" hidden></div></div>
           <div id="paretoTable"></div>
+        </div>
+
+        <div class="card span2">
+          <div class="gh">推荐方案分析
+            <div class="right">
+              <button class="btn sm" id="btnRobust">稳健性检验</button>
+              <button class="btn sm" id="btnExportReport">导出方案报告</button>
+            </div>
+          </div>
+          <div class="kpiRow" id="aiKpi"></div>
+          <div class="sensWrap">
+            <div>
+              <h4 class="subh">推荐方案与当前设计对比</h4>
+              <div id="cmpBox"></div>
+            </div>
+            <div>
+              <h4 class="subh">参数敏感性（各 ±10%）</h4>
+              <div id="sensBox"></div>
+            </div>
+          </div>
+          <h4 class="subh" style="margin-top:14px">收敛过程（最低成本 / 最高承载力）</h4>
+          <div class="paretoWrap"><canvas id="convCanvas"></canvas></div>
+          <div id="robustBox"></div>
         </div>
 
         <div class="card span2 explain">
@@ -717,7 +825,7 @@ input[type=range]::-moz-range-track{background:transparent!important}
   </aside>
 </main>
 
-<footer class="foot">榫卯智构 TengMu Studio V3.0 · 单文件离线可运行 · 原生 JavaScript + Canvas + SVG，无第三方依赖 · 内置 NSGA-II 多目标优化与五智能体协同流水线</footer>
+<footer class="foot">榫卯智构 TengMu Studio V3.1 · 单文件离线可运行 · 原生 JavaScript + Canvas + SVG，无第三方依赖 · 内置 NSGA-II 多目标优化、AHP 决策、敏感性分析与五智能体协同流水线</footer>
 <div class="toast" id="toast"></div>
 <input type="file" id="filePick" accept=".json" hidden>
 
@@ -833,6 +941,51 @@ function toast(msg){
   clearTimeout(el._t); el._t=setTimeout(()=>el.classList.remove("on"),1900);
 }
 
+/* ---- 撤销 / 重做：只记录「节点 + 材种 + 参数 + 荷载 + 安全系数」这一组设计状态 ---- */
+const HIST = { past:[], future:[], cur:null, max:60, timer:null };
+function snapState(){
+  return {joint:state.joint, mat:state.mat, params:Object.assign({},state.params), F:state.F, req:state.req};
+}
+function histSync(){
+  if(!HIST.cur) return;
+  const s = snapState();
+  if(JSON.stringify(s)===JSON.stringify(HIST.cur)) return;
+  HIST.past.push(HIST.cur);
+  if(HIST.past.length>HIST.max) HIST.past.shift();
+  HIST.cur = s; HIST.future.length = 0;
+  updateHistBtns();
+}
+function histTouch(){ clearTimeout(HIST.timer); HIST.timer = setTimeout(histSync, 500); }
+function histCommit(){ clearTimeout(HIST.timer); histSync(); }
+function applySnap(s){
+  state.joint=s.joint; state.mat=s.mat;
+  state.params=Object.assign({},s.params);
+  state.F=s.F; state.req=s.req;
+  clampParams(); sceneCache=null; G=compute();
+  syncRail(); schedule(true);
+}
+function undo(){
+  if(!HIST.past.length) return;
+  HIST.future.push(HIST.cur);
+  HIST.cur = HIST.past.pop();
+  applySnap(HIST.cur); updateHistBtns(); toast("已撤销");
+}
+function redo(){
+  if(!HIST.future.length) return;
+  HIST.past.push(HIST.cur);
+  HIST.cur = HIST.future.pop();
+  applySnap(HIST.cur); updateHistBtns(); toast("已重做");
+}
+function updateHistBtns(){
+  const u=document.getElementById("btnUndo"), r=document.getElementById("btnRedo");
+  if(u) u.disabled = !HIST.past.length;
+  if(r) r.disabled = !HIST.future.length;
+}
+
+/* ---- 工价与材料单价：默认 60 元/工时、材种表内单价，可在工艺页覆盖 ---- */
+function laborRate(){ const v = store.rate ? Number(store.rate.labor) : 0; return v>0 ? v : 60; }
+function matPrice(m){ const o = store.matPrice ? Number(store.matPrice[m.id]) : 0; return o>0 ? o : m.price; }
+
 /* ============================================================
    2. 几何计算（唯一事实来源）
    ============================================================ */
@@ -891,7 +1044,8 @@ function computeFor(jointId, matId, P, F, req, chainOn){
   const secT = P.W*P.H, secP = P.W*P.DB;
   const volT = secT/1e6 * blankT/1000, volP = secP/1e6 * blankP/1000;
   const wT = volT*M.density, wP = volP*M.density;
-  const cT = wT*M.price, cP = wP*M.price;
+  const price = matPrice(M);
+  const cT = wT*price, cP = wP*price;
 
   // 工序
   const chain = CHAIN_DEF.map(n=>{
@@ -902,7 +1056,8 @@ function computeFor(jointId, matId, P, F, req, chainOn){
     return {id:n.id, name:n.name, note:n.note, min:Math.round(m*10)/10, on: !(chainOn && chainOn[n.id]===false)};
   });
   const mins = chain.filter(n=>n.on).reduce((s,n)=>s+n.min,0);
-  const labor = mins/60*60;    // 60 元/工时
+  const rate = laborRate();
+  const labor = mins/60*rate;    // 默认 60 元/工时，可在工艺页调整
 
   // 检查
   const checks = [];
@@ -1439,7 +1594,7 @@ function buildRail(){
     b.addEventListener("click", ()=>{
       state.joint = b.dataset.j;
       clampParams();
-      syncRail(); sceneCache=null; G=compute(); schedule(true);
+      syncRail(); sceneCache=null; G=compute(); schedule(true); histTouch();
     });
   });
   rail.querySelectorAll("input").forEach(inp=>{
@@ -1448,7 +1603,7 @@ function buildRail(){
       if(k){
         state.params[k] = Number(e.target.value);
         clampParams(); sceneCache=null; G=compute();
-        syncRail(); schedule(k);
+        syncRail(); schedule(k); histTouch();
       }
     });
     inp.addEventListener("change", e=>{
@@ -1456,19 +1611,19 @@ function buildRail(){
     });
   });
   document.getElementById("matSel").addEventListener("change", e=>{
-    state.mat = e.target.value; G=compute(); schedule(true);
+    state.mat = e.target.value; G=compute(); schedule(true); histTouch();
   });
   document.getElementById("loadRange").addEventListener("input", e=>{
-    state.F = Number(e.target.value); G=compute(); syncRail(); schedule(true);
+    state.F = Number(e.target.value); G=compute(); syncRail(); schedule(true); histTouch();
   });
   document.getElementById("loadNum").addEventListener("input", e=>{
-    state.F = clamp(e.target.value,100,8000); G=compute(); syncRail(); schedule(true);
+    state.F = clamp(e.target.value,100,8000); G=compute(); syncRail(); schedule(true); histTouch();
   });
   document.getElementById("reqRange").addEventListener("input", e=>{
-    state.req = Number(e.target.value); G=compute(); syncRail(); schedule(true);
+    state.req = Number(e.target.value); G=compute(); syncRail(); schedule(true); histTouch();
   });
   document.getElementById("reqNum").addEventListener("input", e=>{
-    state.req = clamp(e.target.value,1.2,4); G=compute(); syncRail(); schedule(true);
+    state.req = clamp(e.target.value,1.2,4); G=compute(); syncRail(); schedule(true); histTouch();
   });
   rail.querySelectorAll("#presetList button").forEach(b=>{
     b.addEventListener("click", ()=>{
@@ -1479,7 +1634,7 @@ function buildRail(){
       G = compute();
       syncRail(); sceneCache=null;
       document.getElementById("matSel").value = state.mat;
-      schedule(true);
+      schedule(true); histTouch();
       toast(`已载入模板：${p.name}`);
     });
   });
@@ -1522,7 +1677,7 @@ function syncRail(){
     (G.through ? `　出榫 <b>${fmt(G.protr,1)}</b> mm` : `　底隙 <b>${fmt(G.bottomGap,1)}</b> mm`);
   const M = mat();
   document.getElementById("matNote").innerHTML =
-    `<b>${M.name}</b>　密度 ${M.density} kg/m³　单价 ${M.price} 元/kg<br>顺纹许用剪 ${M.shear} MPa　许用挤压 ${M.bear} MPa　含水率 ${M.mc}%`;
+    `<b>${M.name}</b>　密度 ${M.density} kg/m³　单价 ${fmt(matPrice(M),1)} 元/kg<br>顺纹许用剪 ${M.shear} MPa　许用挤压 ${M.bear} MPa　含水率 ${M.mc}%`;
   const loadNum = document.getElementById("loadNum"), loadRange = document.getElementById("loadRange");
   if(loadNum && document.activeElement!==loadNum && Number(loadNum.value)!==state.F) loadNum.value = state.F;
   if(loadRange){ loadRange.value = state.F; updateRangeFill(loadRange); }
@@ -1586,7 +1741,7 @@ function renderAll(full){
   ].map(([n,v,u])=>`<div><span>${n}</span><b>${v}${u?`<u>${u}</u>`:""}</b></div>`).join("");
 
   renderChecks();
-  renderBOM(); renderLayout(); renderCost(); renderChain(); renderAux();
+  renderBOM(); renderLayout(); renderCost(); renderRate(); renderChain(); renderAux();
   renderFormulas();
   if(state.tab==="design"){ sceneCache=null; render3D(); }
   if(state.tab==="draft") renderDraft();
@@ -1796,14 +1951,29 @@ function renderCost(){
      `<div><i style="background:#c08f59"></i>材料 <b>¥${fmt(mat,1)}</b><u>${pct(mat)}%</u></div>`+
      `<div><i style="background:#8b6b47"></i>人工 <b>¥${fmt(lab,1)}</b><u>${pct(lab)}%</u></div>`+
    '</div>'+
-   `<div class="costtot">单节点合计 <b>¥${fmt(c.cost,1)}</b><u>工时 ${fmt(c.mins,0)} min × 60 元/工时</u></div>`+
+   `<div class="costtot">单节点合计 <b>¥${fmt(c.cost,1)}</b><u>工时 ${fmt(c.mins,0)} min × ${fmt(laborRate(),0)} 元/工时</u></div>`+
    `<div class="note" style="margin-top:9px">每 10 件节点约 <b>¥${fmt(c.cost*10,0)}</b>；人工占 ${pct(lab)}%，减工时比换料更直接地降本。</div>`;
+}
+function renderRate(){
+  const lab=document.getElementById("rateLabor"), mp=document.getElementById("rateMat"), note=document.getElementById("rateNote");
+  if(!lab||!mp||!note) return;
+  const M=mat(), over = store.matPrice && store.matPrice[M.id];
+  if(document.activeElement!==lab) lab.value = fmt(laborRate(),0);
+  if(document.activeElement!==mp) mp.value = fmt(matPrice(M),1);
+  const custom = !!over || !!(store.rate && store.rate.labor);
+  note.innerHTML = `工价与材料单价只影响成本，不改变承载力与工时。<b>${M.name}</b> 按 ${fmt(matPrice(M),1)} 元/kg${over?"（已覆盖默认 "+M.price+"）":"（默认）"}，工价 ${fmt(laborRate(),0)} 元/工时。` +
+    (custom ? ` <button class="btn sm" id="btnRateReset" style="margin-left:4px">恢复默认</button>` : "");
+  const rb=document.getElementById("btnRateReset");
+  if(rb) rb.addEventListener("click", ()=>{
+    delete store.rate; delete store.matPrice;
+    saveStore(); G=compute(); renderAll(false); toast("已恢复默认单价");
+  });
 }
 function renderChain(){
   const c=G;
   document.getElementById("chainBox").innerHTML =
   '<div class="chain">'+c.chain.map((n,i)=>`<div class="node ${n.on?"on":""}"><span class="idx">${i+1}</span><span class="nm">${n.name}<span style="display:block;font-size:10px;color:var(--muted2)">${n.note}</span></span><span class="tm">${n.min} min</span><input type="checkbox" data-node="${n.id}" ${n.on?"checked":""}></div>`).join("")+'</div>'+
-  `<div class="note dark" style="margin-top:10px">合计工时 <b>${fmt(c.mins,1)} min</b>（约 ${fmt(c.mins/60,2)} 工时）· 人工 <b>¥${fmt(c.labor,1)}</b>　按 60 元/工时计。</div>`;
+  `<div class="note dark" style="margin-top:10px">合计工时 <b>${fmt(c.mins,1)} min</b>（约 ${fmt(c.mins/60,2)} 工时）· 人工 <b>¥${fmt(c.labor,1)}</b>　按 ${fmt(laborRate(),0)} 元/工时计。</div>`;
   document.querySelectorAll("#chainBox input[data-node]").forEach(el=>{
     el.addEventListener("change", ()=>{
       store.chain[el.dataset.node] = el.checked;
@@ -1863,7 +2033,7 @@ function applyPreset(p){
   state.F=p.F;
   G=compute(); sceneCache=null; syncRail();
   document.getElementById("matSel").value=state.mat;
-  renderAll(true);
+  renderAll(true); histTouch();
 }
 function renderRecipes(){
   const box=document.getElementById("recipeList");
@@ -1878,7 +2048,7 @@ function renderRecipes(){
     const r=store.recipes.find(x=>x.id===b.dataset.apply);
     state.joint=r.joint; state.mat=r.mat; state.params=Object.assign({},state.params,r.P); state.F=r.F||1200;
     G=compute(); sceneCache=null; syncRail(); document.getElementById("matSel").value=state.mat; renderAll(true);
-    toast(`已套用配方：${r.name}`);
+    toast(`已套用配方：${r.name}`); histTouch();
   }));
   box.querySelectorAll("[data-exp]").forEach(b=>b.addEventListener("click",()=>{
     const r=store.recipes.find(x=>x.id===b.dataset.exp);
@@ -1903,7 +2073,7 @@ function renderVersions(){
     const v=store.versions.find(x=>x.id===b.dataset.back);
     state.joint=v.joint; state.mat=v.mat; state.params=Object.assign({},state.params,v.P); state.F=v.F||1200;
     G=compute(); sceneCache=null; syncRail(); document.getElementById("matSel").value=state.mat; renderAll(true);
-    toast(`已恢复到：${v.name}`);
+    toast(`已恢复到：${v.name}`); histTouch();
   }));
   box.querySelectorAll("[data-vdel]").forEach(b=>b.addEventListener("click",()=>{
     store.versions=store.versions.filter(x=>x.id!==b.dataset.vdel); saveStore(); renderVersions();
@@ -2164,6 +2334,7 @@ function evaluate(jointId, matId, P, F, req, costMax){
   const viol = c.badCount + Math.max(0, req - c.SF)*2 + overCost*2;
   return {
     joint:jointId, mat:matId, matName:M.name, P:P2, c,
+    F, req,
     cap:c.Fcap/1000, cost:c.cost, mins:c.mins, sf:c.SF, weight:c.weight,
     bad:c.badCount, warn:c.warnCount, viol,
     feasible:(c.badCount===0 && c.SF>=req && overCost===0)
@@ -2512,8 +2683,293 @@ function runAgents(cfg){
   return {goal, combos, runs, front, ranked, best, ahp, log};
 }
 
+/* ---- 13.8 前沿质量指标：超体积 HV（蒙特卡洛，固定种子，结果可复现） ---- */
+function hypervolume(front, samples){
+  if(!front || !front.length) return {hv:0, ratio:0, samples:0};
+  const n = OBJ_DEF.length;
+  const mins=[Infinity,Infinity,Infinity], maxs=[-Infinity,-Infinity,-Infinity];
+  front.forEach(s=>s.obj.forEach((v,i)=>{ mins[i]=Math.min(mins[i],v); maxs[i]=Math.max(maxs[i],v); }));
+  const ref = 1.1;                       // 归一化参考点：各目标最差值再放 10%
+  const norm = front.map(s=>s.obj.map((v,i)=>{
+    const range = maxs[i]-mins[i];
+    if(range<=1e-9) return 0;
+    return OBJ_DEF[i].dir==="max" ? (maxs[i]-v)/range : (v-mins[i])/range;
+  }));
+  const rng = makeRng(20261214);
+  let hit = 0;
+  for(let k=0;k<samples;k++){
+    const p=[rng()*ref, rng()*ref, rng()*ref];
+    for(let i=0;i<norm.length;i++){
+      const q=norm[i];
+      if(q[0]<=p[0] && q[1]<=p[1] && q[2]<=p[2]){ hit++; break; }
+    }
+  }
+  return {hv: Math.pow(ref,n)*hit/samples, ratio: hit/samples, samples};
+}
+
+/* ---- 13.9 参数敏感性：推荐解的每个决策变量各 ±10% 重算内核 ---- */
+function sensitivityOf(s){
+  const through = JOINTS[s.ev.joint].mode==="through";
+  const keys = ["W","H","DB","Tw","Th", through?"p":"L"];
+  const names = {W:"截面宽 W", H:"截面高 H", DB:"卯材厚 DB", Tw:"榫宽 Tw", Th:"榫厚 Th", L:"榫长 L", p:"出榫量 p"};
+  const F = s.ev.F || (ai.cfg?ai.cfg.F:1200), req = s.ev.req || (ai.cfg?ai.cfg.req:2.0);
+  const rows = keys.map(k=>{
+    const out = [-0.1, 0.1].map(r=>{
+      const P = Object.assign({}, s.P);
+      P[k] = Math.round(P[k]*(1+r)*10)/10;
+      const c = computeFor(s.ev.joint, s.ev.mat, clampFor(s.ev.joint, P), F, req, null);
+      return {cap:c.Fcap/1000, cost:c.cost, mins:c.mins, sf:c.SF, bad:c.badCount};
+    });
+    return {k, name:names[k], base:s.P[k], down:out[0], up:out[1],
+            capSpan:Math.abs(out[1].cap-out[0].cap), costSpan:Math.abs(out[1].cost-out[0].cost),
+            sfMin:Math.min(out[0].sf, out[1].sf)};
+  });
+  const maxCap = Math.max.apply(null, rows.map(r=>r.capSpan)) || 1;
+  rows.forEach(r=>{ r.capIdx = r.capSpan/maxCap; });
+  rows.sort((a,b)=>b.capSpan-a.capSpan);
+  return rows;
+}
+
+/* ---- 13.10 推荐解与当前设计对比（两列都按全部工序开启计成本） ---- */
+function compareCurrent(best){
+  const cur = computeFor(state.joint, state.mat, clampParams(), state.F, state.req, null);
+  const rows = [
+    ["节点承载力", cur.Fcap/1000, best.ev.cap, "kN", 2, "up"],
+    ["安全系数", cur.SF, best.ev.sf, "", 2, "up"],
+    ["单节点成本", cur.cost, best.ev.cost, "元", 1, "dn"],
+    ["单节点工时", cur.mins, best.ev.mins, "min", 0, "dn"],
+    ["两构件总重", cur.weight, best.ev.weight, "kg", 2, "dn"]
+  ];
+  return rows.map(([n,a,b,u,d,good])=>{
+    const delta=b-a, pct = Math.abs(a)>1e-9 ? delta/a*100 : 0;
+    return {n, a, b, u, d, delta, pct, better:(good==="up"? delta>0 : delta<0)};
+  });
+}
+
+/* ---- 13.11 收敛曲线：每一代的最低成本与最高承载力 ---- */
+function drawConv(){
+  const cv=document.getElementById("convCanvas");
+  if(!cv) return;
+  const dpr=Math.min(2, window.devicePixelRatio||1);
+  const W=cv.clientWidth||640, H=cv.clientHeight||190;
+  cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr);
+  const ctx=cv.getContext("2d");
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  ctx.clearRect(0,0,W,H);
+  if(!ai.res || !ai.res.runs.length){
+    ctx.fillStyle="#a4947e"; ctx.font="12px sans-serif";
+    ctx.fillText("运行协同设计后，这里显示每一代的最低成本与最高承载力", 16, H/2);
+    return;
+  }
+  const gens = ai.res.runs[0].r.history.length;
+  const cost=[], cap=[];
+  for(let g=0; g<gens; g++){
+    let c=Infinity, k=-Infinity;
+    ai.res.runs.forEach(({r})=>{
+      const h=r.history[g]; if(!h) return;
+      if(h.bestCost!=null) c=Math.min(c,h.bestCost);
+      if(h.bestCap!=null) k=Math.max(k,h.bestCap);
+    });
+    cost.push(isFinite(c)?c:null); cap.push(k>-Infinity?k:null);
+  }
+  const pad={l:54,r:56,t:16,b:30};
+  const xs=i=>pad.l + (gens<=1?0.5:i/(gens-1))*(W-pad.l-pad.r);
+  const cs=cost.filter(v=>v!=null), ks=cap.filter(v=>v!=null);
+  if(!cs.length || !ks.length){
+    ctx.fillStyle="#a4947e"; ctx.font="12px sans-serif";
+    ctx.fillText("本次运行没有可行解，无法绘制收敛曲线", 16, H/2);
+    return;
+  }
+  const c0=Math.min.apply(null,cs), c1=Math.max.apply(null,cs);
+  const k0=Math.min.apply(null,ks), k1=Math.max.apply(null,ks);
+  const yC=v=>H-pad.b-(c1===c0?0.5:(v-c0)/(c1-c0))*(H-pad.t-pad.b);
+  const yK=v=>H-pad.b-(k1===k0?0.5:(v-k0)/(k1-k0))*(H-pad.t-pad.b);
+  ctx.strokeStyle="#efe7d8"; ctx.lineWidth=1;
+  for(let i=0;i<=3;i++){
+    const yy=pad.t+(H-pad.t-pad.b)*i/3;
+    ctx.beginPath(); ctx.moveTo(pad.l,yy); ctx.lineTo(W-pad.r,yy); ctx.stroke();
+  }
+  ctx.strokeStyle="#e2d7c5";
+  ctx.beginPath(); ctx.moveTo(pad.l,pad.t); ctx.lineTo(pad.l,H-pad.b); ctx.lineTo(W-pad.r,H-pad.b); ctx.stroke();
+  ctx.font="10.5px sans-serif";
+  ctx.fillStyle="#9a5f2c"; ctx.textAlign="right";
+  for(let i=0;i<=3;i++) ctx.fillText("¥"+fmt(c1-(c1-c0)*i/3,0), pad.l-6, pad.t+(H-pad.t-pad.b)*i/3+3);
+  ctx.fillStyle="#3f5c4b"; ctx.textAlign="left";
+  for(let i=0;i<=3;i++) ctx.fillText(fmt(k1-(k1-k0)*i/3,2)+" kN", W-pad.r+6, pad.t+(H-pad.t-pad.b)*i/3+3);
+  ctx.fillStyle="#7d6d59"; ctx.textAlign="center";
+  ctx.fillText("进化代数（1 → "+gens+"）", (pad.l+W-pad.r)/2, H-8);
+  const line=(arr,yf,col)=>{
+    ctx.strokeStyle=col; ctx.lineWidth=2; ctx.beginPath();
+    let started=false;
+    arr.forEach((v,i)=>{
+      if(v==null){ started=false; return; }
+      const x=xs(i), y=yf(v);
+      if(!started){ ctx.moveTo(x,y); started=true; } else ctx.lineTo(x,y);
+    });
+    ctx.stroke();
+  };
+  line(cost,yC,"#9a5f2c"); line(cap,yK,"#3f5c4b");
+  ctx.font="11px sans-serif"; ctx.textAlign="left";
+  ctx.fillStyle="#9a5f2c"; ctx.fillRect(pad.l+10, pad.t+4, 10, 3);
+  ctx.fillStyle="#7d6d59"; ctx.fillText("最低成本（左轴）", pad.l+24, pad.t+11);
+  ctx.fillStyle="#3f5c4b"; ctx.fillRect(pad.l+140, pad.t+4, 10, 3);
+  ctx.fillStyle="#7d6d59"; ctx.fillText("最高承载力（右轴）", pad.l+154, pad.t+11);
+}
+
+/* ---- 13.12 稳健性检验：换 5 个随机种子重跑，看推荐解稳不稳 ---- */
+function runRobust(){
+  if(!ai.res){ toast("先运行一次协同设计"); return; }
+  const btn=document.getElementById("btnRobust");
+  if(btn){ btn.disabled=true; btn.textContent="检验中…"; }
+  setTimeout(()=>{
+    const rows=[0,1,2,3,4].map(i=>{
+      const sd=(ai.cfg.seed + i*104729)>>>0;
+      const r=runAgents(Object.assign({}, ai.cfg, {seed:sd}));
+      const w=ahpWeights(r.goal.a12, r.goal.a13, r.goal.a23).w;
+      const b=scoreSolutions(r.front, w)[0] || null;
+      return {seed:sd, front:r.front.length, best:b, key:b? b.ev.joint+"/"+b.ev.mat : "-"};
+    });
+    const base=rows[0];
+    const same=rows.filter(r=>r.key===base.key).length;
+    const rngOf=k=>{
+      const v=rows.filter(r=>r.best && r.key===base.key).map(r=>r.best.P[k]);
+      return v.length? [Math.min.apply(null,v), Math.max.apply(null,v)] : null;
+    };
+    const wr=rngOf("W"), tr=rngOf("Tw");
+    const ok=rows.filter(r=>r.best);
+    const sc=ok.map(r=>r.best.score), ct=ok.map(r=>r.best.cost);
+    const box=document.getElementById("robustBox");
+    if(box){
+      box.innerHTML = `<h4 class="subh" style="margin-top:14px">稳健性检验（5 个随机种子重跑同一组约束）</h4>
+        <div class="tblWrap"><table>
+          <thead><tr><th>种子</th><th class="num">前沿解</th><th>推荐方案</th><th class="num">承载 kN</th><th class="num">成本</th><th class="num">工时 min</th><th class="num">得分</th></tr></thead>
+          <tbody>${rows.map(r=>r.best?`<tr><td>${r.seed}</td><td class="num">${r.front}</td>
+            <td>${JOINTS[r.best.ev.joint].name} · ${r.best.ev.matName} ${r.best.P.W}×${r.best.P.H}</td>
+            <td class="num">${fmt(r.best.ev.cap,2)}</td><td class="num">¥${fmt(r.best.ev.cost,1)}</td>
+            <td class="num">${fmt(r.best.ev.mins,0)}</td><td class="num">${fmt(r.best.score,3)}</td></tr>`:
+            `<tr><td>${r.seed}</td><td class="num">0</td><td colspan="5" style="color:var(--bad)">该种子下没有可行解</td></tr>`).join("")}</tbody>
+        </table></div>
+        <div class="note" style="margin-top:9px">与首行同节点同材种的种子占 <b>${same}/5</b>` +
+        (ok.length?`；各种子推荐方案的得分在 <b>${fmt(Math.min.apply(null,sc),3)}–${fmt(Math.max.apply(null,sc),3)}</b>、成本在 <b>¥${fmt(Math.min.apply(null,ct),1)}–¥${fmt(Math.max.apply(null,ct),1)}</b> 之间。`:"。") +
+        (wr?`同类方案的截面宽 W 在 <b>${fmt(wr[0],0)}–${fmt(wr[1],0)} mm</b>、榫宽 Tw 在 <b>${fmt(tr[0],0)}–${fmt(tr[1],0)} mm</b> 之间波动。`:"") +
+        (same<=2 ? `一致性偏低说明前沿较平、存在多个得分接近的方案，此时应把备选方案一起纳入比较，而不是只看第一名。` : `波动越小，说明推荐结论对随机种子越不敏感。`) +
+        `</div>`;
+    }
+    if(btn){ btn.disabled=false; btn.textContent="稳健性检验"; }
+    toast(`稳健性检验完成：${same}/5 个种子给出同类方案`);
+  }, 30);
+}
+
+/* ---- 13.13 分析面板：指标 / 对比 / 敏感性 / 收敛 ---- */
+function attachScores(){
+  ai.front.forEach(s=>{
+    const r=ai.ranked.find(x=>x.ev===s.ev);
+    s.score = r?r.score:null; s.penalty = r?r.penalty:0;
+  });
+}
+function renderAnalysis(){
+  const kpi=document.getElementById("aiKpi"), cmp=document.getElementById("cmpBox"), sens=document.getElementById("sensBox");
+  if(!kpi) return;
+  if(!ai.front.length || !ai.ranked.length){
+    kpi.innerHTML="";
+    cmp.innerHTML='<div class="empty">运行协同设计后，这里给出推荐方案与当前设计的对比。</div>';
+    sens.innerHTML='<div class="empty">运行协同设计后，这里给出各参数的敏感性排序。</div>';
+    drawConv();
+    return;
+  }
+  const best=ai.ranked[0];
+  const hv=hypervolume(ai.front, 8000);
+  const total=ai.res.runs.reduce((s,{r})=>s+r.pop.length,0);
+  const feas=ai.res.runs.reduce((s,{r})=>s+r.pop.filter(x=>x.feasible).length,0);
+  kpi.innerHTML = `
+    <div><span>超体积 HV</span><b>${fmt(hv.hv,3)}<u>${fmt(hv.ratio*100,1)}%</u></b></div>
+    <div><span>前沿解</span><b>${ai.front.length}<u>个</u></b></div>
+    <div><span>种群可行率</span><b>${fmt(feas/Math.max(1,total)*100,0)}<u>%</u></b></div>
+    <div><span>评估次数</span><b>${ai.res.combos.length*ai.cfg.pop*(ai.cfg.gens+1)}<u>次</u></b></div>`;
+  const rows=compareCurrent(best);
+  cmp.innerHTML = `<table class="cmpTab"><thead><tr><th>指标</th><th class="num">当前设计</th><th class="num">推荐方案</th><th class="num">变化</th></tr></thead><tbody>`+
+    rows.map(r=>`<tr><td>${r.n}</td><td class="num">${fmt(r.a,r.d)}${r.u?" "+r.u:""}</td>
+      <td class="num">${fmt(r.b,r.d)}${r.u?" "+r.u:""}</td>
+      <td class="num ${Math.abs(r.delta)<1e-9?"":(r.better?"up":"dn")}">${r.delta>=0?"+":""}${fmt(r.pct,1)}%</td></tr>`).join("")+
+    `</tbody></table><div class="note" style="margin-top:8px">当前设计取左侧参数区；两列都按全部工序开启计成本。</div>`;
+  const srows=sensitivityOf(best);
+  sens.innerHTML = `<table><thead><tr><th>参数</th><th class="num">推荐值</th><th class="num">承载力 kN</th><th class="num">成本</th><th>敏感度</th></tr></thead><tbody>`+
+    srows.map(r=>`<tr><td>${r.name}</td><td class="num">${fmt(r.base,1)}</td>
+      <td class="num">${fmt(r.down.cap,2)} → ${fmt(r.up.cap,2)}</td>
+      <td class="num">¥${fmt(r.down.cost,1)} → ¥${fmt(r.up.cost,1)}</td>
+      <td><div class="miniBar"><i style="width:${fmt(r.capIdx*100,0)}%"></i></div></td></tr>`).join("")+
+    `</tbody></table><div class="note" style="margin-top:8px">各参数在推荐值上各 ±10% 重算内核，按承载力变化幅度从大到小排序；越靠前越值得优先控制公差。</div>`;
+  drawConv();
+}
+
+/* ---- 13.14 批量导出：前沿 CSV 与方案报告 ---- */
+function exportFrontCsv(){
+  if(!ai.ranked.length){ toast("先运行一次协同设计"); return; }
+  const head=["排名","节点","材种","截面W","截面H","榫宽Tw","榫厚Th","榫长L","出榫p","卯材厚DB","承载力kN","安全系数","成本元","工时min","得分"];
+  const lines=[head.join(",")];
+  ai.ranked.forEach((s,i)=>{
+    lines.push([i+1, JOINTS[s.ev.joint].name, s.ev.matName, s.P.W, s.P.H, s.P.Tw, s.P.Th, s.P.L, s.P.p, s.P.DB,
+      fmt(s.ev.cap,3), fmt(s.ev.sf,3), fmt(s.ev.cost,2), fmt(s.ev.mins,1), fmt(s.score,4)].join(","));
+  });
+  download("\uFEFF"+lines.join("\r\n"), "Pareto前沿解.csv", "text/csv;charset=utf-8");
+}
+function exportReport(){
+  if(!ai.ranked.length){ toast("先运行一次协同设计"); return; }
+  const best=ai.ranked[0];
+  const ahp=ahpWeights(ai.ahp.a12, ai.ahp.a13, ai.ahp.a23);
+  const op=buildOpinion(best, ai.ranked, ai.res, ai.cfg);
+  const cmp=compareCurrent(best), sen=sensitivityOf(best);
+  const hv=hypervolume(ai.front, 8000);
+  const L=[];
+  L.push("# 榫卯智构 · 协同设计方案报告");
+  L.push("");
+  L.push(`> 生成时间 ${new Date().toLocaleString("zh-CN",{hour12:false})}　｜　随机种子 ${ai.cfg.seed}　｜　种群 ${ai.cfg.pop}　｜　代数 ${ai.cfg.gens}`);
+  L.push("");
+  L.push("## 一、设计需求");
+  L.push(`- 需求描述：${ai.cfg.text||"（未填写）"}`);
+  L.push(`- 设计荷载 F = ${ai.cfg.F} N，要求安全系数 ≥ ${fmt(ai.cfg.req,1)}`);
+  L.push(`- 截面上限 ${ai.cfg.Wmax}×${ai.cfg.Hmax} mm，成本上限 ¥${ai.cfg.costMax}`);
+  L.push("");
+  L.push("## 二、推荐方案");
+  L.push(`**${solLine(best)}**`);
+  L.push("");
+  L.push("| 指标 | 数值 |");
+  L.push("| --- | --- |");
+  L.push(`| 节点承载力 | ${fmt(best.ev.cap,2)} kN |`);
+  L.push(`| 安全系数 | ${fmt(best.ev.sf,2)} |`);
+  L.push(`| 单节点成本 | ¥${fmt(best.ev.cost,1)} |`);
+  L.push(`| 单节点工时 | ${fmt(best.ev.mins,0)} min |`);
+  L.push(`| 两构件总重 | ${fmt(best.ev.weight,2)} kg |`);
+  L.push(`| 综合得分 | ${fmt(best.score,3)} |`);
+  L.push("");
+  L.push("## 三、评审理由");
+  op.reasons.forEach(r=>L.push(`- ${r}`));
+  L.push("");
+  L.push("## 四、风险与边界");
+  op.risks.forEach(r=>L.push(`- ${r}`));
+  L.push("");
+  L.push("## 五、与当前设计对比");
+  L.push("| 指标 | 当前设计 | 推荐方案 | 变化 |");
+  L.push("| --- | --- | --- | --- |");
+  cmp.forEach(r=>L.push(`| ${r.n} | ${fmt(r.a,r.d)}${r.u?" "+r.u:""} | ${fmt(r.b,r.d)}${r.u?" "+r.u:""} | ${r.delta>=0?"+":""}${fmt(r.pct,1)}% |`));
+  L.push("");
+  L.push("## 六、参数敏感性（各 ±10%）");
+  L.push("| 参数 | 推荐值 | 承载力 kN（−10% → +10%） | 成本（−10% → +10%） |");
+  L.push("| --- | --- | --- | --- |");
+  sen.forEach(r=>L.push(`| ${r.name} | ${fmt(r.base,1)} | ${fmt(r.down.cap,2)} → ${fmt(r.up.cap,2)} | ¥${fmt(r.down.cost,1)} → ¥${fmt(r.up.cost,1)} |`));
+  L.push("");
+  L.push("## 七、搜索质量");
+  L.push(`- 前沿解 ${ai.front.length} 个，超体积 HV = ${fmt(hv.hv,3)}（归一化覆盖率 ${fmt(hv.ratio*100,1)}%）`);
+  L.push(`- 节点-材种组合 ${ai.res.combos.length} 组，评估 ${ai.res.combos.length*ai.cfg.pop*(ai.cfg.gens+1)} 次`);
+  L.push(`- AHP 权重：承载 ${fmt(ahp.w[0]*100,1)}% · 成本 ${fmt(ahp.w[1]*100,1)}% · 工时 ${fmt(ahp.w[2]*100,1)}%，CR = ${fmt(ahp.CR,3)}`);
+  L.push("");
+  L.push("## 八、备选方案");
+  ai.ranked.slice(1,4).forEach((s,i)=>L.push(`${i+1}. ${solLine(s)}｜承载 ${fmt(s.ev.cap,2)} kN｜¥${fmt(s.ev.cost,1)}｜${fmt(s.ev.mins,0)} min｜得分 ${fmt(s.score,3)}`));
+  download(L.join("\r\n"), "协同设计方案报告.md", "text/markdown;charset=utf-8");
+}
+
 /* ---- 13.7 智能设计页：状态、渲染与事件 ---- */
-let ai = {cfg:null, res:null, front:[], ranked:[], ahp:{a12:1/3,a13:1,a23:3}, playing:false, hit:[]};
+let ai = {cfg:null, res:null, front:[], ranked:[], ahp:{a12:1/3,a13:1,a23:3}, playing:false, hit:[], sel:null};
 const AI_COLORS = ["#9a5f2c","#3f5c4b","#7d4a1f","#b0741c","#5c6f84","#8a5a7a"];
 
 function aiReadForm(){
@@ -2659,7 +3115,21 @@ function renderAhp(){
 function rerank(){
   const r = ahpWeights(ai.ahp.a12, ai.ahp.a13, ai.ahp.a23);
   ai.ranked = scoreSolutions(ai.front, r.w);
-  renderAhp(); renderAgentResult(); drawPareto(); renderParetoTable();
+  renderAhp(); renderAgentResult(); drawPareto(); renderParetoTable(); renderAnalysis();
+}
+/* Pareto 图上的文字标注：带半透明底色，靠近右边界时自动翻到左侧 */
+function paretoTag(ctx, txt, px, py, color, dir, W, pad){
+  ctx.font="11px sans-serif";
+  const w=ctx.measureText(txt).width;
+  const y = dir<0 ? py-11 : py+17;
+  let x=px+9, align="left";
+  if(x+w+4 > W-pad.r){ x=px-9; align="right"; }
+  const bx = align==="left" ? x : x-w;
+  ctx.fillStyle="rgba(255,252,245,.88)";
+  ctx.fillRect(bx-3, y-11, w+6, 14);
+  ctx.fillStyle=color; ctx.textAlign=align;
+  ctx.fillText(txt, x, y);
+  ctx.textAlign="left";
 }
 function drawPareto(){
   const cv=document.getElementById("paretoCanvas");
@@ -2697,6 +3167,7 @@ function drawPareto(){
   ctx.save(); ctx.translate(14,(pad.t+H-pad.b)/2); ctx.rotate(-Math.PI/2);
   ctx.fillText("节点承载力（kN）", 0, 0); ctx.restore();
   ctx.textAlign="left";
+  attachScores();
   const best=ai.ranked[0];
   ai.front.forEach(s=>{
     const px=fx(s.obj[1]), py=fy(s.obj[0]);
@@ -2707,13 +3178,27 @@ function drawPareto(){
     ctx.globalAlpha=1;
     ai.hit.push({x:px,y:py,s});
   });
+  let bpx=0, bpy=0, hasBest=false;
   if(best){
-    const px=fx(best.obj[1]), py=fy(best.obj[0]);
+    bpx=fx(best.obj[1]); bpy=fy(best.obj[0]); hasBest=true;
     ctx.strokeStyle="#a4392b"; ctx.lineWidth=2;
-    ctx.beginPath(); ctx.arc(px,py,10,0,Math.PI*2); ctx.stroke();
-    ctx.fillStyle="#a4392b"; ctx.font="11px sans-serif";
-    ctx.fillText("推荐", px+13, py+4);
+    ctx.beginPath(); ctx.arc(bpx,bpy,10,0,Math.PI*2); ctx.stroke();
   }
+  /* 当前设计参照点：只有落在坐标范围内才画 */
+  const cur=computeFor(state.joint, state.mat, clampParams(), state.F, state.req, store.chain);
+  const cx=cur.cost, cy=cur.Fcap/1000;
+  ai.curIn = (cx>=x0 && cx<=x1 && cy>=y0 && cy<=y1);
+  let cpx=0, cpy=0;
+  if(ai.curIn){
+    cpx=fx(cx); cpy=fy(cy);
+    ctx.strokeStyle="#2b251e"; ctx.lineWidth=1.6; ctx.setLineDash([3,2]);
+    ctx.strokeRect(cpx-5,cpy-5,10,10);
+    ctx.setLineDash([]);
+  }
+  /* 两个标注错开：当前设计在推荐解上方就标在点上方，反之标在点下方，避免文字叠在一起 */
+  const curBelow = ai.curIn && hasBest && cpy > bpy+4;
+  if(hasBest) paretoTag(ctx, "推荐", bpx, bpy, "#a4392b", curBelow?-1:1, W, pad);
+  if(ai.curIn) paretoTag(ctx, "当前设计", cpx, cpy, "#2b251e", curBelow?1:-1, W, pad);
   const combos=[];
   ai.front.forEach(s=>{ if(s.combo && combos.indexOf(s.combo.key)<0) combos.push(s.combo.key); });
   ctx.font="10.5px sans-serif";
@@ -2729,10 +3214,10 @@ function renderParetoTable(){
   const box=document.getElementById("paretoTable");
   if(!box) return;
   const stat=document.getElementById("paretoStat");
-  if(stat) stat.textContent = ai.front.length ? `前沿 ${ai.front.length} 解 · 组合 ${ai.res.combos.length} · 评估 ${ai.res.combos.length*ai.cfg.pop*(ai.cfg.gens+1)} 次` : "";
+  if(stat) stat.textContent = ai.front.length ? `前沿 ${ai.front.length} 解 · 组合 ${ai.res.combos.length} · 评估 ${ai.res.combos.length*ai.cfg.pop*(ai.cfg.gens+1)} 次 · ${ai.ms||0} ms` : "";
   if(!ai.front.length){ box.innerHTML=""; return; }
   const rows=ai.ranked.slice(0,12).map((s,i)=>`
-    <tr data-row="${i}">
+    <tr data-row="${i}" class="${ai.sel && ai.sel.ev===s.ev?"selRow":""}">
       <td>${i+1}</td>
       <td>${JOINTS[s.ev.joint].name}</td>
       <td>${s.ev.matName}</td>
@@ -2755,7 +3240,7 @@ function renderParetoTable(){
       <tbody>${rows}</tbody>
     </table>
     </div>
-    <div class="note" style="margin-top:9px">点击表格行、散点或「应用」按钮，都可以把该解写回左侧参数区并刷新三维视图、图样与备料。</div>`;
+    <div class="note" style="margin-top:9px">点击表格行、散点或「应用」按钮，都可以把该解写回左侧参数区并刷新三维视图、图样与备料；鼠标悬停在散点上可看该解明细。${ai.curIn?"":"当前设计不在前沿坐标范围内，图中未标出。"}</div>`;
   box.querySelectorAll("[data-apply]").forEach(b=>{
     b.addEventListener("click", e=>{ e.stopPropagation(); applySolution(ai.ranked[Number(b.dataset.apply)]); });
   });
@@ -2772,6 +3257,9 @@ function applySolution(s){
   G = compute();
   syncRail();
   schedule(true);
+  ai.sel = s;
+  if(state.tab==="ai"){ renderParetoTable(); drawPareto(); }
+  histTouch();
   toast(`已应用：${JOINTS[s.ev.joint].name} · ${s.ev.matName} ${s.P.W}×${s.P.H}`);
 }
 function exportHandoff(){
@@ -2792,14 +3280,21 @@ function exportHandoff(){
 function runAgentPipeline(){
   if(ai.playing) return;
   const btn=document.getElementById("btnRunAgents");
+  const bar=document.querySelector("#aiProgress i");
+  const t0=performance.now();
   ai.cfg = aiReadForm();
   ai.res = runAgents(ai.cfg);
+  ai.ms = Math.round(performance.now()-t0);
   ai.front = ai.res.front;
+  ai.sel = null;
   ai.ahp = {a12:ai.res.goal.a12, a13:ai.res.goal.a13, a23:ai.res.goal.a23};
   ai.ranked = scoreSolutions(ai.front, ai.res.ahp.w);
   ai.playing = true;
   if(btn) btn.disabled = true;
   const logBox=document.getElementById("agentLog");
+  const rb=document.getElementById("robustBox");
+  if(rb) rb.innerHTML="";
+  if(bar) bar.style.width="0%";
   renderAgentFlow(0);
   logBox.innerHTML="";
   let i=0;
@@ -2808,12 +3303,14 @@ function runAgentPipeline(){
       renderAgentFlow(AGENTS.length);
       ai.playing=false;
       if(btn) btn.disabled=false;
-      renderAhp(); renderAgentResult(); drawPareto(); renderParetoTable();
+      if(bar) bar.style.width="100%";
+      renderAhp(); renderAgentResult(); drawPareto(); renderParetoTable(); renderAnalysis();
       return;
     }
     logBox.insertAdjacentHTML("beforeend", logRow(ai.res.log[i++]));
     renderAgentFlow(Math.min(AGENTS.length, i));
     logBox.scrollTop = logBox.scrollHeight;
+    if(bar) bar.style.width = Math.round(i/ai.res.log.length*100)+"%";
     setTimeout(step, 240);
   };
   step();
@@ -2832,7 +3329,7 @@ function switchTab(t){
   if(t==="draft") renderDraft();
   if(t==="ai"){ aiFillForm(); renderAgentFlow(ai.res?AGENTS.length:0);
     if(ai.front.length){ renderAhp(); renderAgentResult(); }
-    drawPareto(); renderParetoTable(); }
+    drawPareto(); renderParetoTable(); renderAnalysis(); }
   if(t==="archive"){
     renderRecipes(); renderVersions(); renderComments();
     const sb=document.getElementById("selftestBox");
@@ -2899,7 +3396,77 @@ function wireTop(){
     ai.hit.forEach(h=>{ const d=Math.hypot(h.x-x,h.y-y); if(d<bd){ bd=d; best=h; } });
     if(best && bd<=14) applySolution(best.s);
   });
-  window.addEventListener("resize", ()=>{ if(state.tab==="ai") drawPareto(); });
+  window.addEventListener("resize", ()=>{ if(state.tab==="ai"){ drawPareto(); drawConv(); } });
+
+  /* ---- V3.1：撤销重做 / 打印 / 批量导出 / 分析 / 费率 ---- */
+  document.getElementById("btnUndo").addEventListener("click", undo);
+  document.getElementById("btnRedo").addEventListener("click", redo);
+  document.getElementById("btnHelp").addEventListener("click", ()=>{
+    const hp=document.getElementById("helpPop"); hp.hidden=!hp.hidden;
+  });
+  document.getElementById("btnPrint").addEventListener("click", ()=>{
+    switchTab("draft"); setTimeout(()=>window.print(), 80);
+  });
+  document.getElementById("btnExportFront").addEventListener("click", exportFrontCsv);
+  document.getElementById("btnExportReport").addEventListener("click", exportReport);
+  document.getElementById("btnRobust").addEventListener("click", runRobust);
+  document.getElementById("rateLabor").addEventListener("input", e=>{
+    const v=Number(e.target.value); if(!(v>0)) return;
+    store.rate=Object.assign({}, store.rate, {labor:clamp(v,20,300)});
+    saveStore(); G=compute(); renderAll(false);
+  });
+  document.getElementById("rateMat").addEventListener("input", e=>{
+    const v=Number(e.target.value); if(!(v>0)) return;
+    store.matPrice=Object.assign({}, store.matPrice, {[state.mat]:clamp(v,1,1000)});
+    saveStore(); G=compute(); renderAll(false);
+  });
+
+  /* Pareto 散点悬停提示 */
+  const pcv=document.getElementById("paretoCanvas");
+  pcv.addEventListener("mousemove", e=>{
+    const tip=document.getElementById("paretoTip");
+    if(!tip) return;
+    if(!ai.hit.length){ tip.hidden=true; return; }
+    const r=e.currentTarget.getBoundingClientRect();
+    const x=e.clientX-r.left, y=e.clientY-r.top;
+    let best=null, bd=1e9;
+    ai.hit.forEach(h=>{ const d=Math.hypot(h.x-x,h.y-y); if(d<bd){ bd=d; best=h; } });
+    if(best && bd<=16){
+      const s=best.s;
+      tip.innerHTML = `<b>${JOINTS[s.ev.joint].name} · ${s.ev.matName}</b><br>`+
+        `截面 ${s.P.W}×${s.P.H}　榫 ${s.P.Tw}×${s.P.Th}<br>`+
+        `承载 ${fmt(s.ev.cap,2)} kN　安全系数 ${fmt(s.ev.sf,2)}<br>`+
+        `成本 ¥${fmt(s.ev.cost,1)}　工时 ${fmt(s.ev.mins,0)} min`+
+        (s.score!=null?`<br>得分 ${fmt(s.score,3)}`:"");
+      tip.style.left=best.x+"px"; tip.style.top=best.y+"px";
+      tip.hidden=false;
+    }else tip.hidden=true;
+  });
+  pcv.addEventListener("mouseleave", ()=>{ const tip=document.getElementById("paretoTip"); if(tip) tip.hidden=true; });
+
+  /* 快捷键 */
+  document.addEventListener("keydown", e=>{
+    const tag=(e.target.tagName||"").toLowerCase();
+    const textTyping = tag==="textarea" || e.target.isContentEditable ||
+      (tag==="input" && /^(text|search|url|email|password)$/i.test(e.target.type||""));
+    const mod = e.ctrlKey || e.metaKey;
+    if(mod && e.key.toLowerCase()==="z" && !textTyping){ e.preventDefault(); e.shiftKey?redo():undo(); return; }
+    if(mod && e.key.toLowerCase()==="y" && !textTyping){ e.preventDefault(); redo(); return; }
+    if(mod && e.key==="Enter"){ e.preventDefault(); switchTab("ai"); runAgentPipeline(); return; }
+    if(e.key==="Escape"){ const hp=document.getElementById("helpPop"); if(hp) hp.hidden=true; return; }
+    if(typing(e)) return;
+    if(e.key>="1" && e.key<="5"){
+      switchTab(["design","draft","craft","archive","ai"][Number(e.key)-1]); return;
+    }
+    if(e.key.toLowerCase()==="r"){ document.getElementById("btnReset").click(); return; }
+    if(e.key==="?" || e.key.toLowerCase()==="h"){
+      const hp=document.getElementById("helpPop"); hp.hidden=!hp.hidden;
+    }
+  });
+}
+function typing(e){
+  const tag=(e.target.tagName||"").toLowerCase();
+  return tag==="input"||tag==="textarea"||tag==="select"||e.target.isContentEditable;
 }
 let saveTimer=null;
 function saveCurrent(){
@@ -2929,6 +3496,7 @@ function init(){
   fitCanvas();
   renderAll(true);
   render3D();
+  HIST.cur = snapState(); updateHistBtns();
   if(state.readonly){
     document.querySelectorAll("#railLeft input,#railLeft select,#railLeft button").forEach(el=>el.disabled=true);
     ["btnSnap","btnSaveRecipe","btnAddComment"].forEach(id=>{ const el=document.getElementById(id); if(el) el.disabled=true; });
