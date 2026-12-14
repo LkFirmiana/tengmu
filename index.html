@@ -524,6 +524,123 @@ input[type=range]::-moz-range-track{background:transparent!important}
 .progress{height:3px;border-radius:2px;background:var(--line2);overflow:hidden;margin:0 0 12px}
 .progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--acc),var(--acc2));transition:width .22s}
 
+/* ================= V4.0：协同 / 知识 / 闭环 / 智能设计增强 ================= */
+.modal{position:fixed;inset:0;z-index:80;background:rgba(43,37,30,.38);display:grid;place-items:center;padding:18px}
+.modalCard{width:min(480px,100%);max-height:88vh;overflow-y:auto;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;box-shadow:0 24px 60px -20px rgba(40,25,10,.6)}
+.modalCard h3{font-size:14.5px;color:var(--acc2);letter-spacing:.5px}
+.modalCard .field input[type=text],.modalCard .field select,.modalCard .field textarea{
+  flex:1;border:1px solid var(--line);border-radius:8px;padding:6px 8px;font-size:12.5px;background:#fff;color:var(--ink);font-family:inherit
+}
+.modalCard .field textarea{resize:vertical;min-height:58px;line-height:1.6}
+.modalCard .field input:focus,.modalCard .field textarea:focus,.modalCard .field select:focus{outline:none;border-color:var(--acc)}
+.badge{display:inline-block;font-size:10px;padding:1px 7px;border-radius:20px;border:1px solid var(--line);background:#fff;color:var(--muted);white-space:nowrap}
+.badge[data-lv="pass"]{color:#2f5a44;border-color:#bcd6c6;background:#eef6f1}
+.badge[data-lv="warn"]{color:#8a5a12;border-color:#e8d3ae;background:#fdf4e5}
+.badge[data-lv="bad"]{color:#8d2f22;border-color:#e8c7c0;background:#fdf0ee}
+.badge[data-lv="idle"]{color:var(--muted2)}
+
+.dual{display:grid;grid-template-columns:1fr 40px 1.25fr 40px 1fr;align-items:stretch}
+.dualCol{border:1px solid var(--line);border-radius:11px;background:var(--panel2);padding:10px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.dualCol h4{font-size:11.5px;color:var(--acc2);letter-spacing:.4px;margin-bottom:2px}
+.dualItem{border:1px solid var(--line2);background:#fff;border-radius:8px;padding:6px 8px;font-size:11.5px;line-height:1.5}
+.dualItem b{display:block;color:var(--ink);font-weight:600;font-size:12px}
+.dualItem span{color:var(--muted2);font-size:10.5px}
+.dualItem em{font-style:normal;color:var(--acc);font-size:10.5px;margin-left:4px}
+.dualArrow{display:grid;place-items:center;color:var(--muted2);font-size:17px}
+.role{border:1px solid var(--line2);border-radius:10px;background:var(--panel2);padding:8px 10px;margin-bottom:7px;font-size:11.5px;line-height:1.65}
+.role b{font-size:12.5px;color:var(--acc2)}
+.role .kv{color:var(--muted)}
+.role .kv u{text-decoration:none;color:var(--ink)}
+.gates{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.gate{border:1px solid var(--line);border-radius:11px;background:var(--panel2);padding:10px;min-width:0}
+.gate h4{font-size:12px;color:var(--acc2);display:flex;align-items:center;gap:6px;margin-bottom:7px}
+.gate h4 em{font-style:normal;margin-left:auto;font-size:10.5px;font-weight:400;color:var(--muted2)}
+.gate label{display:flex;gap:7px;align-items:flex-start;font-size:11.5px;line-height:1.55;color:var(--ink);padding:3px 0;cursor:pointer}
+.gate label input{accent-color:var(--acc);margin-top:2px;flex:0 0 auto}
+.gate .foot2{margin-top:7px;padding-top:7px;border-top:1px dashed var(--line);font-size:10.5px;color:var(--muted2);line-height:1.6}
+.kanban{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.kcol{border:1px solid var(--line2);border-radius:11px;background:var(--panel2);padding:8px;min-height:110px;min-width:0}
+.kcol h4{font-size:11.5px;color:var(--muted);margin-bottom:7px;display:flex;gap:6px;align-items:center}
+.kcol h4 b{margin-left:auto;font-size:10.5px;color:var(--muted2);font-weight:500}
+.tcard{border:1px solid var(--line);border-radius:9px;background:#fff;padding:7px 8px;margin-bottom:6px;font-size:11.5px;line-height:1.5;cursor:pointer;transition:.14s}
+.tcard:hover{border-color:#d8c4a6}
+.tcard b{display:block;color:var(--ink);font-weight:600;font-size:12px}
+.tcard span{color:var(--muted2);font-size:10.5px}
+.tcard .acts{display:flex;gap:4px;margin-top:5px;flex-wrap:wrap}
+.tcard .acts button{border:1px solid var(--line);background:var(--panel2);border-radius:6px;font-size:10.5px;padding:2px 7px;color:var(--muted)}
+.tcard .acts button:hover{color:var(--acc2);border-color:#d8c4a6}
+.tcard[data-blk="1"]{border-color:#e8c7c0;background:#fdf6f4}
+.tl{display:flex;flex-direction:column;max-height:320px;overflow-y:auto;padding-left:4px}
+.tlItem{position:relative;padding:0 0 10px 16px;border-left:1px solid var(--line)}
+.tlItem::before{content:"";position:absolute;left:-4px;top:4px;width:7px;height:7px;border-radius:50%;background:var(--acc);border:2px solid var(--panel)}
+.tlItem.auto::before{background:var(--deep)}
+.tlItem .th{font-size:11.5px;color:var(--acc2);font-weight:600}
+.tlItem .th span{color:var(--muted2);font-weight:400;margin-left:6px;font-size:10.5px}
+.tlItem .tb{font-size:11.5px;color:var(--muted);line-height:1.6;margin-top:2px;word-break:break-all}
+.auditTab td{font-size:11px}
+.auditTab td.mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10.5px;color:var(--muted2)}
+
+.kbFilter{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.kbGrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.kbcard{border:1px solid var(--line);border-radius:10px;background:var(--panel2);padding:9px 10px;font-size:11.5px;line-height:1.6;min-width:0}
+.kbcard .kh{display:flex;align-items:center;gap:6px;margin-bottom:3px;flex-wrap:wrap}
+.kbcard .kh b{font-size:12.5px;color:var(--ink)}
+.kbcard .kh .id{font-size:10px;color:var(--muted2);font-family:ui-monospace,Menlo,Consolas,monospace}
+.kbcard .kd{color:var(--muted)}
+.kbcard .kd b{color:var(--acc2);font-weight:600}
+.kbcard .ks{color:var(--muted2);font-size:10.5px;margin-top:4px}
+.kbcard .kacts{display:flex;gap:5px;margin-top:5px}
+.kbcard .kacts button{border:1px solid var(--line);background:#fff;border-radius:6px;font-size:10.5px;padding:2px 7px;color:var(--muted)}
+.riskBar{height:6px;border-radius:3px;background:var(--line2);overflow:hidden;margin:5px 0 3px}
+.riskBar i{display:block;height:100%;background:var(--deep)}
+.riskBar[data-lv="warn"] i{background:var(--warn)}
+.riskBar[data-lv="bad"] i{background:var(--bad)}
+.pack{border:1px solid var(--line);border-radius:11px;background:var(--panel2);padding:10px;margin-bottom:8px}
+.pack h4{font-size:12.5px;color:var(--acc2);margin-bottom:4px;display:flex;gap:6px;align-items:center}
+.pack .acts{display:flex;gap:6px;margin-top:7px;flex-wrap:wrap}
+
+.loop{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin-bottom:12px}
+.loopNode{border:1px solid var(--line);border-radius:11px;background:var(--panel2);padding:8px 9px;cursor:pointer;transition:.15s;min-width:0}
+.loopNode:hover{border-color:#d8c4a6;background:#fff}
+.loopNode.sel{border-color:var(--acc);box-shadow:0 0 0 3px rgba(154,95,44,.12)}
+.loopNode .lh{display:flex;align-items:center;gap:5px;font-size:11.5px;color:var(--ink);font-weight:600;margin-bottom:4px}
+.loopNode .lh i{width:7px;height:7px;border-radius:50%;background:var(--deep);flex:0 0 auto}
+.loopNode[data-lv="warn"] .lh i{background:var(--warn)}
+.loopNode[data-lv="bad"] .lh i{background:var(--bad)}
+.loopNode[data-lv="idle"] .lh i{background:var(--muted2)}
+.loopNode .lm{font-size:11px;color:var(--acc2);line-height:1.5;font-variant-numeric:tabular-nums;word-break:break-all}
+.loopNode .ls{font-size:10px;color:var(--muted2);margin-top:3px;line-height:1.45}
+.loopNode .ln{font-size:9.5px;color:var(--muted2);letter-spacing:.5px}
+.trace{display:flex;flex-direction:column;gap:5px;max-height:330px;overflow-y:auto}
+.traceItem{border:1px solid var(--line2);border-radius:9px;background:var(--panel2);padding:7px 9px;font-size:11.5px;line-height:1.6}
+.traceItem b{color:var(--acc2);font-weight:600}
+.traceItem span{color:var(--muted2);font-size:10.5px;margin-left:6px}
+.traceItem .tv{color:var(--muted);word-break:break-all}
+#algoCanvas{width:100%;height:200px;display:block}
+.kanoTab td,.cspTab td{font-size:11.5px}
+.muBar{height:5px;border-radius:3px;background:var(--line2);overflow:hidden;min-width:46px;display:inline-block;vertical-align:middle;margin-left:4px}
+.muBar i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),var(--acc2))}
+.volBar{height:6px;border-radius:3px;background:var(--line2);overflow:hidden;min-width:60px}
+.volBar i{display:block;height:100%;background:var(--deep)}
+
+@media (max-width:1240px){
+  .top{flex-wrap:wrap;height:auto;row-gap:8px;padding:10px 16px}
+  .nav{order:3;width:100%;overflow-x:auto;justify-content:flex-start}
+  .nav button{flex:0 0 auto}
+  .rail{top:118px;max-height:calc(100vh - 134px)}
+  .loop{grid-template-columns:repeat(4,1fr)}
+  .gates{grid-template-columns:1fr}
+  .kanban{grid-template-columns:1fr 1fr}
+  .dual{grid-template-columns:1fr}
+  .dualArrow{transform:rotate(90deg);height:26px}
+}
+@media (max-width:820px){
+  .kbGrid{grid-template-columns:1fr}
+  .kanban{grid-template-columns:1fr}
+  .loop{grid-template-columns:1fr 1fr}
+  .rail{top:0;max-height:none}
+}
+
 @media print{
   .top,.robar,.rail,.foot,.toast,.vbar,.gh .right,.btn,.iconbtn,.note,.helppop{display:none!important}
   body{background:#fff!important;color:#000}
@@ -544,14 +661,17 @@ input[type=range]::-moz-range-track{background:transparent!important}
 <header class="top">
   <div class="brand">
     <div class="mark">榫</div>
-    <div><b>榫卯智构</b><span>TengMu Studio · V3.1</span></div>
+    <div><b>榫卯智构</b><span>TengMu Studio · V4.0</span></div>
   </div>
   <nav class="nav" id="nav">
     <button data-tab="design" class="on">设计工坊</button>
     <button data-tab="draft">图样</button>
     <button data-tab="craft">工艺</button>
-    <button data-tab="archive">档案</button>
     <button data-tab="ai">智能设计</button>
+    <button data-tab="team">协同</button>
+    <button data-tab="know">知识</button>
+    <button data-tab="loop">闭环</button>
+    <button data-tab="archive">档案</button>
   </nav>
   <div class="topact">
     <button class="iconbtn" id="btnUndo" title="撤销（Ctrl+Z）" disabled>↶</button>
@@ -564,7 +684,7 @@ input[type=range]::-moz-range-track{background:transparent!important}
 </header>
 <div class="helppop" id="helpPop" hidden>
   <h5>快捷键</h5>
-  <div class="rowx"><span>切换页面</span><span><kbd>1</kbd>–<kbd>5</kbd></span></div>
+  <div class="rowx"><span>切换页面</span><span><kbd>1</kbd>–<kbd>8</kbd></span></div>
   <div class="rowx"><span>撤销 / 重做</span><span><kbd>Ctrl</kbd>+<kbd>Z</kbd> / <kbd>Y</kbd></span></div>
   <div class="rowx"><span>复位视角</span><span><kbd>R</kbd></span></div>
   <div class="rowx"><span>运行协同设计</span><span><kbd>Ctrl</kbd>+<kbd>Enter</kbd></span></div>
@@ -752,11 +872,26 @@ input[type=range]::-moz-range-track{background:transparent!important}
               <div class="field"><label>种群规模</label><input type="number" id="aiPop" min="12" max="80" step="4"><u>个</u></div>
               <div class="field"><label>进化代数</label><input type="number" id="aiGen" min="5" max="60" step="5"><u>代</u></div>
               <div class="field"><label>随机种子</label><input type="number" id="aiSeed" step="1"><u>—</u></div>
+              <div class="field"><label>优化算法</label><select id="aiAlgo">
+                <option value="nsga2">NSGA-II（默认）</option>
+                <option value="sfla">SFLA 混合蛙跳</option>
+                <option value="hybrid">混合协同（NSGA-II + SFLA）</option>
+              </select></div>
+              <div class="field"><label>决策方法</label><select id="aiMethod">
+                <option value="ahp">AHP 加权得分（默认）</option>
+                <option value="topsis">AHP 权重 + TOPSIS 贴近度</option>
+                <option value="entropy">熵权法（客观权重）</option>
+              </select></div>
+              <div class="field" style="grid-column:span 3"><label>约束收紧</label>
+                <label class="tg"><input type="checkbox" id="aiTight"><span>用 CSP 传播结果收紧搜索空间（硬约束）</span></label>
+                <label class="tg" style="margin-left:16px"><input type="checkbox" id="aiStrict"><span>连同提醒线一起收紧（严格）</span></label>
+              </div>
             </div>
           </div>
           <div class="progress" id="aiProgress"><i></i></div>
           <div class="agentFlow" id="agentFlow"></div>
           <div class="agentLog" id="agentLog"></div>
+          <div id="kanoBox"></div>
           <div id="agentResult"></div>
         </div>
 
@@ -770,6 +905,31 @@ input[type=range]::-moz-range-track{background:transparent!important}
           <div id="ahpBox"></div>
           <div class="paretoWrap"><canvas id="paretoCanvas"></canvas><div class="ptip" id="paretoTip" hidden></div></div>
           <div id="paretoTable"></div>
+        </div>
+
+        <div class="card span2">
+          <div class="gh">约束满足（CSP）：建模、弧相容传播与搜索空间收紧
+            <div class="right"><span class="tagx" id="cspStat"></span></div>
+          </div>
+          <div id="cspBox"></div>
+        </div>
+
+        <div class="card span2">
+          <div class="gh">算法对比（同一随机种子 · 同一评估预算）
+            <div class="right">
+              <button class="btn sm primary" id="btnAlgoCompare">运行对比</button>
+              <button class="btn sm" id="btnAlgoExport">导出对比 CSV</button>
+            </div>
+          </div>
+          <div id="algoBox"></div>
+          <div class="paretoWrap"><canvas id="algoCanvas"></canvas></div>
+        </div>
+
+        <div class="card span2">
+          <div class="gh">多准则决策对比（AHP / TOPSIS / 熵权）
+            <div class="right"><span class="tagx" id="mcdmStat"></span></div>
+          </div>
+          <div id="mcdmBox"></div>
         </div>
 
         <div class="card span2">
@@ -801,7 +961,151 @@ input[type=range]::-moz-range-track{background:transparent!important}
           <p><b>约束处理。</b>参数耦合约束（榫宽比、边距、肩宽、长细比、底隙等）由内核的 <code>clampFor</code> 与可制造性检查统一给出；不可行解按 Deb 的约束支配规则参与排序，可行解永远优先于不可行解。</p>
           <p><b>多准则决策。</b>前沿解之间怎么取舍，用 AHP 判断矩阵（1–9 标度）求权重，并做一致性检验（CR&lt;0.1）。权重可以直接改，也可以用四个情景按钮一键切换。</p>
           <p><b>多智能体协同。</b>五个智能体按「需求解析 → 参数生成 → 强度校核 → 工艺成本 → 综合评审」串行协作，智能体之间只通过交接文件传递结构化数据，不靠聊天记录。每条交接记录都可以导出成 JSON 归档。</p>
+          <p><b>模糊 Kano 需求分类。</b>A1 把需求文本逐条映射成「功能 / 失能」两个模糊评价值，按 Kano 评价表求各类别的隶属度并去模糊化，分成基本型、期望型、兴奋型、无差异型；基本型变成硬约束，期望型变成 AHP 权重，兴奋型用来剪枝候选空间。命中哪条关键词、得到哪个类别、映射成什么动作，全部写进交接文件。</p>
+          <p><b>约束满足（CSP）。</b>参数耦合约束被显式建成「变量 + 域 + 约束」模型，用弧相容做区间传播，得到每个变量收紧后的可行域；勾选后优化器直接在收紧后的空间里搜索，种群可行率与前沿质量都会变化，可当场对比。</p>
+          <p><b>SFLA 与混合协同优化。</b>混合蛙跳把种群按非支配秩与拥挤度排序后分成若干蛙群，每个蛙群里最差的个体向群内最优跳跃，无改进则向全局最优跳，再无改进则随机重置；每代结束后全体重新洗牌交换信息。混合协同让 NSGA-II 的全局交叉变异与蛙跳的局部开发各占一半后代，共享同一批精英。</p>
+          <p><b>Pareto 优选与稳健性。</b>前沿解之间的取舍除了 AHP 加权得分，还可以用 TOPSIS 贴近度或熵权法给出排序；三者的秩相关系数越高，说明这次优选越不依赖单一方法的偶然。</p>
           <p style="color:var(--muted);font-size:12px">同一个随机种子 + 同一组约束，在任何机器上跑出来的前沿完全一致，便于复现与评审。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 协同：多人 + 多智能体 -->
+    <div class="pane" id="pane-team" hidden>
+      <div class="craftGrid">
+        <div class="card span2">
+          <div class="gh">双协同总览 <span class="tagx">人 × 智能体</span>
+            <div class="right"><span class="tagx" id="teamStat"></span></div>
+          </div>
+          <div id="dualMap"></div>
+        </div>
+        <div class="card">
+          <div class="gh">角色与职责边界</div>
+          <div id="roleBox"></div>
+        </div>
+        <div class="card">
+          <div class="gh">智能体契约</div>
+          <div id="agentRoleBox"></div>
+        </div>
+        <div class="card span2">
+          <div class="gh">门禁 G1 / G2 / G3
+            <div class="right">
+              <button class="btn sm" id="btnGateExport">导出判定</button>
+            </div>
+          </div>
+          <div id="gateBox"></div>
+        </div>
+        <div class="card span2">
+          <div class="gh">任务看板
+            <div class="right">
+              <button class="btn sm" id="btnTaskAdd">新增任务</button>
+              <button class="btn sm" id="btnTaskImport">导入 tasks.json</button>
+              <button class="btn sm" id="btnTaskExport">导出 tasks.json</button>
+            </div>
+          </div>
+          <div id="kanbanBox"></div>
+          <div id="taskDetail"></div>
+        </div>
+        <div class="card">
+          <div class="gh">交接时间线
+            <div class="right">
+              <button class="btn sm" id="btnHandoffAdd">新增交接</button>
+              <button class="btn sm" id="btnHandoffExport">导出</button>
+            </div>
+          </div>
+          <div id="timelineBox"></div>
+        </div>
+        <div class="card">
+          <div class="gh">人在回路审批
+            <div class="right"><span class="tagx" id="apprStat"></span></div>
+          </div>
+          <div id="approveBox"></div>
+        </div>
+        <div class="card span2">
+          <div class="gh">决策日志（审计链）
+            <div class="right">
+              <button class="btn sm" id="btnAuditVerify">校验链完整性</button>
+              <button class="btn sm" id="btnAuditExport">导出 JSON</button>
+              <button class="btn sm" id="btnAuditCsv">导出 CSV</button>
+            </div>
+          </div>
+          <div id="auditBox"></div>
+        </div>
+        <div class="card span2 explain">
+          <h3>这一页怎么用</h3>
+          <p><b>双协同。</b>人负责需求、契约、门禁与合并，智能体负责流水线里的计算与判断；两者只靠交接文件与判定记录往来，不靠聊天记录。这一页把「谁负责什么、卡在哪、谁批的、凭什么」全部摆出来，是答辩时讲协作流程的现场依据。</p>
+          <p><b>落盘。</b>任务状态、门禁判定、人工交接与审批都写在浏览器本地存储里，并同步写入决策日志；任务清单可以导入 / 导出仓库里的 <code>docs/tasks/tasks.json</code>，把线上演示和仓库文件对齐。</p>
+          <p><b>审计链。</b>每条日志都带前一条的哈希，链上任何一条被改写，后续哈希都对不上。点击「校验链完整性」可以当场验证。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 知识：知识组件库 -->
+    <div class="pane" id="pane-know" hidden>
+      <div class="craftGrid">
+        <div class="card span2">
+          <div class="gh">知识组件库
+            <div class="right">
+              <span class="tagx" id="kbStat"></span>
+              <button class="btn sm" id="btnKbAdd">沉淀为组件</button>
+              <button class="btn sm" id="btnKbExport">导出技能包</button>
+              <button class="btn sm" id="btnKbImport">导入技能包</button>
+            </div>
+          </div>
+          <div id="kbFilter"></div>
+          <div id="kbBox"></div>
+        </div>
+        <div class="card">
+          <div class="gh">失效案例实时评估（按当前设计）</div>
+          <div id="kbRiskBox"></div>
+        </div>
+        <div class="card">
+          <div class="gh">技能包</div>
+          <div id="packBox"></div>
+        </div>
+        <div class="card span2 explain">
+          <h3>知识为什么要做成组件</h3>
+          <p><b>知识组件化。</b>工艺诀窍、失效案例与校核规则不再散落在老师傅脑子里，而是封装成带触发条件、机理、处置建议与来源的组件；一组组件打成技能包，导出是一个 JSON，别的项目导入就能复用。</p>
+          <p><b>会算的组件。</b>失效案例的触发条件写成可计算的判据，对当前设计实时给出风险分值与原因；规则组件与内核检查项一一对应，状态直接取内核结论，不另算一遍。</p>
+          <p><b>沉淀。</b>一次试制失败、一条新诀窍，都可以用「沉淀为组件」写进来，随后进入技能包导出。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 闭环：设计闭环、合规与交付 -->
+    <div class="pane" id="pane-loop" hidden>
+      <div class="craftGrid">
+        <div class="card span2">
+          <div class="gh">设计闭环：需求 → 交付
+            <div class="right">
+              <button class="btn sm primary" id="btnLoopRun">一键闭环检查</button>
+              <button class="btn sm" id="btnLoopReport">导出 DFM 报告</button>
+            </div>
+          </div>
+          <div id="loopChain"></div>
+          <div id="loopDetail"></div>
+        </div>
+        <div class="card span2">
+          <div class="gh">合规校核</div>
+          <div id="complianceBox"></div>
+        </div>
+        <div class="card">
+          <div class="gh">交付物清单
+            <div class="right"><button class="btn sm primary" id="btnPackZip">生成交付包 ZIP</button></div>
+          </div>
+          <div id="deliverBox"></div>
+        </div>
+        <div class="card">
+          <div class="gh">溯源链路
+            <div class="right"><button class="btn sm" id="btnTraceExport">导出溯源 JSON</button></div>
+          </div>
+          <div id="traceBox"></div>
+        </div>
+        <div class="card span2 explain">
+          <h3>从「一个方案」到「一套能交付的文件」</h3>
+          <p><b>闭环一体化。</b>需求、参数、几何、强度校核、工艺、成本、合规、交付八个环节的状态放在一条链上，任何一环不合格都会在链上标红，并写明是哪条规则、该改哪个参数。</p>
+          <p><b>交付形态。</b>交付物不只是方案本身：DXF 工程图可直接进 CAD，OBJ / STL 可进三维软件，备料与工序 CSV 可进生产，方案报告与溯源 JSON 说明「为什么是这个方案」。交付包 ZIP 里带一份清单，记录每个文件的内容指纹。</p>
+          <p><b>安全可审计。</b>承载力是手册公式估算，不是有限元结果，界面上始终标注；推荐方案要经工程师确认才写回设计，确认人与意见进入决策日志。</p>
         </div>
       </div>
     </div>
@@ -825,9 +1129,36 @@ input[type=range]::-moz-range-track{background:transparent!important}
   </aside>
 </main>
 
-<footer class="foot">榫卯智构 TengMu Studio V3.1 · 单文件离线可运行 · 原生 JavaScript + Canvas + SVG，无第三方依赖 · 内置 NSGA-II 多目标优化、AHP 决策、敏感性分析与五智能体协同流水线</footer>
+<footer class="foot">榫卯智构 TengMu Studio V4.0 · 单文件离线可运行 · 原生 JavaScript + Canvas + SVG，无第三方依赖 · 内置 NSGA-II / SFLA / 混合协同优化、CSP 约束传播、模糊 Kano 需求分类、AHP 与 TOPSIS 决策、五智能体协同流水线、多人协同工作台、知识组件库与设计闭环</footer>
 <div class="toast" id="toast"></div>
 <input type="file" id="filePick" accept=".json" hidden>
+<input type="file" id="filePickTasks" accept=".json" hidden>
+<input type="file" id="filePickKb" accept=".json" hidden>
+
+<div class="modal" id="approveModal" hidden>
+  <div class="modalCard">
+    <h3>工程师确认 <span class="tagx">人在回路</span></h3>
+    <div class="note" id="approveSol" style="margin:8px 0 10px"></div>
+    <div class="field"><label>确认人</label><input type="text" id="apprWho" value="项楚浚"></div>
+    <div class="field"><label>意见</label><input type="text" id="apprNote" placeholder="例如：同意，边距与肩宽满足要求"></div>
+    <div class="btnrow" style="justify-content:flex-end;margin-top:4px">
+      <button class="btn sm" id="apprCancel">退回，不应用</button>
+      <button class="btn sm primary" id="apprOk">同意并应用</button>
+    </div>
+    <div class="note" style="margin-top:10px">确认人与意见会写入审批记录与决策日志；退回不会改动当前设计。承载力为手册公式估算，最终由工程师负责。</div>
+  </div>
+</div>
+
+<div class="modal" id="formModal" hidden>
+  <div class="modalCard">
+    <h3 id="formTitle">填写</h3>
+    <div id="formBody" style="margin-top:10px"></div>
+    <div class="btnrow" style="justify-content:flex-end;margin-top:12px">
+      <button class="btn sm" id="formCancel">取消</button>
+      <button class="btn sm primary" id="formOk">确定</button>
+    </div>
+  </div>
+</div>
 
 <script>
 "use strict";
@@ -900,8 +1231,14 @@ const CHAIN_DEF = [
 /* ============================================================
    1. 状态与持久化
    ============================================================ */
+const APP_VERSION = "4.0";
 const STORE_KEY = "tmstudio.v2";
-let store = {recipes:[], versions:[], comments:[], chain:{}};
+const STORE_DEFAULT = {
+  recipes:[], versions:[], comments:[], chain:{},
+  gates:null, tasks:null, handoffs:[], audit:[], auditSeq:0,
+  kb:[], packs:null, approvals:[], deliveries:[], lastApprover:""
+};
+let store = Object.assign({}, STORE_DEFAULT);
 let state = {
   joint:"straight",
   mat:"pine",
@@ -916,7 +1253,7 @@ let SEG_VIEW = "iso";
 function loadStore(){
   try{
     const raw = localStorage.getItem(STORE_KEY);
-    if(raw) store = Object.assign({recipes:[],versions:[],comments:[],chain:{}}, JSON.parse(raw));
+    if(raw) store = Object.assign({}, STORE_DEFAULT, JSON.parse(raw));
   }catch(e){}
   if(!store.recipes.length){
     store.recipes = [
@@ -926,6 +1263,14 @@ function loadStore(){
        joint:"straight", mat:"pine", P:{HB:360,DB:56,LA:110,W:84,H:74,Tw:38,Th:32,L:50,c:1.2,r:4,alpha:10}, F:900}
     ];
   }
+  if(!Array.isArray(store.audit)) store.audit = [];
+  if(!Array.isArray(store.handoffs)) store.handoffs = [];
+  if(!Array.isArray(store.approvals)) store.approvals = [];
+  if(!Array.isArray(store.deliveries)) store.deliveries = [];
+  if(!Array.isArray(store.kb)) store.kb = [];
+  if(!store.gates) store.gates = JSON.parse(JSON.stringify(GATES_SEED));
+  if(!store.tasks) store.tasks = JSON.parse(JSON.stringify(TASKS_SEED));
+  if(!store.packs) store.packs = JSON.parse(JSON.stringify(PACK_SEED));
   saveStore();
 }
 function saveStore(){
@@ -1745,6 +2090,9 @@ function renderAll(full){
   renderFormulas();
   if(state.tab==="design"){ sceneCache=null; render3D(); }
   if(state.tab==="draft") renderDraft();
+  if(state.tab==="loop") renderLoop();
+  if(state.tab==="know"){ renderKnowRisk(); renderPacks(); }
+  if(state.tab==="team"){ renderApprove(); renderTimeline(); }
   syncRail();
   saveCurrent();
 }
@@ -2139,7 +2487,7 @@ function exportPNG(){
     toast("已导出 PNG");
   });
 }
-function exportSVG(){
+function svgText(){
   const cards=draftCards();
   const W=DW*2+36, H=DH*2+80;
   let inner=`<rect width="${W}" height="${H}" fill="#fffdf8"/>`;
@@ -2150,10 +2498,12 @@ function exportSVG(){
     inner+=`<g transform="translate(${x},${y})"><rect x="0" y="0" width="${DW}" height="${DH}" fill="#fdfaf3" stroke="#e2d7c5"/>`+
       `<text x="14" y="20" font-size="11" fill="#7d6d59">${cd.t}</text>${cd.g}</g>`;
   });
-  const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${inner}</svg>`;
-  download(svg, `榫卯图样_${JOINTS[state.joint].name}.svg`, "image/svg+xml");
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${inner}</svg>`;
 }
-function exportOBJ(){
+function exportSVG(){
+  download(svgText(), `榫卯图样_${JOINTS[state.joint].name}.svg`, "image/svg+xml");
+}
+function objText(){
   const parts=buildScene();
   let obj=`# TengMu Studio / 榫卯节点 ${JOINTS[state.joint].name} / 单位 mm\n`;
   let vi=1;
@@ -2168,9 +2518,12 @@ function exportOBJ(){
     verts.forEach(p=>obj+=`v ${p[0].toFixed(2)} ${p[1].toFixed(2)} ${p[2].toFixed(2)}\n`);
     faces.forEach(f=>obj+=`f ${f.join(" ")}\n`);
   }
-  download(obj, `榫卯节点_${JOINTS[state.joint].name}.obj`, "text/plain");
+  return obj;
 }
-function exportSTL(){
+function exportOBJ(){
+  download(objText(), `榫卯节点_${JOINTS[state.joint].name}.obj`, "text/plain");
+}
+function stlText(){
   const parts=buildScene();
   let out=`solid tengmu_${state.joint}\n`;
   for(const part of parts){
@@ -2184,32 +2537,47 @@ function exportSTL(){
     }
   }
   out+=`endsolid tengmu_${state.joint}`;
-  download(out, `榫卯节点_${JOINTS[state.joint].name}.stl`, "text/plain");
+  return out;
 }
-function exportBomCsv(){
+function exportSTL(){
+  download(stlText(), `榫卯节点_${JOINTS[state.joint].name}.stl`, "text/plain");
+}
+function bomCsvText(){
   const c=G, P=c.P;
   const rows=[
     ["构件","规格(mm)","净长(mm)","下料长(mm)","材积(m³)","重量(kg)","料价(元)","加工"],
     ["榫材·横枨",`${P.W}×${P.H}`,fmt(c.lenTenon,0),fmt(c.blankT,0),c.volT.toFixed(5),fmt(c.wT,3),fmt(c.cT,2),"一端做榫头"],
     ["卯材·立柱",`${P.W}×${P.DB}`,fmt(c.lenPost,0),fmt(c.blankP,0),c.volP.toFixed(5),fmt(c.wP,3),fmt(c.cP,2),c.through?"透眼":"盲眼"]
   ];
-  download("\ufeff"+rows.map(r=>r.map(x=>`"${x}"`).join(",")).join("\r\n"), `备料清单_${JOINTS[state.joint].name}.csv`, "text/csv;charset=utf-8");
+  return "\ufeff"+rows.map(r=>r.map(x=>`"${x}"`).join(",")).join("\r\n");
 }
-function exportChainCsv(){
+function exportBomCsv(){
+  download(bomCsvText(), `备料清单_${JOINTS[state.joint].name}.csv`, "text/csv;charset=utf-8");
+}
+function chainCsvText(){
   const c=G;
   const rows=[["序号","工序","说明","工时(min)","启用"]];
   c.chain.forEach((n,i)=>rows.push([i+1,n.name,n.note,n.min,n.on?"是":"否"]));
   rows.push(["","合计","",c.mins,""]);
-  download("\ufeff"+rows.map(r=>r.map(x=>`"${x}"`).join(",")).join("\r\n"), `工序卡_${JOINTS[state.joint].name}.csv`, "text/csv;charset=utf-8");
+  return "\ufeff"+rows.map(r=>r.map(x=>`"${x}"`).join(",")).join("\r\n");
+}
+function exportChainCsv(){
+  download(chainCsvText(), `工序卡_${JOINTS[state.joint].name}.csv`, "text/csv;charset=utf-8");
+}
+function paramsText(){
+  const data={app:"TengMuStudio",version:APP_VERSION,joint:state.joint,mat:state.mat,params:state.params,F:state.F,req:state.req};
+  return JSON.stringify(data,null,2);
 }
 function exportParams(){
-  const data={app:"TengMuStudio",version:2,joint:state.joint,mat:state.mat,params:state.params,F:state.F,req:state.req};
-  download(JSON.stringify(data,null,2), `榫卯参数_${JOINTS[state.joint].name}.json`, "application/json");
+  download(paramsText(), `榫卯参数_${JOINTS[state.joint].name}.json`, "application/json");
+}
+function projectText(){
+  const data={app:"TengMuStudio",version:APP_VERSION,project:true,joint:state.joint,mat:state.mat,params:state.params,F:state.F,req:state.req,
+    chain:store.chain,runtime:{mins:G.mins,cost:G.cost,Fcap:G.Fcap,SF:G.SF}};
+  return JSON.stringify(data,null,2);
 }
 function exportProject(){
-  const data={app:"TengMuStudio",version:2,project:true,joint:state.joint,mat:state.mat,params:state.params,F:state.F,req:state.req,
-    chain:store.chain,runtime:{mins:G.mins,cost:G.cost,Fcap:G.Fcap,SF:G.SF}};
-  download(JSON.stringify(data,null,2), `榫卯项目_${JOINTS[state.joint].name}.json`, "application/json");
+  download(projectText(), `榫卯项目_${JOINTS[state.joint].name}.json`, "application/json");
 }
 function buildExportBox(){
   const items=[["PNG 渲染图","png"],["SVG 图样","svg"],["参数 JSON","json"],["项目 JSON","project"],["OBJ 模型","obj"],["STL 模型","stl"],["备料 CSV","bom"],["工序 CSV","chain"],["读取项目","load"]];
@@ -2305,6 +2673,29 @@ function runSelfTest(silent){
   ok("前沿解全部可行", r1.front.every(s=>s.feasible && s.viol===0), "约束违背度为 0");
   const a1=ahpWeights(1/5,1,5);
   ok("AHP 权重归一且一致", a1.ok && Math.abs(a1.w[0]+a1.w[1]+a1.w[2]-1)<1e-9, `CR=${fmt(a1.CR,3)}`);
+  /* ---- V4.0 新增模块 ---- */
+  const k1=fuzzyKano(2.5, 0), k2=fuzzyKano(4, 2), k3=fuzzyKano(0, 0);
+  ok("模糊 Kano 分类", k1.cat==="M" && k2.cat==="A" && k3.cat==="Q", `承载力→${k1.catName}，正面隐蔽→${k2.catName}，R×R→${k3.catName}`);
+  const cspT=cspPropagate({joint:"straight", mat:"pine", F:1200, req:2, Wmax:140, Hmax:140, costMax:200, alpha:10}, true);
+  ok("CSP 传播收敛且可行", cspT.feasible && cspT.D.Tw.lo<=cspT.D.Tw.hi, `传播 ${cspT.iter} 轮 · 可行域体积 ${fmt(cspT.volume*100,1)}%`);
+  const s1=sfla(cfgT), s2=sfla(cfgT), h1=hybrid(cfgT), h2=hybrid(cfgT);
+  const sig=r=>r.front.map(s=>s.obj.join(",")).join("|");
+  ok("SFLA 可复现", s1.front.length>0 && sig(s1)===sig(s2), `${s1.front.length} 个前沿解，两次一致`);
+  ok("混合协同可复现", h1.front.length>0 && sig(h1)===sig(h2), `${h1.front.length} 个前沿解，两次一致`);
+  ok("三算法前沿均可行", s1.front.every(s=>s.feasible) && h1.front.every(s=>s.feasible), "约束违背度为 0");
+  const wE=entropyWeights(r1.front), cT=topsis(r1.front, a1.w);
+  ok("熵权归一", Math.abs(wE[0]+wE[1]+wE[2]-1)<1e-9, wE.map(v=>fmt(v*100,0)+"%").join(" / "));
+  ok("TOPSIS 贴近度在 [0,1]", cT.every(v=>v>=0 && v<=1), `最大 ${fmt(Math.max.apply(null,cT),3)}`);
+  const mv=mcdmCompare(r1.front, a1.w);
+  ok("多准则决策对比", !!mv && mv.rows.every(r=>r.rho>=-1 && r.rho<=1), mv ? `ρ(TOPSIS)=${fmt(mv.rows[1].rho,3)} · ρ(熵权)=${fmt(mv.rows[2].rho,3)}` : "");
+  const fz=failureRisks(c, state.req);
+  ok("失效案例风险可计算", fz.length>=10 && fz.every(r=>r.r>=0 && r.r<=1), `最高风险 ${fmt((fz[0]?fz[0].r:0)*100,0)}%`);
+  const av=auditVerify();
+  ok("决策日志链可校验", av.ok, `${av.n} 条`);
+  const dxf=dxfText();
+  ok("DXF 结构完整", dxf.indexOf("AC1009")>0 && dxf.indexOf("ENTITIES")>0 && dxf.indexOf("EOF")>0, `${fmt(utf8Len(dxf)/1024,1)} KB`);
+  const zip=zipStore([{name:"a.txt", text:"abc"}, {name:"b.txt", text:"榫卯"}]);
+  ok("ZIP 结构正确", zip.length>0 && zip[0]===0x50 && zip[1]===0x4b && zip[zip.length-22]===0x50, `${zip.length} 字节`);
   const passed=results.filter(r=>r.ok).length;
   document.getElementById("selftestBox").innerHTML =
     `<div style="margin-bottom:8px;font-size:11.5px;color:var(--muted)">${passed}/${results.length} 项通过 · ${new Date().toLocaleTimeString("zh-CN",{hour12:false})}</div>`+
@@ -2357,10 +2748,12 @@ function makeRng(seed){
    rTw / rTh 是榫宽、榫厚相对截面的比例，rL 是榫长相对卯材厚的比例。
    用比例编码而不是绝对尺寸，是为了让交叉变异后的个体天然落在耦合约束内。 */
 function spaceBounds(cfg){
-  return [
+  const B = [
     [60, cfg.Wmax], [60, cfg.Hmax], [40, Math.min(120, cfg.Wmax)],
     [0.22, 0.70], [0.22, 0.70], [0.30, 1.00]
   ];
+  if(cfg.tight) return tightSpace(cfg, !!cfg.strict, B);
+  return B;
 }
 function decode(x, base, cfg){
   const P = Object.assign({}, base);
@@ -2572,7 +2965,7 @@ function scoreSolutions(list, w){
 const AGENTS = [
   {id:"A1", name:"需求解析智能体", role:"把自然语言需求与约束表单翻译成可计算的设计目标",
    in:"需求文本 + 约束表单", out:"目标向量、候选节点与材种、搜索空间"},
-  {id:"A2", name:"参数生成智能体", role:"在约束空间内用 NSGA-II 搜索候选参数集",
+  {id:"A2", name:"参数生成智能体", role:"在约束空间内按所选算法（NSGA-II / SFLA / 混合协同）搜索候选参数集",
    in:"搜索空间 + 种子", out:"候选种群与 Pareto 前沿"},
   {id:"A3", name:"强度校核智能体", role:"逐个调用内核校核承载力与可制造性，剔除不可行解",
    in:"候选种群", out:"校核表（承载 / 安全系数 / 不合格项）"},
@@ -2614,7 +3007,7 @@ function parseRequirement(cfg){
   else if(flags.轻量) mats = ["fir","pine","bamboo"];
   if(cfg.mat && cfg.mat!=="auto") mats = [cfg.mat];
 
-  return {
+  const goal = {
     flags, a12, a13, a23,
     joints: joints.slice(0,2),
     mats: mats.slice(0,2),
@@ -2626,6 +3019,8 @@ function parseRequirement(cfg){
     },
     space:{ 决策变量:"W, H, DB, Tw/W, Th/H, L/(DB-4)", 编码:"比例编码 + clampFor 兜底" }
   };
+  goal.kano = kanoItems(cfg, goal);
+  return goal;
 }
 
 function runAgents(cfg){
@@ -2635,7 +3030,8 @@ function runAgents(cfg){
   };
   const goal = parseRequirement(cfg);
   handoff("用户", "A1", {需求文本:cfg.text, 约束:{F:cfg.F, req:cfg.req, Wmax:cfg.Wmax, Hmax:cfg.Hmax, costMax:cfg.costMax}});
-  handoff("A1", "A2", {命中规则:goal.flags, 目标:goal.goals, 候选节点:goal.joints, 候选材种:goal.mats, 搜索空间:goal.space});
+  handoff("A1", "A2", {命中规则:goal.flags, 目标:goal.goals, 候选节点:goal.joints, 候选材种:goal.mats, 搜索空间:goal.space,
+    需求分类:goal.kano.map(k=>({需求:k.name, 类别:k.kano.catName, 映射:k.action, 目标:k.target}))});
 
   const combos = [];
   goal.joints.forEach((j,ji)=>goal.mats.forEach((m,mi)=>{
@@ -2643,7 +3039,7 @@ function runAgents(cfg){
   }));
   const runs = combos.map((cb, k)=>{
     const sub = Object.assign({}, cfg, {joint:cb.joint, mat:cb.mat, seed:(cfg.seed + k*7919)>>>0});
-    const r = nsga2(sub);
+    const r = runOptimizer(sub);
     return {cb, r};
   });
   const front = [];
@@ -2913,8 +3309,8 @@ function exportFrontCsv(){
   });
   download("\uFEFF"+lines.join("\r\n"), "Pareto前沿解.csv", "text/csv;charset=utf-8");
 }
-function exportReport(){
-  if(!ai.ranked.length){ toast("先运行一次协同设计"); return; }
+function reportText(){
+  if(!ai.ranked.length) return null;
   const best=ai.ranked[0];
   const ahp=ahpWeights(ai.ahp.a12, ai.ahp.a13, ai.ahp.a23);
   const op=buildOpinion(best, ai.ranked, ai.res, ai.cfg);
@@ -2923,12 +3319,19 @@ function exportReport(){
   const L=[];
   L.push("# 榫卯智构 · 协同设计方案报告");
   L.push("");
-  L.push(`> 生成时间 ${new Date().toLocaleString("zh-CN",{hour12:false})}　｜　随机种子 ${ai.cfg.seed}　｜　种群 ${ai.cfg.pop}　｜　代数 ${ai.cfg.gens}`);
+  L.push(`> 生成时间 ${new Date().toLocaleString("zh-CN",{hour12:false})}　｜　算法 ${ALGO_NAME[ai.cfg.algo||"nsga2"]}　｜　随机种子 ${ai.cfg.seed}　｜　种群 ${ai.cfg.pop}　｜　代数 ${ai.cfg.gens}`);
   L.push("");
   L.push("## 一、设计需求");
   L.push(`- 需求描述：${ai.cfg.text||"（未填写）"}`);
   L.push(`- 设计荷载 F = ${ai.cfg.F} N，要求安全系数 ≥ ${fmt(ai.cfg.req,1)}`);
   L.push(`- 截面上限 ${ai.cfg.Wmax}×${ai.cfg.Hmax} mm，成本上限 ¥${ai.cfg.costMax}`);
+  if(ai.res && ai.res.goal.kano && ai.res.goal.kano.length){
+    L.push("");
+    L.push("### 需求分类（模糊 Kano）");
+    L.push("| 需求项 |  Kano 类别 | 隶属度 | 映射动作 | 目标 / 效果 |");
+    L.push("| --- | --- | --- | --- | --- |");
+    ai.res.goal.kano.forEach(k=>L.push(`| ${k.name} | ${k.kano.catName} | ${fmt(k.kano.mu[k.kano.cat],2)} | ${k.action} | ${k.target} |`));
+  }
   L.push("");
   L.push("## 二、推荐方案");
   L.push(`**${solLine(best)}**`);
@@ -2961,19 +3364,42 @@ function exportReport(){
   L.push("## 七、搜索质量");
   L.push(`- 前沿解 ${ai.front.length} 个，超体积 HV = ${fmt(hv.hv,3)}（归一化覆盖率 ${fmt(hv.ratio*100,1)}%）`);
   L.push(`- 节点-材种组合 ${ai.res.combos.length} 组，评估 ${ai.res.combos.length*ai.cfg.pop*(ai.cfg.gens+1)} 次`);
-  L.push(`- AHP 权重：承载 ${fmt(ahp.w[0]*100,1)}% · 成本 ${fmt(ahp.w[1]*100,1)}% · 工时 ${fmt(ahp.w[2]*100,1)}%，CR = ${fmt(ahp.CR,3)}`);
+  L.push(`- 决策方法：${METHOD_NAME[ai.method||"ahp"]}；AHP 权重：承载 ${fmt(ahp.w[0]*100,1)}% · 成本 ${fmt(ahp.w[1]*100,1)}% · 工时 ${fmt(ahp.w[2]*100,1)}%，CR = ${fmt(ahp.CR,3)}`);
+  L.push(`- 搜索空间：${ai.cfg.tight?("CSP 收紧（"+(ai.cfg.strict?"严格":"硬约束")+"）"):"默认边界"}`);
   L.push("");
   L.push("## 八、备选方案");
   ai.ranked.slice(1,4).forEach((s,i)=>L.push(`${i+1}. ${solLine(s)}｜承载 ${fmt(s.ev.cap,2)} kN｜¥${fmt(s.ev.cost,1)}｜${fmt(s.ev.mins,0)} min｜得分 ${fmt(s.score,3)}`));
-  download(L.join("\r\n"), "协同设计方案报告.md", "text/markdown;charset=utf-8");
+  const risks = failureRisks(best.ev.c, best.ev.req).filter(f=>f.r>=0.3);
+  if(risks.length){
+    L.push("");
+    L.push("## 九、失效案例风险（推荐方案）");
+    risks.forEach(f=>L.push(`- ${f.name}（风险 ${fmt(f.r*100,0)}%）：${f.why}。处置：${f.advise}`));
+  }
+  const appr = store.approvals.filter(a=>a.key===solKey(best)).slice(0,1)[0];
+  L.push("");
+  L.push("## 十、审批与溯源");
+  L.push(appr ? `- 工程师审批：${appr.who} 于 ${new Date(appr.ts).toLocaleString("zh-CN",{hour12:false})} ${appr.decision==="approved"?"同意":"退回"}。意见：${appr.note||"（无）"}`
+              : "- 工程师审批：尚未审批，本报告不构成放行依据");
+  L.push(`- 决策日志共 ${store.audit.length} 条，链校验：${auditVerify().ok?"通过":"未通过"}`);
+  L.push("- 承载力为手册公式估算，不替代有限元分析；最终由工程师负责。");
+  return L.join("\r\n");
+}
+function exportReport(){
+  const t=reportText();
+  if(t==null){ toast("先运行一次协同设计"); return; }
+  download(t, "协同设计方案报告.md", "text/markdown;charset=utf-8");
 }
 
 /* ---- 13.7 智能设计页：状态、渲染与事件 ---- */
-let ai = {cfg:null, res:null, front:[], ranked:[], ahp:{a12:1/3,a13:1,a23:3}, playing:false, hit:[], sel:null};
+let ai = {cfg:null, res:null, front:[], ranked:[], ahp:{a12:1/3,a13:1,a23:3}, playing:false, hit:[], sel:null, method:"ahp", algoRows:null, loopSel:"req"};
 const AI_COLORS = ["#9a5f2c","#3f5c4b","#7d4a1f","#b0741c","#5c6f84","#8a5a7a"];
+const ALGO_NAME = {nsga2:"NSGA-II", sfla:"SFLA 混合蛙跳", hybrid:"混合协同（NSGA-II + SFLA）"};
+const METHOD_NAME = {ahp:"AHP 加权得分", topsis:"AHP 权重 + TOPSIS 贴近度", entropy:"熵权法"};
 
 function aiReadForm(){
   const num = (id,d,lo,hi)=>{ const el=document.getElementById(id); const v=el?Number(el.value):d; return clamp(isFinite(v)&&v? v : d, lo, hi); };
+  const txt = (id,d)=>{ const el=document.getElementById(id); const v=el?el.value:""; return v||d; };
+  const chk = id=>{ const el=document.getElementById(id); return !!(el&&el.checked); };
   return {
     text: (document.getElementById("aiText").value||"").trim(),
     F: num("aiF", state.F, 100, 8000),
@@ -2981,13 +3407,31 @@ function aiReadForm(){
     Wmax: num("aiW", 140, 60, 200),
     Hmax: num("aiH", 140, 60, 200),
     costMax: num("aiCost", 200, 20, 2000),
-    joint: document.getElementById("aiJoint").value,
-    mat: document.getElementById("aiMat").value,
+    joint: txt("aiJoint","auto"),
+    mat: txt("aiMat","auto"),
     pop: Math.round(num("aiPop", 30, 12, 80)),
     gens: Math.round(num("aiGen", 20, 5, 60)),
     seed: Math.round(num("aiSeed", 20261214, 1, 2147483647)),
+    algo: txt("aiAlgo","nsga2"),
+    method: txt("aiMethod","ahp"),
+    tight: chk("aiTight"),
+    strict: chk("aiStrict"),
     base: Object.assign({}, state.params)
   };
+}
+/* 表单里「自动」时，CSP 视图与知识包按当前设计（左侧参数区）的节点与材种计算 */
+function viewCfg(){
+  const cfg = ai.cfg ? Object.assign({}, ai.cfg) : aiReadForm();
+  if(!cfg.joint || cfg.joint==="auto") cfg.joint = state.joint;
+  if(!cfg.mat || cfg.mat==="auto") cfg.mat = state.mat;
+  if(!cfg.F) cfg.F = state.F;
+  if(!cfg.req) cfg.req = state.req;
+  if(!cfg.Wmax) cfg.Wmax = 140;
+  if(!cfg.Hmax) cfg.Hmax = 140;
+  if(!cfg.costMax) cfg.costMax = 200;
+  if(!cfg.base) cfg.base = Object.assign({}, state.params);
+  cfg.alpha = clampParams().alpha;
+  return cfg;
 }
 function aiFillForm(){
   const set=(id,v)=>{ const el=document.getElementById(id); if(el) el.value=v; };
@@ -3073,9 +3517,9 @@ function renderAgentResult(){
       ${alts.length?`<div class="alt"><span>备选</span>${alts.map((s,i)=>
         `<button class="btn sm" data-alt="${i}">${JOINTS[s.ev.joint].name}·${s.ev.matName} ¥${fmt(s.ev.cost,1)} · ${fmt(s.ev.cap,2)}kN</button>`).join("")}</div>`:""}
     </div>`;
-  document.getElementById("btnApplyBest").addEventListener("click", ()=>applySolution(best));
+  document.getElementById("btnApplyBest").addEventListener("click", ()=>requestApply(best));
   box.querySelectorAll("[data-alt]").forEach(b=>{
-    b.addEventListener("click", ()=>applySolution(alts[Number(b.dataset.alt)]));
+    b.addEventListener("click", ()=>requestApply(alts[Number(b.dataset.alt)]));
   });
 }
 function renderAhp(){
@@ -3114,8 +3558,8 @@ function renderAhp(){
 }
 function rerank(){
   const r = ahpWeights(ai.ahp.a12, ai.ahp.a13, ai.ahp.a23);
-  ai.ranked = scoreSolutions(ai.front, r.w);
-  renderAhp(); renderAgentResult(); drawPareto(); renderParetoTable(); renderAnalysis();
+  ai.ranked = rankSolutions(ai.front, r.w, ai.method);
+  renderAhp(); renderAgentResult(); drawPareto(); renderParetoTable(); renderAnalysis(); renderMcdm();
 }
 /* Pareto 图上的文字标注：带半透明底色，靠近右边界时自动翻到左侧 */
 function paretoTag(ctx, txt, px, py, color, dir, W, pad){
@@ -3242,10 +3686,10 @@ function renderParetoTable(){
     </div>
     <div class="note" style="margin-top:9px">点击表格行、散点或「应用」按钮，都可以把该解写回左侧参数区并刷新三维视图、图样与备料；鼠标悬停在散点上可看该解明细。${ai.curIn?"":"当前设计不在前沿坐标范围内，图中未标出。"}</div>`;
   box.querySelectorAll("[data-apply]").forEach(b=>{
-    b.addEventListener("click", e=>{ e.stopPropagation(); applySolution(ai.ranked[Number(b.dataset.apply)]); });
+    b.addEventListener("click", e=>{ e.stopPropagation(); requestApply(ai.ranked[Number(b.dataset.apply)]); });
   });
   box.querySelectorAll("tbody tr").forEach(tr=>{
-    tr.addEventListener("click", ()=>applySolution(ai.ranked[Number(tr.dataset.row)]));
+    tr.addEventListener("click", ()=>requestApply(ai.ranked[Number(tr.dataset.row)]));
   });
 }
 function applySolution(s){
@@ -3262,20 +3706,27 @@ function applySolution(s){
   histTouch();
   toast(`已应用：${JOINTS[s.ev.joint].name} · ${s.ev.matName} ${s.P.W}×${s.P.H}`);
 }
-function exportHandoff(){
-  if(!ai.res){ toast("先运行一次协同设计"); return; }
+function handoffText(){
+  if(!ai.res) return null;
   const data = {
-    app:"TengMuStudio", version:3, kind:"agent-handoff",
+    app:"TengMuStudio", version:APP_VERSION, kind:"agent-handoff",
     created:new Date().toISOString(),
     cfg:{text:ai.cfg.text, F:ai.cfg.F, req:ai.cfg.req, Wmax:ai.cfg.Wmax, Hmax:ai.cfg.Hmax,
-         costMax:ai.cfg.costMax, pop:ai.cfg.pop, gens:ai.cfg.gens, seed:ai.cfg.seed},
+         costMax:ai.cfg.costMax, pop:ai.cfg.pop, gens:ai.cfg.gens, seed:ai.cfg.seed,
+         algo:ai.cfg.algo||"nsga2", tight:!!ai.cfg.tight, strict:!!ai.cfg.strict},
     goal:ai.res.goal,
     ahp:ai.ahp,
+    method:ai.method||"ahp",
     front:ai.front.map(s=>({joint:s.ev.joint, mat:s.ev.mat, params:s.P,
       cap_kN:Number(fmt(s.ev.cap,3)), cost:Number(fmt(s.ev.cost,2)), mins:Number(fmt(s.ev.mins,1)), sf:Number(fmt(s.ev.sf,3))})),
     log:ai.res.log
   };
-  download(JSON.stringify(data,null,2), "协同设计交接记录.json", "application/json;charset=utf-8");
+  return JSON.stringify(data,null,2);
+}
+function exportHandoff(){
+  const t=handoffText();
+  if(t==null){ toast("先运行一次协同设计"); return; }
+  download(t, "协同设计交接记录.json", "application/json;charset=utf-8");
 }
 function runAgentPipeline(){
   if(ai.playing) return;
@@ -3288,7 +3739,8 @@ function runAgentPipeline(){
   ai.front = ai.res.front;
   ai.sel = null;
   ai.ahp = {a12:ai.res.goal.a12, a13:ai.res.goal.a13, a23:ai.res.goal.a23};
-  ai.ranked = scoreSolutions(ai.front, ai.res.ahp.w);
+  ai.method = ai.cfg.method || "ahp";
+  ai.ranked = rankSolutions(ai.front, ai.res.ahp.w, ai.method);
   ai.playing = true;
   if(btn) btn.disabled = true;
   const logBox=document.getElementById("agentLog");
@@ -3305,6 +3757,10 @@ function runAgentPipeline(){
       if(btn) btn.disabled=false;
       if(bar) bar.style.width="100%";
       renderAhp(); renderAgentResult(); drawPareto(); renderParetoTable(); renderAnalysis();
+      renderKano(); renderCsp(); renderMcdm(); renderAlgoCompare();
+      const best=ai.ranked[0];
+      auditLog("A5 综合评审智能体", "协同设计完成", `种子 ${ai.cfg.seed} · ${ALGO_NAME[ai.cfg.algo||"nsga2"]} · ${METHOD_NAME[ai.method]}`,
+        best ? `推荐 ${solLine(best)}｜前沿 ${ai.front.length} 解｜${ai.ms} ms` : "当前约束下没有可行解");
       return;
     }
     logBox.insertAdjacentHTML("beforeend", logRow(ai.res.log[i++]));
@@ -3317,25 +3773,1854 @@ function runAgentPipeline(){
 }
 
 /* ============================================================
+   14. 审计链与人在回路审批（V4.0）
+   ============================================================ */
+/* FNV-1a 32 位：用于决策日志链与交付文件内容指纹 */
+function fnv1a(str){
+  let h = 0x811c9dc5;
+  for(let i=0;i<str.length;i++){ h ^= str.charCodeAt(i); h = Math.imul(h, 0x01000193); }
+  return (h>>>0).toString(16).padStart(8,"0");
+}
+function auditLog(actor, action, target, detail){
+  if(!Array.isArray(store.audit)) store.audit = [];
+  const prev = store.audit.length ? store.audit[store.audit.length-1].hash : "00000000";
+  const payload = {ts:new Date().toISOString(), actor:String(actor||""), action:String(action||""),
+                   target:String(target||""), detail:String(detail==null?"":detail)};
+  const hash = fnv1a(prev+"|"+JSON.stringify(payload));
+  store.auditSeq = (store.auditSeq||0)+1;
+  store.audit.push(Object.assign({seq:store.auditSeq, prev, hash}, payload));
+  if(store.audit.length>400) store.audit = store.audit.slice(-400);
+  saveStore();
+}
+function auditVerify(){
+  const list = store.audit||[];
+  let bad = -1;
+  for(let i=0;i<list.length;i++){
+    const e = list[i];
+    const payload = {ts:e.ts, actor:e.actor, action:e.action, target:e.target, detail:e.detail};
+    if(fnv1a(e.prev+"|"+JSON.stringify(payload)) !== e.hash){ bad = i; break; }
+    if(i>0 && e.prev !== list[i-1].hash){ bad = i; break; }
+  }
+  return {ok: bad<0, n:list.length, badAt: bad<0?null:list[bad].seq, head: list.length?list[0].seq:0};
+}
+function solKey(s){ return s ? `${s.ev.joint}/${s.ev.mat}/${s.P.W}x${s.P.H}` : ""; }
+
+let pendingApply = null;
+function requestApply(s){
+  if(!s) return;
+  pendingApply = s;
+  const ahp = ahpWeights(ai.ahp.a12, ai.ahp.a13, ai.ahp.a23);
+  const box = document.getElementById("approveSol");
+  box.innerHTML = `拟应用方案：<b>${solLine(s)}</b><br>` +
+    `承载 ${fmt(s.ev.cap,2)} kN · 安全系数 ${fmt(s.ev.sf,2)} · 成本 ¥${fmt(s.ev.cost,1)} · 工时 ${fmt(s.ev.mins,0)} min · 提醒 ${s.ev.warn} 项<br>` +
+    `决策依据：${METHOD_NAME[ai.method||"ahp"]}；AHP 权重 承载 ${fmt(ahp.w[0]*100,0)}% · 成本 ${fmt(ahp.w[1]*100,0)}% · 工时 ${fmt(ahp.w[2]*100,0)}%`;
+  document.getElementById("apprWho").value = store.lastApprover || "项楚浚";
+  document.getElementById("apprNote").value = "";
+  document.getElementById("approveModal").hidden = false;
+}
+function confirmApply(ok){
+  const s = pendingApply; pendingApply = null;
+  const m = document.getElementById("approveModal"); if(m) m.hidden = true;
+  if(!s) return;
+  const who = (document.getElementById("apprWho").value||"工程师").trim();
+  const note = (document.getElementById("apprNote").value||"").trim();
+  store.lastApprover = who;
+  const rec = {id:uid(), ts:Date.now(), who, decision: ok?"approved":"returned", note, sol:solLine(s), key:solKey(s),
+    cap:Number(fmt(s.ev.cap,3)), cost:Number(fmt(s.ev.cost,2)), sf:Number(fmt(s.ev.sf,3))};
+  store.approvals.unshift(rec);
+  store.approvals = store.approvals.slice(0,60);
+  auditLog(who, ok?"审批通过并应用":"审批退回", rec.key, (note?note+"｜":"")+rec.sol);
+  if(ok) applySolution(s);
+  else toast("已退回，当前设计未改动");
+  if(state.tab==="team") renderTeam();
+  if(state.tab==="loop") renderLoop();
+}
+
+/* 通用小表单弹窗：新增任务 / 新增交接 / 沉淀知识组件 */
+let formSubmit = null;
+function openForm(title, fields, onSubmit){
+  formSubmit = onSubmit;
+  document.getElementById("formTitle").textContent = title;
+  document.getElementById("formBody").innerHTML = fields.map(f=>{
+    const v = escapeHtml(f.v||""), ph = escapeHtml(f.ph||"");
+    if(f.type==="textarea") return `<div class="field" style="align-items:flex-start"><label>${f.label}</label><textarea id="f_${f.k}" placeholder="${ph}">${v}</textarea></div>`;
+    if(f.type==="select") return `<div class="field"><label>${f.label}</label><select id="f_${f.k}">` +
+      f.opts.map(o=>`<option value="${escapeHtml(o[0])}" ${o[0]===f.v?"selected":""}>${escapeHtml(o[1])}</option>`).join("")+`</select></div>`;
+    return `<div class="field"><label>${f.label}</label><input type="text" id="f_${f.k}" value="${v}" placeholder="${ph}"></div>`;
+  }).join("");
+  document.getElementById("formModal").hidden = false;
+}
+function closeForm(){ formSubmit = null; document.getElementById("formModal").hidden = true; }
+function submitForm(){
+  if(!formSubmit) return;
+  const get = k=>{ const el=document.getElementById("f_"+k); return el ? String(el.value).trim() : ""; };
+  const ok = formSubmit(get);
+  if(ok!==false) closeForm();
+}
+
+/* ============================================================
+   15. 模糊 Kano 需求分类与「需求 → 约束 / 目标」映射（V4.0）
+   ============================================================ */
+const KANO_NAME = {M:"基本型", O:"期望型", A:"兴奋型", I:"无差异型", R:"逆向型", Q:"可疑型"};
+/* Kano 评价表：行 = 具备该属性时的评价，列 = 不具备时的评价。
+   评价等级：A 喜欢 / O 理应如此 / M 无所谓 / I 勉强接受 / R 不喜欢 */
+const KANO_TABLE = {
+  A:{A:"Q", O:"A", M:"A", I:"A", R:"O"},
+  O:{A:"R", O:"O", M:"O", I:"O", R:"M"},
+  M:{A:"R", O:"I", M:"I", I:"I", R:"M"},
+  I:{A:"R", O:"I", M:"I", I:"I", R:"M"},
+  R:{A:"Q", O:"R", M:"R", I:"R", R:"Q"}
+};
+const KANO_TFN = [[0,0,0.25],[0,0.25,0.5],[0.25,0.5,0.75],[0.5,0.75,1],[0.75,1,1]];
+const KANO_LEVEL = {A:4, O:3, M:2, I:1, R:0};
+const KANO_PRIORITY = ["M","O","A","I","R","Q"];
+function tfnAt(level){
+  const l = clamp(level,0,4), i = Math.min(3, Math.floor(l)), t = l-i;
+  const a = KANO_TFN[i], b = KANO_TFN[i+1];
+  return [a[0]+(b[0]-a[0])*t, a[1]+(b[1]-a[1])*t, a[2]+(b[2]-a[2])*t];
+}
+function tfnMu(t, x){
+  const l=t[0], m=t[1], u=t[2];
+  if(x<l || x>u) return 0;
+  if(x<=m) return m-l<1e-9 ? 1 : (x-l)/(m-l);
+  return u-m<1e-9 ? 1 : (u-x)/(u-m);
+}
+function fuzzyKano(fLevel, dLevel){
+  const F = tfnAt(fLevel), D = tfnAt(dLevel);
+  const mu = {A:0, O:0, M:0, I:0, R:0, Q:0};
+  ["A","O","M","I","R"].forEach(fr=>{
+    ["A","O","M","I","R"].forEach(dy=>{
+      const v = Math.min(tfnMu(F, KANO_LEVEL[fr]/4), tfnMu(D, KANO_LEVEL[dy]/4));
+      const cat = KANO_TABLE[fr][dy];
+      if(v > mu[cat]) mu[cat] = v;
+    });
+  });
+  let top = 0;
+  KANO_PRIORITY.forEach(c=>{ if(mu[c] > top+1e-9) top = mu[c]; });
+  const cat = KANO_PRIORITY.find(c=>mu[c] >= top-1e-9) || "I";  const order = ["I","A","O","M"];
+  let s=0, w=0;
+  order.forEach((c,i)=>{ s += mu[c]*i; w += mu[c]; });
+  const centroid = w>0 ? s/w : 0;
+  return {mu, centroid:+centroid.toFixed(3), cat, catName:KANO_NAME[cat]};
+}
+/* 需求项表：每条需求给出「功能 / 失能」两个模糊评价值，再由 fuzzyKano 判定类别。
+   强度只影响评价值的大小，不改变 A1 原有的关键词规则与默认权重。 */
+function kanoItems(cfg, goal){
+  const t = String(cfg.text||"");
+  const hit = kw => t.indexOf(kw) >= 0;
+  const str = (strong, weak)=> strong.some(hit) ? 1 : (weak.some(hit) ? 0.6 : 0);
+  const sCost = str(["尽量低","越低越好","最低","尽可能低"], ["成本低","便宜","低成本","省钱","预算","经济","控制成本"]);
+  const sCap  = str(["尽量强","越高越好","强度越高","重载","大荷载"], ["更高强度","受力大","抗拉","拉拔"]);
+  const sTime = str(["越快越好","省工","批量"], ["效率","快"]);
+  const sHide = str(["正面不见","暗榫"], ["隐蔽"]);
+  const sPull = str(["抗拉","拉拔"], ["箱角","抽屉"]);
+  const sLight= str(["便携","轻量"], ["轻"]);
+  const sHard = str(["花梨","白栎","橡木"], ["硬木","水曲柳"]);
+  const ahp = ahpWeights(goal.a12, goal.a13, goal.a23);
+  const wtxt = `承载 ${fmt(ahp.w[0]*100,0)}% · 成本 ${fmt(ahp.w[1]*100,0)}% · 工时 ${fmt(ahp.w[2]*100,0)}%`;
+  const jn = goal.joints.map(j=>JOINTS[j].name).join("、");
+  const mn = goal.mats.map(m=>(MATS.find(x=>x.id===m)||{name:m}).name).join("、");
+  const items = [];
+  const add = (id, name, f, d, s, action, target, effect)=>{
+    const k = fuzzyKano(f, d);
+    items.push({id, name, f:+f.toFixed(2), d:+d.toFixed(2), strength:s, kano:k, action, target, effect});
+  };
+  add("R1","承载力达标", 2.5, 0, 1, "硬约束", `承载力 ≥ ${fmt(cfg.F*cfg.req/1000,2)} kN（安全系数 ≥ ${fmt(cfg.req,1)}）`, "不满足即不可行，计入约束违背度");
+  add("R2","截面上限", 1, 0, 1, "硬约束", `W ≤ ${cfg.Wmax} mm，H ≤ ${cfg.Hmax} mm`, "决策变量 W、H、DB 的上界");
+  add("R3","成本上限", 1, 0, 1, "硬约束", `单节点成本 ≤ ¥${cfg.costMax}`, "超限计入约束违背度");
+  if(sCost>0) add("R4","成本尽量低", 4-1.2*(1-sCost), 0.8*(1-sCost), sCost, "软目标", "成本权重 ↑", `AHP ${wtxt}`);
+  if(sCap>0)  add("R5","承载更强", 4-1.2*(1-sCap), 0.8*(1-sCap), sCap, "软目标", "承载权重 ↑", `AHP ${wtxt}`);
+  if(sTime>0) add("R6","省工 / 效率", 4-1.2*(1-sTime), 0.8*(1-sTime), sTime, "软目标", "工时权重 ↑", `AHP ${wtxt}`);
+  if(sHide>0) add("R7","正面不见榫头", 4-1.0*(1-sHide), 2.0, sHide, "候选空间剪枝", "节点收敛", `候选节点：${jn}`);
+  if(sPull>0) add("R8","抗拉拔", 4-1.0*(1-sPull), 2.0, sPull, "候选空间剪枝", "节点收敛", `候选节点：${jn}`);
+  if(sLight>0) add("R9","轻量", 3.6-0.8*(1-sLight), 2.2, sLight, "候选空间剪枝", "材种收敛", `候选材种：${mn}`);
+  if(sHard>0) add("R10","硬材", 3.6-0.8*(1-sHard), 2.2, sHard, "候选空间剪枝", "材种收敛", `候选材种：${mn}`);
+  if(items.length===3) add("R0","其余需求文本", 2, 2, 0, "仅记录", "—", "未命中任何关键词规则，不参与计算");
+  return items;
+}
+function renderKano(){
+  const box = document.getElementById("kanoBox");
+  if(!box) return;
+  let goal = ai.res ? ai.res.goal : null;
+  if(!goal){ try{ goal = parseRequirement(aiReadForm()); }catch(e){ goal = null; } }
+  if(!goal || !goal.kano){ box.innerHTML=""; return; }
+  const lv = c => c==="M" ? "pass" : (c==="O" ? "warn" : "idle");
+  const rows = goal.kano.map(k=>{
+    const mu = k.kano.mu[k.kano.cat];
+    return `<tr><td><b>${k.name}</b></td>` +
+      `<td class="num">${k.strength>0?fmt(k.strength*100,0)+"%":"—"}</td>` +
+      `<td class="num">${fmt(k.f,1)} / ${fmt(k.d,1)}</td>` +
+      `<td><span class="badge" data-lv="${lv(k.kano.cat)}">${k.kano.catName}</span>` +
+        `<span class="muBar"><i style="width:${fmt(mu*100,0)}%"></i></span>` +
+        `<span style="font-size:10.5px;color:var(--muted2)">${fmt(mu,2)}</span></td>` +
+      `<td>${k.action}</td><td>${k.target}</td><td style="color:var(--muted)">${k.effect}</td></tr>`;
+  }).join("");
+  box.innerHTML = `<div class="subh" style="margin:14px 0 6px">A1 需求解析：模糊 Kano 分类与「需求 → 约束 / 目标」映射${ai.res?"":"（按当前表单实时预览）"}</div>` +
+    `<div class="tblWrap"><table class="kanoTab"><thead><tr><th>需求项</th><th class="num">强度</th><th class="num">功能 / 失能</th>` +
+    `<th>Kano 类别 · 隶属度</th><th>映射动作</th><th>目标</th><th>落地效果</th></tr></thead><tbody>${rows}</tbody></table></div>` +
+    `<div class="note" style="margin-top:8px">功能 / 失能两列是「具备 / 不具备该属性时」的评价等级（0 不喜欢 → 4 喜欢）经三角模糊数模糊化后的取值；` +
+    `类别按最大隶属度判定。基本型 → 硬约束，期望型 → AHP 权重，兴奋型 → 候选空间剪枝，无差异型只记录。</div>`;
+}
+
+/* ============================================================
+   16. CSP：约束满足建模、弧相容传播与搜索空间收紧（V4.0）
+   ============================================================ */
+const CSP_VARS = [
+  {k:"W", n:"截面宽 W", u:"mm", lo:60, hi:200, step:1},
+  {k:"H", n:"截面高 H", u:"mm", lo:60, hi:200, step:1},
+  {k:"DB", n:"卯材厚 DB", u:"mm", lo:40, hi:120, step:1},
+  {k:"Tw", n:"榫宽 Tw", u:"mm", lo:14, hi:140, step:1},
+  {k:"Th", n:"榫厚 Th", u:"mm", lo:14, hi:140, step:1},
+  {k:"L", n:"榫长 L", u:"mm", lo:20, hi:180, step:1},
+  {k:"c", n:"配合间隙 c", u:"mm", lo:0, hi:4, step:0.1},
+  {k:"r", n:"端部倒角 r", u:"mm", lo:0, hi:12, step:0.5},
+  {k:"alpha", n:"燕尾角 α", u:"°", lo:4, hi:14, step:0.5},
+  {k:"p", n:"出榫量 p", u:"mm", lo:0, hi:60, step:1}
+];
+/* 线性约束统一写成 Σ a_i·x_i ≤ b；tier = hard（不合格线）/ soft（提醒线） */
+function cspModel(cfg){
+  const j = JOINTS[cfg.joint] || JOINTS.straight;
+  const through = j.mode==="through", dove = !!j.dovetail;
+  const alpha = cfg.alpha!=null ? cfg.alpha : 10;
+  const t = Math.tan(alpha*Math.PI/180);
+  const C = [];
+  const add = (id, name, tier, expr, terms, b, src)=>C.push({id, name, tier, expr, terms, b, src});
+  add("C01","卯材厚不超过截面宽","hard","DB ≤ W",{DB:1, W:-1},0,"clampFor");
+  add("C02","榫宽下限","hard","Tw ≥ 0.22 W",{W:0.22, Tw:-1},0,"clampFor");
+  add("C03","榫宽上限","hard","Tw ≤ 0.70 W",{Tw:1, W:-0.70},0,"clampFor");
+  add("C04","榫厚下限","hard","Th ≥ 0.22 H",{H:0.22, Th:-1},0,"clampFor");
+  add("C05","榫厚上限","hard","Th ≤ 0.70 H",{Th:1, H:-0.70},0,"clampFor");
+  add("C06","榫宽比提醒下限","soft","Tw ≥ 0.30 W",{W:0.30, Tw:-1},0,"检查项 · 榫宽比");
+  add("C07","榫宽比提醒上限","soft","Tw ≤ 0.60 W",{Tw:1, W:-0.60},0,"检查项 · 榫宽比");
+  add("C08","榫厚比提醒下限","soft","Th ≥ 0.30 H",{H:0.30, Th:-1},0,"检查项 · 榫厚比");
+  add("C09","榫厚比提醒上限","soft","Th ≤ 0.60 H",{Th:1, H:-0.60},0,"检查项 · 榫厚比");
+  if(dove){
+    add("C10","榫眼边距（硬）","hard","Tw + 2·tan(α)·L + 2c ≤ W − 12",{Tw:1, L:2*t, c:2, W:-1},-12,"检查项 · 边距");
+    add("C11","榫眼边距（提醒）","soft","Tw + 2·tan(α)·L + 2c ≤ W − 20",{Tw:1, L:2*t, c:2, W:-1},-20,"检查项 · 边距");
+  }else{
+    add("C10","榫眼边距（硬）","hard","Tw + 2c ≤ W − 12",{Tw:1, c:2, W:-1},-12,"检查项 · 边距");
+    add("C11","榫眼边距（提醒）","soft","Tw + 2c ≤ W − 20",{Tw:1, c:2, W:-1},-20,"检查项 · 边距");
+  }
+  add("C12","上下肩宽（硬）","hard","Th ≤ H − 16",{Th:1, H:-1},-16,"检查项 · 肩宽");
+  add("C13","上下肩宽（提醒）","soft","Th ≤ H − 24",{Th:1, H:-1},-24,"检查项 · 肩宽");
+  add("C14","长细比（硬）","hard","L ≤ 3.2 Tw",{L:1, Tw:-3.2},0,"检查项 · 长细比");
+  add("C15","长细比（提醒）","soft","L ≤ 2.6 Tw",{L:1, Tw:-2.6},0,"检查项 · 长细比");
+  if(through){
+    add("C16","透榫长度关系","hard","L = DB + p",{L:1, DB:-1, p:-1},0,"clampFor");
+    add("C17","透榫长度关系","hard","L = DB + p",{DB:1, p:1, L:-1},0,"clampFor");
+  }else{
+    add("C16","盲榫底隙（硬）","hard","L ≤ DB − 4",{L:1, DB:-1},-4,"clampFor");
+    add("C17","盲榫底隙（提醒）","soft","L ≤ DB − 7",{L:1, DB:-1},-7,"检查项 · 底隙");
+  }
+  add("C18","截面削弱（硬）","hard","Tw + 2c ≤ 0.72 W",{Tw:1, c:2, W:-0.72},0,"检查项 · 截面削弱");
+  add("C19","截面削弱（提醒）","soft","Tw + 2c ≤ 0.62 W",{Tw:1, c:2, W:-0.62},0,"检查项 · 截面削弱");
+  add("C20","倒角上限（硬）","hard","r ≤ Tw / 4",{r:1, Tw:-0.25},0,"clampFor");
+  add("C21","倒角上限（硬）","hard","r ≤ Th / 4",{r:1, Th:-0.25},0,"clampFor");
+  add("C22","倒角上限（提醒）","soft","r ≤ Tw / 5",{r:1, Tw:-0.20},0,"检查项 · 倒角");
+  add("C23","倒角上限（提醒）","soft","r ≤ Th / 5",{r:1, Th:-0.20},0,"检查项 · 倒角");
+  add("C24","配合间隙下限（硬）","hard","c ≥ 0.2",{c:-1},-0.2,"检查项 · 间隙");
+  add("C25","配合间隙上限（提醒）","soft","c ≤ 2.2",{c:1},2.2,"检查项 · 间隙");
+  if(dove){
+    add("C26","燕尾角下限（提醒）","soft","α ≥ 6°",{alpha:-1},-6,"检查项 · 燕尾角");
+    add("C27","燕尾角上限（提醒）","soft","α ≤ 12°",{alpha:1},12,"检查项 · 燕尾角");
+  }
+  return C;
+}
+/* 非线性（乘积）全局约束：承载力。用区间保守传播，只收紧下界 */
+function cspGlobal(cfg){
+  const M = MATS.find(m=>m.id===cfg.mat) || MATS[0];
+  const j = JOINTS[cfg.joint] || JOINTS.straight;
+  const k = j.dovetail ? 1.25 : 1.0;
+  const need = cfg.F*cfg.req;
+  const through = j.mode==="through";
+  return [
+    {id:"G01", name:"顺纹剪切承载", expr:`${M.shear} × ${k} × Tw × Th ≥ ${fmt(need,0)} N`, vars:["Tw","Th"], coef:M.shear*k, rhs:need, offset:0},
+    {id:"G02", name:"横纹挤压承载", expr:`${M.bear} × 0.8 × Tw × (DB${through?"":" − 4"}) ≥ ${fmt(need,0)} N`, vars:["Tw","DB"], coef:M.bear*0.8, rhs:need, offset:through?0:4}
+  ];
+}
+/* 弧相容区间传播：反复用每条约束收紧每个变量的上下界，直到不再变化 */
+function cspPropagate(cfg, strict){
+  const D = {};
+  const through = (JOINTS[cfg.joint] || JOINTS.straight).mode==="through";
+  CSP_VARS.forEach(v=>{
+    let lo = v.lo, hi = v.hi;
+    if(v.k==="L"){ if(through) lo = 40; else hi = 116; }
+    D[v.k] = {k:v.k, n:v.n, u:v.u, step:v.step, lo0:lo, hi0:hi, lo:lo, hi:hi};
+  });
+  D.W.hi = Math.min(D.W.hi, cfg.Wmax);
+  D.H.hi = Math.min(D.H.hi, cfg.Hmax);
+  D.DB.hi = Math.min(D.DB.hi, 120, cfg.Wmax);
+  const Dreq = {};
+  Object.keys(D).forEach(k=>{ Dreq[k] = {lo:D[k].lo, hi:D[k].hi}; });
+  const all = cspModel(cfg);
+  const cons = all.filter(c=> strict ? true : c.tier==="hard");
+  const glob = cspGlobal(cfg);
+  const snap = ()=>Object.keys(D).map(k=>D[k].lo.toFixed(4)+"~"+D[k].hi.toFixed(4)).join("|");
+  let iter = 0, changed = true, last = snap();
+  while(changed && iter<60){
+    changed = false; iter++;
+    cons.forEach(c=>{
+      Object.keys(c.terms).forEach(v=>{
+        const a = c.terms[v]; if(!a) return;
+        let rest = 0;
+        Object.keys(c.terms).forEach(u=>{ if(u===v) return; const au=c.terms[u]; rest += au>0 ? au*D[u].lo : au*D[u].hi; });
+        const bound = (c.b - rest)/a;
+        if(a>0){ if(bound < D[v].hi - 1e-9){ D[v].hi = bound; changed = true; } }
+        else   { if(bound > D[v].lo + 1e-9){ D[v].lo = bound; changed = true; } }
+      });
+    });
+    glob.forEach(g=>{
+      const x = g.vars[0], y = g.vars[1];
+      const xmin = g.rhs/(g.coef*Math.max(1e-6, D[y].hi - g.offset));
+      const ymin = g.rhs/(g.coef*Math.max(1e-6, D[x].hi)) + g.offset;
+      if(xmin > D[x].lo + 1e-9){ D[x].lo = xmin; changed = true; }
+      if(ymin > D[y].lo + 1e-9){ D[y].lo = ymin; changed = true; }
+    });
+    const s = snap();
+    if(s === last) changed = false;
+    last = s;
+  }
+  /* 取整到内核精度 */
+  const empty = [];
+  Object.keys(D).forEach(k=>{
+    const d = D[k], q = Math.round(1/d.step);
+    d.lo = Math.ceil(d.lo*q - 1e-9)/q;
+    d.hi = Math.floor(d.hi*q + 1e-9)/q;
+    d.ratio = (d.hi-d.lo)/Math.max(1e-9, d.hi0-d.lo0);
+    if(d.lo > d.hi) empty.push(k);
+  });
+  let vol = 1;
+  ["W","H","DB","Tw","Th","L"].forEach(k=>{ vol *= D[k].ratio; });
+  return {D, Dreq, all, glob, iter, feasible: empty.length===0, empty, volume: vol};
+}
+function cspEvaluate(cons, P){
+  return cons.map(c=>{
+    let lhs = 0;
+    Object.keys(c.terms).forEach(k=>{ lhs += c.terms[k]*(P[k]!=null ? P[k] : 0); });
+    const slack = c.b - lhs;
+    const lv = slack < -1e-6 ? (c.tier==="hard" ? "bad" : "warn") : "pass";
+    return {id:c.id, name:c.name, tier:c.tier, expr:c.expr, src:c.src, lhs, b:c.b, slack, lv, tight: Math.abs(slack) < 0.5};
+  });
+}
+/* 把传播后的绝对量界折算成优化器的编码边界（比例编码）。
+   任一维收紧后为空域时退回默认边界，保证优化器一定能启动。 */
+function tightSpace(cfg, strict, B0){
+  const B = B0.map(b=>b.slice());
+  const pr = cspPropagate(cfg, strict);
+  if(!pr.feasible) return B0;
+  const D = pr.D, through = (JOINTS[cfg.joint] || JOINTS.straight).mode==="through";
+  const up = (v, x)=>Math.min(v, Math.floor(x+1e-9)), lo = (v, x)=>Math.max(v, Math.ceil(x-1e-9));
+  B[0] = [lo(B[0][0], D.W.lo), up(B[0][1], D.W.hi)];
+  B[1] = [lo(B[1][0], D.H.lo), up(B[1][1], D.H.hi)];
+  B[2] = [lo(B[2][0], D.DB.lo), up(B[2][1], D.DB.hi)];
+  if(B[0][0] > B[0][1] || B[1][0] > B[1][1] || B[2][0] > B[2][1]) return B0;
+  const cLo = D.c.lo;
+  const edge = strict ? 20 : 12, shoulder = strict ? 24 : 16;
+  const rTwLo = Math.max(strict ? 0.30 : 0.22, D.Tw.lo/B[0][1]);
+  const rTwHi = Math.min(strict ? 0.60 : 0.70, D.Tw.hi/B[0][0], 1-(2*cLo+edge)/B[0][1]);
+  const rThLo = Math.max(strict ? 0.30 : 0.22, D.Th.lo/B[1][1]);
+  const rThHi = Math.min(strict ? 0.60 : 0.70, D.Th.hi/B[1][0], 1-shoulder/B[1][1]);
+  B[3] = [Math.max(B[3][0], rTwLo), Math.min(B[3][1], rTwHi)];
+  B[4] = [Math.max(B[4][0], rThLo), Math.min(B[4][1], rThHi)];
+  /* 承载力（乘积约束）折算到比例下界 */
+  const M = MATS.find(m=>m.id===cfg.mat) || MATS[0];
+  const k = (JOINTS[cfg.joint] || JOINTS.straight).dovetail ? 1.25 : 1.0;
+  const need = cfg.F*cfg.req;
+  const Ks = need/(M.shear*k), Kb = need/(M.bear*0.8);
+  const rbLo = Kb/Math.max(1, B[0][1]*(B[2][1]-(through?0:4)));
+  const rsLo = Ks/Math.max(1e-6, B[0][1]*B[1][1]*Math.max(0.01, B[4][1]));
+  const rtLo = Ks/Math.max(1e-6, B[0][1]*B[1][1]*Math.max(0.01, B[3][1]));
+  B[3][0] = Math.max(B[3][0], rbLo, rsLo);
+  B[4][0] = Math.max(B[4][0], rtLo);
+  if(through){
+    const pLo = Math.max(D.p.lo, D.L.lo - B[2][1]), pHi = Math.min(D.p.hi, D.L.hi - B[2][0]);
+    B[5] = [Math.max(B[5][0], (pLo-12)/28), Math.min(B[5][1], (pHi-12)/28)];
+  }else{
+    const Llo = Math.max(D.L.lo, 20), Lhi = Math.min(D.L.hi, B[2][1]-4);
+    B[5] = [Math.max(B[5][0], Llo/Math.max(1,(B[2][1]-4))), Math.min(B[5][1], Lhi/Math.max(1,(B[2][0]-4)))];
+  }
+  for(let i=0;i<B.length;i++){ if(!(B[i][0] <= B[i][1])) return B0; }
+  return B;
+}
+function renderCsp(){
+  const box = document.getElementById("cspBox");
+  if(!box) return;
+  const cfg = viewCfg();
+  const hard = cspPropagate(cfg, false), strict = cspPropagate(cfg, true);
+  const P = clampParams();
+  const rows = cspEvaluate(hard.all, P);
+  const globRows = hard.glob.map(g=>{
+    const x = g.vars[0], y = g.vars[1];
+    const val = g.coef*(P[x]||0)*((P[y]||0)-g.offset);
+    return {id:g.id, name:g.name, expr:g.expr, src:"承载力公式", lhs:val, b:g.rhs, slack:g.rhs-val, lv: val>=g.rhs-1e-6?"pass":"bad", tier:"全局", tight:false};
+  });
+  const stat = document.getElementById("cspStat");
+  if(stat) stat.textContent = `${hard.all.length} 条约束 · ${CSP_VARS.length} 个变量 · 传播 ${hard.iter} 轮`;
+  const rng = (d, dom, key)=>{
+    const e = d[dom][key], st = d.D[key].step;
+    return fmt(e.lo, st<1?1:0)+" – "+fmt(e.hi, st<1?1:0);
+  };
+  const vrows = CSP_VARS.filter(v=>v.k!=="p" || P.p>0 || JOINTS[cfg.joint].mode==="through").map(v=>{
+    const d = hard.D[v.k], s = strict.D[v.k];
+    const same = Math.abs(s.lo-d.lo)<1e-9 && Math.abs(s.hi-d.hi)<1e-9;
+    return `<tr><td>${v.n}</td><td class="num">${fmt(d.lo0,0)} – ${fmt(d.hi0,0)}</td>` +
+      `<td class="num">${rng(hard,"Dreq",v.k)}</td>` +
+      `<td class="num"><b>${fmt(d.lo, v.step<1?1:0)} – ${fmt(d.hi, v.step<1?1:0)}</b></td>` +
+      `<td class="num">${same?"同左":fmt(s.lo, v.step<1?1:0)+" – "+fmt(s.hi, v.step<1?1:0)}</td>` +
+      `<td class="num">${fmt(P[v.k]!=null?P[v.k]:0, v.step<1?1:0)}</td>` +
+      `<td><div class="volBar"><i style="width:${fmt(Math.max(0,Math.min(1,d.ratio))*100,0)}%"></i></div></td></tr>`;
+  }).join("");
+  const crows = rows.concat(globRows).map(r=>
+    `<tr><td>${r.id}</td><td>${r.name}</td><td style="font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px">${r.expr}</td>` +
+    `<td class="num">${fmt(r.lhs,1)}</td><td class="num">${fmt(r.b,1)}</td>` +
+    `<td><span class="badge" data-lv="${r.tier==="hard"?"pass":(r.tier==="soft"?"warn":"idle")}">${r.tier==="hard"?"硬":(r.tier==="soft"?"提醒":"全局")}</span></td>` +
+    `<td><span class="badge" data-lv="${r.lv}">${r.lv==="pass"?(r.tight?"满足 · 贴边":"满足"):(r.lv==="warn"?"超提醒线":"违背")}</span></td>` +
+    `<td style="color:var(--muted2);font-size:10.5px">${r.src}</td></tr>`).join("");
+  const B0 = spaceBounds({Wmax:cfg.Wmax, Hmax:cfg.Hmax});
+  const Bh = tightSpace(cfg, false, B0), Bs = tightSpace(cfg, true, B0);
+  const enc = B => B.map((b,i)=>`${["W","H","DB","Tw/W","Th/H","L/(DB−4)"][i]} ∈ [${fmt(b[0],2)}, ${fmt(b[1],2)}]`).join("　");
+  const same = (a,b)=>a.every((x,i)=>Math.abs(x[0]-b[i][0])<1e-9 && Math.abs(x[1]-b[i][1])<1e-9);
+  const warn = hard.feasible ? "" :
+    `<div class="note" style="border-color:#e8c7c0;background:#fdf0ee;color:#8d2f22;margin-bottom:10px">按当前约束，变量 ${hard.empty.join("、")} 的可行域为空：需求本身互相矛盾，优化器不会产生可行解。${strict.feasible?"":"严格模式下同样为空。"}</div>`;
+  box.innerHTML = warn +
+    `<div class="kpiRow"><div><span>可行域体积（硬约束）</span><b>${fmt(hard.volume*100,1)}<u>%</u></b></div>` +
+    `<div><span>可行域体积（严格）</span><b>${fmt(strict.volume*100,1)}<u>%</u></b></div>` +
+    `<div><span>当前设计违背 / 提醒</span><b>${rows.filter(r=>r.lv==="bad").length} / ${rows.filter(r=>r.lv==="warn").length}</b></div>` +
+    `<div><span>当前设计贴边约束</span><b>${rows.filter(r=>r.tight).length}<u>条</u></b></div></div>` +
+    `<h4 class="subh">变量域：原始 → 需求 → 传播后</h4>` +
+    `<div class="tblWrap"><table class="cspTab"><thead><tr><th>变量</th><th class="num">原始域</th><th class="num">需求域</th>` +
+    `<th class="num">硬约束传播后</th><th class="num">严格（+提醒线）</th><th class="num">当前值</th><th>剩余比例</th></tr></thead><tbody>${vrows}</tbody></table></div>` +
+    `<h4 class="subh" style="margin-top:12px">约束表（当前设计逐条求值）</h4>` +
+    `<div class="tblWrap" style="max-height:290px;overflow-y:auto"><table class="cspTab"><thead><tr><th>编号</th><th>约束</th><th>表达式</th>` +
+    `<th class="num">当前值</th><th class="num">阈值</th><th>层级</th><th>状态</th><th>依据</th></tr></thead><tbody>${crows}</tbody></table></div>` +
+    `<h4 class="subh" style="margin-top:12px">折算到优化器的编码边界</h4>` +
+    `<div class="note">默认边界：${enc(B0)}<br>` +
+    `硬约束收紧：${same(Bh,B0)?"与默认相同（当前需求下硬约束已被默认边界覆盖）":enc(Bh)}<br>` +
+    `严格收紧：${same(Bs,B0)?"与默认相同":enc(Bs)}</div>` +
+    `<div class="note" style="margin-top:8px">勾选表单里的「用 CSP 传播结果收紧搜索空间」后，优化器按收紧后的边界初始化、交叉与变异；` +
+    `「严格」会连提醒线一起收紧，搜索只在无提醒项的区域内进行。承载力是乘积约束，用区间保守传播，只收紧下界。</div>`;
+}
+
+/* ============================================================
+   17. SFLA 混合蛙跳、混合协同优化与算法对比（V4.0）
+   ============================================================ */
+/* 个体优劣：先比可行性，再比非支配秩，最后比拥挤度 */
+function betterInd(a, b){
+  if(a.feasible !== b.feasible) return a.feasible;
+  if(!a.feasible) return a.viol < b.viol;
+  if(a.rank !== b.rank) return a.rank < b.rank;
+  return a.crowd >= b.crowd;
+}
+function rankAll(pop){ const fronts = fastSort(pop); fronts.forEach(f=>crowdDist(pop, f)); return fronts; }
+function finishRun(pop, history, evals){
+  const fronts = rankAll(pop);
+  const front = fronts[0].map(i=>pop[i]).filter(x=>x.feasible);
+  const nearest = pop.slice().sort((a,b)=>a.viol-b.viol)[0];
+  return {pop, front, history, nearest, evals};
+}
+function initPop(cfg, rng, B){
+  const rnd = k => B[k][0] + rng()*(B[k][1]-B[k][0]);
+  const seeds = seedChromosomes(cfg);
+  const pop = [];
+  for(let i=0;i<cfg.pop;i++) pop.push(makeInd(i<seeds.length ? seeds[i] : B.map((_,k)=>rnd(k)), cfg));
+  return pop;
+}
+function pushHistory(pop, g){
+  const feas = pop.filter(x=>x.feasible);
+  return {gen:g+1, front:feas.length,
+    bestCost: feas.length ? Math.min.apply(null, feas.map(x=>x.obj[1])) : null,
+    bestCap: feas.length ? Math.max.apply(null, feas.map(x=>x.obj[0])) : null};
+}
+/* 环境选择：父子合并后按非支配排序 + 拥挤度截断到 N，与 NSGA-II 相同 */
+function envSelect(pop, kids, n){
+  const all = pop.concat(kids);
+  const fs = fastSort(all);
+  const next = [];
+  for(const f of fs){
+    crowdDist(all, f);
+    if(next.length + f.length <= n){ f.forEach(i=>next.push(all[i])); }
+    else{
+      const sorted = f.slice().sort((a,b)=>all[b].crowd - all[a].crowd);
+      for(const i of sorted){ if(next.length >= n) break; next.push(all[i]); }
+      break;
+    }
+  }
+  return next;
+}
+/* SFLA：按秩与拥挤度排序后分成若干蛙群，群内最差个体向群内最优跳跃；
+   无改进则向全局最优跳，再无改进则随机重置；每代结束后全体洗牌。 */
+function sfla(cfg){
+  const rng = makeRng(cfg.seed), B = spaceBounds(cfg);
+  let pop = initPop(cfg, rng, B);
+  const m = Math.max(2, Math.min(6, Math.round(cfg.pop/6)));
+  const nIter = Math.max(1, Math.round(cfg.pop/m));
+  const history = [];
+  let evals = pop.length;
+  for(let g=0; g<cfg.gens; g++){
+    rankAll(pop);
+    const order = pop.slice().sort((a,b)=> betterInd(a,b) ? -1 : 1);
+    const gbest = order[0];
+    const mem = Array.from({length:m}, ()=>[]);
+    order.forEach((fr,i)=>{ mem[i % m].push(fr); });
+    const kids = [];
+    mem.forEach(mx=>{
+      const L = mx.slice();
+      for(let it=0; it<nIter; it++){
+        rankAll(L);
+        const worst = L[L.length-1], best = L[0];
+        let x = worst.x.map((v,i)=> clamp(v + rng()*(best.x[i]-v), B[i][0], B[i][1]));
+        let cand = makeInd(x, cfg);
+        if(dominates(worst, cand)){
+          x = worst.x.map((v,i)=> clamp(v + rng()*(gbest.x[i]-v), B[i][0], B[i][1]));
+          cand = makeInd(x, cfg);
+          if(dominates(worst, cand)){
+            x = B.map((_,k)=> B[k][0] + rng()*(B[k][1]-B[k][0]));
+            cand = makeInd(x, cfg);
+          }
+        }
+        kids.push(cand);
+        L[L.length-1] = cand;
+      }
+    });
+    evals += kids.length;
+    pop = envSelect(pop, kids, cfg.pop);
+    history.push(pushHistory(pop, g));
+  }
+  return finishRun(pop, history, evals);
+}
+/* 混合协同：每代一半后代由 NSGA-II 算子做全局探索，一半由蛙跳做局部开发，共享同一批精英 */
+function hybrid(cfg){
+  const rng = makeRng(cfg.seed), B = spaceBounds(cfg);
+  let pop = initPop(cfg, rng, B);
+  const m = Math.max(2, Math.min(5, Math.round(cfg.pop/8)));
+  const half = Math.floor(cfg.pop/2);
+  const history = [];
+  let evals = pop.length;
+  for(let g=0; g<cfg.gens; g++){
+    rankAll(pop);
+    const kids = [];
+    while(kids.length < half){
+      const p1 = tourney(pop, rng), p2 = tourney(pop, rng);
+      kids.push(makeInd(mutate(crossover(p1, p2, B, rng), B, rng, 1/B.length), cfg));
+    }
+    const order = pop.slice().sort((a,b)=> betterInd(a,b) ? -1 : 1);
+    const gbest = order[0];
+    const mem = Array.from({length:m}, ()=>[]);
+    order.forEach((fr,i)=>{ mem[i % m].push(fr); });
+    let mi = 0;
+    while(kids.length < cfg.pop){
+      const L = mem[mi % m]; mi++;
+      rankAll(L);
+      const worst = L[L.length-1], best = L[0];
+      let x = worst.x.map((v,i)=> clamp(v + rng()*(best.x[i]-v), B[i][0], B[i][1]));
+      let cand = makeInd(x, cfg);
+      if(dominates(worst, cand)){
+        x = worst.x.map((v,i)=> clamp(v + rng()*(gbest.x[i]-v), B[i][0], B[i][1]));
+        cand = makeInd(x, cfg);
+        if(dominates(worst, cand)){
+          x = B.map((_,k)=> B[k][0] + rng()*(B[k][1]-B[k][0]));
+          cand = makeInd(x, cfg);
+        }
+      }
+      kids.push(cand);
+      L[L.length-1] = cand;
+    }
+    evals += kids.length;
+    pop = envSelect(pop, kids, cfg.pop);
+    history.push(pushHistory(pop, g));
+  }
+  return finishRun(pop, history, evals);
+}
+function runOptimizer(cfg){
+  if(cfg.algo==="sfla") return sfla(cfg);
+  if(cfg.algo==="hybrid") return hybrid(cfg);
+  return nsga2(cfg);
+}
+/* 联合归一化的超体积：三组前沿用同一组极值，数值可直接比较 */
+function unionBounds(fronts){
+  const mins=[Infinity,Infinity,Infinity], maxs=[-Infinity,-Infinity,-Infinity];
+  fronts.forEach(f=>f.forEach(s=>s.obj.forEach((v,i)=>{ mins[i]=Math.min(mins[i],v); maxs[i]=Math.max(maxs[i],v); })));
+  return {mins, maxs};
+}
+function hypervolumeIn(front, bounds, samples, seed){
+  if(!front || !front.length) return {hv:0, ratio:0, samples: samples||0};
+  const n = OBJ_DEF.length, ref = 1.1;
+  const norm = front.map(s=>s.obj.map((v,i)=>{
+    const range = bounds.maxs[i]-bounds.mins[i];
+    if(range<=1e-9) return 0;
+    return OBJ_DEF[i].dir==="max" ? (bounds.maxs[i]-v)/range : (v-bounds.mins[i])/range;
+  }));
+  const rng = makeRng(seed||20261214);
+  let hit = 0;
+  for(let k=0;k<samples;k++){
+    const p=[rng()*ref, rng()*ref, rng()*ref];
+    for(let i=0;i<norm.length;i++){
+      const q=norm[i];
+      if(q[0]<=p[0] && q[1]<=p[1] && q[2]<=p[2]){ hit++; break; }
+    }
+  }
+  return {hv: Math.pow(ref,n)*hit/samples, ratio: hit/samples, samples};
+}
+function compareAlgorithms(cfg){
+  const base = Object.assign({}, cfg, {tight:false, strict:false});
+  const runs = ["nsga2","sfla","hybrid"].map(a=>{
+    const sub = Object.assign({}, base, {algo:a});
+    const t0 = performance.now();
+    const res = runAgents(sub);
+    const ms = Math.round(performance.now()-t0);
+    return {algo:a, name:ALGO_NAME[a], res, ms};
+  });
+  const bounds = unionBounds(runs.map(r=>r.res.front));
+  return runs.map(r=>{
+    const front = r.res.front;
+    const hv = hypervolumeIn(front, bounds, 8000);
+    const total = r.res.runs.reduce((s,x)=>s+x.r.pop.length,0);
+    const feas = r.res.runs.reduce((s,x)=>s+x.r.pop.filter(y=>y.feasible).length,0);
+    const evals = r.res.runs.reduce((s,x)=>s+(x.r.evals || base.pop*(base.gens+1)),0);
+    const H = r.res.runs[0].r.history.length, hist = [];
+    for(let g=0; g<H; g++){
+      const costs = r.res.runs.map(x=>x.r.history[g] ? x.r.history[g].bestCost : null).filter(v=>v!=null);
+      const caps = r.res.runs.map(x=>x.r.history[g] ? x.r.history[g].bestCap : null).filter(v=>v!=null);
+      hist.push({gen:g+1,
+        bestCost: costs.length ? costs.reduce((s,v)=>s+v,0)/costs.length : null,
+        bestCap: caps.length ? caps.reduce((s,v)=>s+v,0)/caps.length : null});
+    }
+    const best = r.res.best;
+    return {algo:r.algo, name:r.name, ms:r.ms, front:front.length, hv:hv.hv, ratio:hv.ratio,
+      feasRate: total ? feas/total : 0, evals, hist,
+      bestCost: front.length ? Math.min.apply(null, front.map(s=>s.obj[1])) : null,
+      bestCap: front.length ? Math.max.apply(null, front.map(s=>s.obj[0])) : null,
+      bestLine: best ? solLine(best) : "无可行解",
+      bestWarn: best ? best.ev.warn : null};
+  });
+}
+function runAlgoCompare(){
+  const btn = document.getElementById("btnAlgoCompare");
+  if(btn) btn.disabled = true;
+  setTimeout(()=>{
+    try{
+      const cfg = ai.cfg ? Object.assign({}, ai.cfg) : aiReadForm();
+      ai.algoRows = compareAlgorithms(cfg);
+      auditLog("用户", "运行算法对比", ALGO_NAME[cfg.algo||"nsga2"],
+        ai.algoRows.map(r=>`${r.name}：前沿 ${r.front} · HV ${fmt(r.hv,3)} · 可行率 ${fmt(r.feasRate*100,0)}%`).join("｜"));
+      toast("算法对比完成");
+    }catch(e){ toast("算法对比失败："+e.message); }
+    if(btn) btn.disabled = false;
+    renderAlgoCompare();
+  }, 30);
+}
+function exportAlgoCsv(){
+  if(!ai.algoRows){ toast("先运行一次算法对比"); return; }
+  const head=["算法","前沿解","超体积HV","种群可行率","最低成本","最高承载kN","评估次数","耗时ms","推荐方案"];
+  const lines=[head.join(",")];
+  ai.algoRows.forEach(r=>lines.push([r.name, r.front, fmt(r.hv,4), fmt(r.feasRate,4),
+    r.bestCost!=null?fmt(r.bestCost,2):"", r.bestCap!=null?fmt(r.bestCap,3):"", r.evals, r.ms, `"${r.bestLine}"`].join(",")));
+  download("\uFEFF"+lines.join("\r\n"), "算法对比.csv", "text/csv;charset=utf-8");
+}
+function renderAlgoCompare(){
+  const box = document.getElementById("algoBox");
+  if(!box) return;
+  if(!ai.algoRows){
+    box.innerHTML = `<div class="empty">点「运行对比」：同一随机种子、同一评估预算下分别跑 NSGA-II、SFLA 与混合协同，比较前沿解数、超体积、可行率与耗时。</div>`;
+    drawAlgoChart(); return;
+  }
+  const rows = ai.algoRows;
+  const bestHv = Math.max.apply(null, rows.map(r=>r.hv));
+  box.innerHTML = `<div class="tblWrap"><table><thead><tr><th>算法</th><th class="num">前沿解</th><th class="num">超体积 HV</th>` +
+    `<th class="num">种群可行率</th><th class="num">最低成本</th><th class="num">最高承载</th><th class="num">评估次数</th><th class="num">耗时</th><th>推荐方案</th></tr></thead><tbody>` +
+    rows.map(r=>`<tr><td><b>${r.name}</b>${Math.abs(r.hv-bestHv)<1e-9?' <span class="badge" data-lv="pass">HV 最优</span>':""}</td>` +
+      `<td class="num">${r.front}</td><td class="num">${fmt(r.hv,3)}</td><td class="num">${fmt(r.feasRate*100,0)}%</td>` +
+      `<td class="num">${r.bestCost!=null?"¥"+fmt(r.bestCost,1):"—"}</td><td class="num">${r.bestCap!=null?fmt(r.bestCap,2)+" kN":"—"}</td>` +
+      `<td class="num">${r.evals}</td><td class="num">${r.ms} ms</td>` +
+      `<td style="font-size:11px;color:var(--muted)">${r.bestLine}${r.bestWarn!=null?`（提醒 ${r.bestWarn}）`:""}</td></tr>`).join("") +
+    `</tbody></table></div>` +
+    `<div class="note" style="margin-top:8px">超体积用三组前沿的联合极值做归一化，参考点 1.1，蒙特卡洛 8000 点、固定种子，三组可直接比较。` +
+    `收敛曲线为各「节点 × 材种」组合的平均最低成本。耗时受机器影响，仅作参考。</div>`;
+  drawAlgoChart();
+}
+function drawAlgoChart(){
+  const cv = document.getElementById("algoCanvas");
+  if(!cv) return;
+  const dpr = Math.min(2, window.devicePixelRatio||1);
+  const W = cv.clientWidth||640, H = cv.clientHeight||200;
+  cv.width = Math.round(W*dpr); cv.height = Math.round(H*dpr);
+  const ctx = cv.getContext("2d");
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  ctx.clearRect(0,0,W,H);
+  if(!ai.algoRows){
+    ctx.fillStyle="#a4947e"; ctx.font="12px sans-serif";
+    ctx.fillText("运行对比后，这里显示三种算法的收敛曲线（平均最低成本）", 16, H/2);
+    return;
+  }
+  const pad = {l:56, r:16, t:16, b:34};
+  const series = ai.algoRows.map(r=>({name:r.name, pts:r.hist.filter(h=>h.bestCost!=null).map(h=>({x:h.gen, y:h.bestCost}))}));
+  const all = series.reduce((a,s)=>a.concat(s.pts), []);
+  if(!all.length){ ctx.fillStyle="#a4947e"; ctx.font="12px sans-serif"; ctx.fillText("没有可行解，无收敛曲线", 16, H/2); return; }
+  const x0 = Math.min.apply(null, all.map(p=>p.x)), x1 = Math.max.apply(null, all.map(p=>p.x));
+  const y0 = Math.min.apply(null, all.map(p=>p.y)), y1 = Math.max.apply(null, all.map(p=>p.y));
+  const fx = v=> pad.l + (x1===x0 ? 0.5 : (v-x0)/(x1-x0))*(W-pad.l-pad.r);
+  const fy = v=> H-pad.b - (y1===y0 ? 0.5 : (v-y0)/(y1-y0))*(H-pad.t-pad.b);
+  ctx.strokeStyle="#efe7d8"; ctx.lineWidth=1;
+  for(let i=0;i<=4;i++){
+    const yy = pad.t + (H-pad.t-pad.b)*i/4;
+    ctx.beginPath(); ctx.moveTo(pad.l,yy); ctx.lineTo(W-pad.r,yy); ctx.stroke();
+    ctx.fillStyle="#a4947e"; ctx.font="10.5px sans-serif"; ctx.textAlign="right";
+    ctx.fillText("¥"+fmt(y1-(y1-y0)*i/4,0), pad.l-6, yy+3);
+  }
+  ctx.strokeStyle="#e2d7c5";
+  ctx.beginPath(); ctx.moveTo(pad.l,pad.t); ctx.lineTo(pad.l,H-pad.b); ctx.lineTo(W-pad.r,H-pad.b); ctx.stroke();
+  ctx.fillStyle="#7d6d59"; ctx.textAlign="center"; ctx.font="11px sans-serif";
+  ctx.fillText("进化代数", (pad.l+W-pad.r)/2, H-10);
+  ctx.textAlign="left";
+  series.forEach((s,i)=>{
+    ctx.strokeStyle = AI_COLORS[i%AI_COLORS.length]; ctx.lineWidth = 2;
+    ctx.beginPath();
+    s.pts.forEach((p,k)=>{ const x=fx(p.x), y=fy(p.y); if(k) ctx.lineTo(x,y); else ctx.moveTo(x,y); });
+    ctx.stroke();
+  });
+  series.forEach((s,i)=>{
+    ctx.fillStyle = AI_COLORS[i%AI_COLORS.length];
+    ctx.fillRect(pad.l+12, pad.t+6+i*14, 8, 8);
+    ctx.fillStyle = "#7d6d59"; ctx.font="10.5px sans-serif";
+    ctx.fillText(s.name, pad.l+24, pad.t+14+i*14);
+  });
+}
+
+/* ============================================================
+   18. 多准则决策：熵权法、TOPSIS 与秩相关（V4.0）
+   ============================================================ */
+function normMatrix(list){
+  const m = OBJ_DEF.length, mins=[], maxs=[];
+  for(let j=0;j<m;j++){
+    const col = list.map(s=>s.obj[j]);
+    mins.push(Math.min.apply(null, col)); maxs.push(Math.max.apply(null, col));
+  }
+  return list.map(s=>s.obj.map((v,j)=>{
+    const r = maxs[j]-mins[j];
+    return r<=1e-9 ? 1 : (OBJ_DEF[j].dir==="max" ? (v-mins[j])/r : (maxs[j]-v)/r);
+  }));
+}
+/* 熵权法：指标离散程度越大，权重越高 */
+function entropyWeights(list){
+  const X = normMatrix(list), n = X.length, m = OBJ_DEF.length, w = [];
+  for(let j=0;j<m;j++){
+    const col = X.map(r=>r[j]+1e-9);
+    const sum = col.reduce((s,v)=>s+v,0);
+    let e = 0;
+    col.forEach(v=>{ const p = v/sum; e -= p*Math.log(p); });
+    w.push(1 - (n>1 ? e/Math.log(n) : 0));
+  }
+  const s = w.reduce((a,b)=>a+b,0);
+  return s>1e-12 ? w.map(v=>v/s) : w.map(()=>1/m);
+}
+/* TOPSIS：加权后到正负理想解的欧氏距离，贴近度越大越好 */
+function topsis(list, w){
+  const X = normMatrix(list), m = OBJ_DEF.length;
+  const Z = X.map(r=>r.map((v,j)=>v*w[j]));
+  const best=[], worst=[];
+  for(let j=0;j<m;j++){
+    const col = Z.map(r=>r[j]);
+    best.push(Math.max.apply(null,col)); worst.push(Math.min.apply(null,col));
+  }
+  return Z.map(r=>{
+    let dp=0, dm=0;
+    for(let j=0;j<m;j++){ dp += Math.pow(r[j]-best[j],2); dm += Math.pow(r[j]-worst[j],2); }
+    dp = Math.sqrt(dp); dm = Math.sqrt(dm);
+    return dp+dm>1e-12 ? dm/(dp+dm) : 1;
+  });
+}
+function rankSolutions(list, w, method){
+  if(!list.length) return [];
+  if(method==="entropy") return scoreSolutions(list, entropyWeights(list));
+  if(method==="topsis"){
+    const c = topsis(list, w);
+    return list.map((s,i)=>{
+      const penalty = 0.05*(s.ev ? s.ev.warn : 0);
+      return Object.assign({}, s, {score:c[i]-penalty, penalty});
+    }).sort((a,b)=>b.score-a.score);
+  }
+  return scoreSolutions(list, w);
+}
+function spearman(a, b){
+  const n = a.length;
+  if(n<2) return 1;
+  let d2 = 0;
+  for(let i=0;i<n;i++){ const d = a[i]-b[i]; d2 += d*d; }
+  return 1 - 6*d2/(n*(n*n-1));
+}
+function mcdmCompare(list, ahpW){
+  if(!list || list.length<3) return null;
+  const wE = entropyWeights(list);
+  /* 三种方法都走 rankSolutions，与实际用于推荐的排序完全一致（含提醒项扣分） */
+  const byA = rankSolutions(list, ahpW, "ahp");
+  const byT = rankSolutions(list, ahpW, "topsis");
+  const byE = rankSolutions(list, wE, "entropy");
+  const rankMap = order => { const m = new Map(); order.forEach((s,i)=>m.set(s.ev, i+1)); return list.map(s=>m.get(s.ev)); };
+  const rA = rankMap(byA), rE = rankMap(byE), rT = rankMap(byT);
+  const top = order => order.slice(0,3).map(s=>solLine(s));
+  const rows = [
+    {key:"ahp", name:"AHP 加权得分", w:ahpW, basis:"主观权重 × 极差归一化", top:top(byA), rho:1},
+    {key:"topsis", name:"AHP + TOPSIS", w:ahpW, basis:"主观权重 × 贴近理想解", top:top(byT), rho:spearman(rA, rT)},
+    {key:"entropy", name:"熵权法", w:wE, basis:"客观权重 × 极差归一化", top:top(byE), rho:spearman(rA, rE)}
+  ];
+  return {n:list.length, wA:ahpW, wE, rows, agree: rows[0].top[0]===rows[1].top[0] && rows[0].top[0]===rows[2].top[0]};
+}
+function renderMcdm(){
+  const box = document.getElementById("mcdmBox");
+  if(!box) return;
+  if(!ai.front.length){
+    box.innerHTML = `<div class="empty">运行协同设计后，这里比较三种多准则决策方法给出的排序。</div>`;
+    return;
+  }
+  const ahp = ahpWeights(ai.ahp.a12, ai.ahp.a13, ai.ahp.a23);
+  const m = mcdmCompare(ai.front, ahp.w);
+  if(!m){ box.innerHTML=""; return; }
+  const stat = document.getElementById("mcdmStat");
+  if(stat) stat.textContent = `前沿 ${m.n} 解 · ${m.agree ? "三种方法首选一致" : "三种方法首选不一致"}`;
+  box.innerHTML = `<div class="tblWrap"><table><thead><tr><th>方法</th><th class="num">承载 / 成本 / 工时 权重</th><th>排序依据</th><th>前三名</th><th class="num">与 AHP 的秩相关 ρ</th></tr></thead><tbody>` +
+    m.rows.map(r=>`<tr><td><b>${r.name}</b>${r.key===(ai.method||"ahp")?' <span class="badge" data-lv="pass">当前</span>':""}</td>` +
+      `<td class="num">${r.w.map(v=>fmt(v*100,0)+"%").join(" / ")}</td><td>${r.basis}</td>` +
+      `<td style="font-size:11px;color:var(--muted)">${r.top.map((t,i)=>`${i+1}. ${t}`).join("<br>")}</td>` +
+      `<td class="num">${r.rho===1 ? "—" : fmt(r.rho,3)}</td></tr>`).join("") + `</tbody></table></div>` +
+    `<div class="note" style="margin-top:8px">秩相关系数越接近 1，说明排序越不依赖某一种方法的偶然。` +
+    `${m.agree ? "三种方法的首选相同，这次优选比较稳健。" : "三种方法的首选不同，建议结合工程判断取舍。"}` +
+    `表单里的「决策方法」可以切换实际用于推荐的排序方式。</div>`;
+}
+
+/* ============================================================
+   19. 知识组件库：规则组件、工艺诀窍、失效案例与技能包（V4.0）
+   ============================================================ */
+const KB_SEED = [
+  /* 规则组件：与内核检查项一一对应，状态直接取内核结论 */
+  {id:"K-R01", type:"rule", name:"榫眼边距", cond:"(W − 眼宽) / 2 ≥ 10 mm", advise:"边距不足时减小榫宽或加大截面；硬材建议 ≥ 12 mm", src:"设计规则库 第七节", check:"榫眼两侧边距"},
+  {id:"K-R02", type:"rule", name:"上下肩宽", cond:"(H − Th) / 2 ≥ 12 mm", advise:"肩过窄时减小榫厚或加高截面", src:"设计规则库 第七节", check:"上下肩宽"},
+  {id:"K-R03", type:"rule", name:"榫长细比", cond:"L / Tw ≤ 2.6", advise:"超限时减小榫长或加大榫宽", src:"设计规则库 第七节", check:"榫长细比 L/Tw"},
+  {id:"K-R04", type:"rule", name:"闷榫底隙", cond:"DB − 眼深 ≥ 3 mm", advise:"底隙是容胶腔，不足时改透榫或减小榫长", src:"设计规则库 第七节", check:"闷榫底隙"},
+  {id:"K-R05", type:"rule", name:"配合间隙", cond:"0.6 ≤ c ≤ 2.0 mm", advise:"过小强敲易裂，过大胶缝厚、强度下降", src:"设计规则库 第七节", check:"配合间隙 c"},
+  {id:"K-R06", type:"rule", name:"卯材截面削弱", cond:"眼宽 / W ≤ 62%", advise:"削弱过大时减小榫宽或加大截面", src:"设计规则库 第七节", check:"卯材截面削弱"},
+  {id:"K-R07", type:"rule", name:"强度安全系数", cond:"SF ≥ 要求值", advise:"不足时加大榫颈或换剪切强度更高的材种", src:"设计规则库 第七节", check:"强度安全系数"},
+  {id:"K-R08", type:"rule", name:"榫宽比", cond:"30% ≤ Tw / W ≤ 60%", advise:"偏小时抗剪不足，偏大时卯材两侧易崩边", src:"设计规则库 第七节", check:"榫宽比 Tw/W"},
+  /* 工艺诀窍 */
+  {id:"K-T01", type:"knowhow", name:"先锯榫后凿眼", cond:"以试锯榫头的实测尺寸配凿眼", advise:"凿眼按榫头实测划线，避免眼大榫小", src:"课程案例 · 木作工艺"},
+  {id:"K-T02", type:"knowhow", name:"底隙留容胶腔", cond:"盲榫底隙 3–5 mm", advise:"榫头不得顶到眼底，否则胶液无处可去", src:"课程案例 · 木作工艺"},
+  {id:"K-T03", type:"knowhow", name:"硬材先钻后凿", cond:"白栎、缅甸花梨、水曲柳、竹集成材", advise:"先用比眼宽小 2 mm 的钻头开孔，再凿修到位", src:"课程案例 · 木作工艺"},
+  {id:"K-T04", type:"knowhow", name:"含水率 8–12%", cond:"加工前木材含水率", advise:"过高易湿胀开裂，过低易干缩松动", src:"材种参数表 · 工艺经验值"},
+  {id:"K-T05", type:"knowhow", name:"紧配合用蜂蜡润滑", cond:"c < 0.6 mm 的紧配合", advise:"干装试插时在榫头涂蜂蜡或铅笔粉，避免强行敲入", src:"课程案例 · 木作工艺"},
+  {id:"K-T06", type:"knowhow", name:"肩线不得磨圆", cond:"打磨工序", advise:"榫肩处保持棱线，否则承压面减少", src:"工序卡 · 打磨"},
+  {id:"K-T07", type:"knowhow", name:"下料留 20 mm 余量", cond:"备料", advise:"每件留 20 mm 截料与修整余量", src:"设计规则库 第五节"},
+  {id:"K-T08", type:"knowhow", name:"透榫加楔锁紧", cond:"透榫出榫量 p ≥ 10 mm", advise:"出榫段开槽加木楔，抗拔与防松最好", src:"课程案例 · 木作工艺"},
+  /* 失效案例：risk(c, req) 返回 0–1 的风险分值与原因 */
+  {id:"K-F01", type:"failure", name:"榫颈剪切断裂", mech:"顺纹剪切面不足，承载由剪切控制", cond:"安全系数低于要求值，或榫宽比偏小", advise:"加大榫宽 / 榫厚，或换剪切强度更高的材种", src:"课程案例 · 失效模式",
+   risk:(c, req)=>{
+     const s = Math.max(0, (req-c.SF)/Math.max(0.1,req)), thin = Math.max(0, (0.30-c.P.Tw/c.P.W)/0.08);
+     return {r: clamp(s*1.6 + thin*0.5, 0, 1), why:`SF ${fmt(c.SF,2)}（要求 ${fmt(req,1)}）· 榫宽比 ${fmt(c.P.Tw/c.P.W*100,0)}%`};
+   }},
+  {id:"K-F02", type:"failure", name:"卯眼胀裂", mech:"卯材顺纹抗拉弱，边距不足时受挤压劈裂", cond:"榫眼边距 < 12 mm，硬材更敏感", advise:"减小榫宽或加大截面；硬材边距建议 ≥ 12 mm", src:"课程案例 · 失效模式",
+   risk:(c)=>{
+     const edge = (c.P.W - c.tipW - 2*c.P.c)/2;
+     const brittle = ["oak","rose","bamboo"].indexOf(c.M.id) >= 0;
+     return {r: clamp((12-edge)/6 + (brittle && edge<14 ? 0.15 : 0), 0, 1), why:`边距 ${fmt(edge,1)} mm${brittle?" · 材种较脆":""}`};
+   }},
+  {id:"K-F03", type:"failure", name:"榫头端部折断", mech:"榫头细长，端部受弯折断", cond:"长细比 L / Tw > 2.4", advise:"减小榫长或加大榫宽", src:"课程案例 · 失效模式",
+   risk:(c)=>{ const sl = c.L/c.P.Tw; return {r: clamp((sl-2.4)/0.8, 0, 1), why:`长细比 ${fmt(sl,2)}`}; }},
+  {id:"K-F04", type:"failure", name:"胶缝开裂 / 节点松动", mech:"间隙过大胶缝厚、强度低；过小强敲损伤界面", cond:"c > 2.0 mm 或 c < 0.4 mm", advise:"把间隙调回 0.6–2.0 mm", src:"课程案例 · 失效模式",
+   risk:(c)=>{
+     const loose = Math.max(0, (c.P.c-2.0)/1.0), tight = Math.max(0, (0.4-c.P.c)/0.2);
+     return {r: clamp(Math.max(loose, tight), 0, 1), why:`配合间隙 ${fmt(c.P.c,1)} mm`};
+   }},
+  {id:"K-F05", type:"failure", name:"盲孔无容胶腔", mech:"榫头顶到眼底，胶液无处可去，胶缝不连续", cond:"盲榫底隙 < 4 mm", advise:"减小榫长或改透榫", src:"课程案例 · 失效模式",
+   risk:(c)=> c.through ? {r:0, why:"透榫无底隙要求"} : {r: clamp((4-c.bottomGap)/2, 0, 1), why:`底隙 ${fmt(c.bottomGap,1)} mm`}},
+  {id:"K-F06", type:"failure", name:"卯材截面削弱过大", mech:"榫眼占截面过多，卯材剩余截面不足", cond:"眼宽 / W > 58%", advise:"减小榫宽或加大截面", src:"课程案例 · 失效模式",
+   risk:(c)=>{ const w = c.mouthW/c.P.W; return {r: clamp((w-0.58)/0.12, 0, 1), why:`削弱率 ${fmt(w*100,0)}%`}; }},
+  {id:"K-F07", type:"failure", name:"肩部压溃", mech:"肩宽不足，装配与受力时承压面压溃", cond:"上下肩宽 < 14 mm", advise:"减小榫厚或加高截面", src:"课程案例 · 失效模式",
+   risk:(c)=>{ const sh = (c.P.H-c.P.Th)/2; return {r: clamp((14-sh)/6, 0, 1), why:`肩宽 ${fmt(sh,1)} mm`}; }},
+  {id:"K-F08", type:"failure", name:"湿胀开裂", mech:"含水率偏高的木材吸湿膨胀，榫眼胀裂或配合变紧", cond:"含水率 ≥ 11% 且间隙偏小", advise:"干燥到 8–12% 再加工；间隙取上限", src:"课程案例 · 失效模式",
+   risk:(c)=>{
+     const wet = c.M.mc >= 11;
+     return {r: wet ? clamp(0.2 + (0.6-c.P.c)/0.4*0.6, 0, 1) : 0, why:`含水率 ${c.M.mc}% · 间隙 ${fmt(c.P.c,1)} mm`};
+   }},
+  {id:"K-F09", type:"failure", name:"透榫出榫过短", mech:"出榫段不足以开槽加楔，节点易松", cond:"透榫 p < 10 mm", advise:"把出榫量加到 10–40 mm", src:"课程案例 · 失效模式",
+   risk:(c)=> c.through ? {r: clamp((10-c.P.p)/10, 0, 1), why:`出榫量 ${fmt(c.P.p,0)} mm`} : {r:0, why:"盲榫不涉及出榫"}},
+  {id:"K-F10", type:"failure", name:"燕尾角不当", mech:"角度过小锁定不足，过大卯材易崩", cond:"α < 6° 或 α > 12°", advise:"把燕尾角调回 6°–12°", src:"课程案例 · 失效模式",
+   risk:(c)=>{
+     if(!c.joint.dovetail) return {r:0, why:"非燕尾榫"};
+     const a = c.P.alpha, off = a<6 ? 6-a : (a>12 ? a-12 : 0);
+     return {r: clamp(off/3, 0, 1), why:`燕尾角 ${fmt(a,1)}°`};
+   }}
+];
+const PACK_SEED = [
+  {id:"P1", name:"软木打样包", scene:"打样验证、快速比价", mats:["pine","fir"], ahp:{a12:1/5, a13:1, a23:5},
+   target:"成本与工时优先；底隙与间隙必须留足", items:["K-R03","K-R04","K-R05","K-R08","K-T01","K-T02","K-T05","K-T07"]},
+  {id:"P2", name:"硬材受力包", scene:"受力节点、长期承载", mats:["oak","rose","ash","bamboo"], ahp:{a12:5, a13:5, a23:1},
+   target:"承载优先；边距与肩宽从严", items:["K-R01","K-R02","K-R03","K-R06","K-R07","K-T03","K-T04","K-T06"]},
+  {id:"P3", name:"批量生产包", scene:"批量下料、工序合并", mats:["pine","elm","ash"], ahp:{a12:1, a13:1/5, a23:1/5},
+   target:"工时优先；一致性与排样利用率", items:["K-R05","K-R06","K-R08","K-T01","K-T04","K-T06","K-T07"]}
+];
+function KB_ALL(){
+  return KB_SEED.map(k=>Object.assign({user:false}, k)).concat((store.kb||[]).map(k=>Object.assign({user:true}, k)));
+}
+function failureRisks(c, req){
+  return KB_ALL().filter(k=>k.type==="failure" && typeof k.risk==="function").map(k=>{
+    const o = k.risk(c, req || state.req);
+    return {id:k.id, name:k.name, mech:k.mech, cond:k.cond, advise:k.advise, src:k.src, r:o.r, why:o.why};
+  }).sort((a,b)=>b.r-a.r);
+}
+function packEval(pack){
+  const c = G;
+  const items = (pack.items||[]).map(id=>KB_ALL().find(k=>k.id===id)).filter(Boolean);
+  const rules = items.filter(k=>k.type==="rule").map(k=>{
+    const chk = c.checks.find(x=>x.name===k.check);
+    return {k, lv: chk ? chk.lv : "idle", val: chk ? chk.val : "未找到对应检查项"};
+  });
+  const tips = items.filter(k=>k.type!=="rule" && k.type!=="failure");
+  const fails = items.filter(k=>k.type==="failure" && typeof k.risk==="function").map(k=>{ const o=k.risk(c, state.req); return {k, r:o.r, why:o.why}; });
+  const matOk = !pack.mats || pack.mats.indexOf(state.mat) >= 0;
+  return {rules, tips, fails, matOk, bad: rules.filter(r=>r.lv==="bad").length, warn: rules.filter(r=>r.lv==="warn").length};
+}
+let kbFilterType = "all";
+const KB_TYPE_NAME = {rule:"规则", knowhow:"诀窍", failure:"失效案例"};
+function renderKnow(){
+  const box = document.getElementById("kbBox");
+  if(!box) return;
+  const all = KB_ALL();
+  const cnt = t=>all.filter(k=>k.type===t).length;
+  const stat = document.getElementById("kbStat");
+  if(stat) stat.textContent = `${all.length} 个组件 · 规则 ${cnt("rule")} · 诀窍 ${cnt("knowhow")} · 失效案例 ${cnt("failure")}` + (store.kb.length ? ` · 本地沉淀 ${store.kb.length}` : "");
+  const types = [["all","全部"],["rule","规则"],["knowhow","工艺诀窍"],["failure","失效案例"]];
+  document.getElementById("kbFilter").innerHTML = types.map(([k,n])=>`<button class="btn sm ${kbFilterType===k?"primary":""}" data-kbt="${k}">${n}</button>`).join("");
+  const list = all.filter(k=>kbFilterType==="all" || k.type===kbFilterType);
+  box.innerHTML = `<div class="kbGrid">` + list.map(k=>{
+    const lv = k.type==="rule" ? "pass" : (k.type==="knowhow" ? "warn" : "bad");
+    const lab = k.type==="rule" ? "判据" : (k.type==="failure" ? "触发条件" : "适用");
+    const lab2 = k.type==="rule" ? "不满足时" : "处置 / 建议";
+    return `<div class="kbcard"><div class="kh"><b>${escapeHtml(k.name)}</b><span class="badge" data-lv="${lv}">${KB_TYPE_NAME[k.type]||k.type}</span><span class="id">${escapeHtml(k.id)}</span></div>` +
+      (k.type==="failure" && k.mech ? `<div class="kd"><b>机理</b>　${escapeHtml(k.mech)}</div>` : "") +
+      `<div class="kd"><b>${lab}</b>　${escapeHtml(k.cond||"")}</div>` +
+      `<div class="kd"><b>${lab2}</b>　${escapeHtml(k.advise||"")}</div>` +
+      `<div class="ks">来源：${escapeHtml(k.src||"未注明")}${k.user?" · 本地沉淀":""}</div>` +
+      (k.user ? `<div class="kacts"><button data-kbdel="${escapeHtml(k.id)}">删除</button></div>` : "") + `</div>`;
+  }).join("") + `</div>`;
+  document.querySelectorAll("#kbFilter [data-kbt]").forEach(b=>b.addEventListener("click", ()=>{ kbFilterType = b.dataset.kbt; renderKnow(); }));
+  box.querySelectorAll("[data-kbdel]").forEach(b=>b.addEventListener("click", ()=>{
+    const id = b.dataset.kbdel;
+    store.kb = (store.kb||[]).filter(k=>k.id!==id);
+    saveStore();
+    auditLog("用户", "删除知识组件", id, "");
+    renderKnow();
+  }));
+  renderKnowRisk(); renderPacks();
+}
+function renderKnowRisk(){
+  const box = document.getElementById("kbRiskBox");
+  if(!box) return;
+  const rows = failureRisks(G, state.req);
+  const hot = rows.filter(r=>r.r>=0.3).length;
+  box.innerHTML = `<div class="note" style="margin-bottom:9px">当前设计：${JOINTS[state.joint].name} · ${mat().name} · ${G.P.W}×${G.P.H}。` +
+    (hot ? `<b style="color:#8d2f22">命中 ${hot} 项需要关注的风险</b>` : "未命中需要关注的风险") + `</div>` +
+    rows.map(r=>{
+      const lv = r.r>=0.6 ? "bad" : (r.r>=0.3 ? "warn" : "pass");
+      return `<div style="margin-bottom:9px"><div style="display:flex;align-items:center;gap:6px;font-size:12px"><b>${r.name}</b>` +
+        `<span class="badge" data-lv="${lv}">风险 ${fmt(r.r*100,0)}%</span></div>` +
+        `<div class="riskBar" data-lv="${lv}"><i style="width:${fmt(r.r*100,0)}%"></i></div>` +
+        `<div style="font-size:11px;color:var(--muted);line-height:1.6">${r.why}${r.r>=0.3?`<br>处置：${r.advise}`:""}</div></div>`;
+    }).join("");
+}
+function renderPacks(){
+  const box = document.getElementById("packBox");
+  if(!box) return;
+  box.innerHTML = (store.packs||[]).map(p=>{
+    const ev = packEval(p);
+    return `<div class="pack"><h4>${escapeHtml(p.name)}<span class="badge" data-lv="${ev.matOk?"pass":"warn"}">${ev.matOk?"材种匹配":"材种不在包内"}</span></h4>` +
+      `<div style="font-size:11.5px;color:var(--muted);line-height:1.65">场景：${escapeHtml(p.scene)}<br>目标：${escapeHtml(p.target)}</div>` +
+      `<div style="font-size:11.5px;margin-top:5px">包内规则 ${ev.rules.length} 条：<b style="color:#3f5c4b">通过 ${ev.rules.filter(r=>r.lv==="pass").length}</b> · <b style="color:#b0741c">提醒 ${ev.warn}</b> · <b style="color:#a4392b">不合格 ${ev.bad}</b>；诀窍 ${ev.tips.length} 条</div>` +
+      ev.rules.filter(r=>r.lv!=="pass").map(r=>`<div style="font-size:11px;color:#8a5a12;margin-top:3px">· ${escapeHtml(r.k.name)}：${escapeHtml(String(r.val))}</div>`).join("") +
+      `<div class="acts"><button class="btn sm" data-packuse="${escapeHtml(p.id)}">用该包情景排序</button><button class="btn sm" data-packexp="${escapeHtml(p.id)}">导出该包</button></div></div>`;
+  }).join("");
+  box.querySelectorAll("[data-packuse]").forEach(b=>b.addEventListener("click", ()=>{
+    const p = (store.packs||[]).find(x=>x.id===b.dataset.packuse);
+    if(!p) return;
+    ai.ahp = Object.assign({}, p.ahp);
+    auditLog("用户", "应用技能包情景", p.name, `a12=${fmt(p.ahp.a12,2)} a13=${fmt(p.ahp.a13,2)} a23=${fmt(p.ahp.a23,2)}`);
+    if(ai.front.length){ rerank(); toast(`已按「${p.name}」的权重重新排序`); }
+    else toast(`已载入「${p.name}」的权重，运行协同设计后生效`);
+    switchTab("ai");
+  }));
+  box.querySelectorAll("[data-packexp]").forEach(b=>b.addEventListener("click", ()=>exportPack(b.dataset.packexp)));
+}
+function packData(pack){
+  const items = (pack.items||[]).map(id=>KB_ALL().find(k=>k.id===id)).filter(Boolean).map(k=>({id:k.id, type:k.type, name:k.name, cond:k.cond, advise:k.advise, src:k.src, mech:k.mech}));
+  return {app:"TengMuStudio", version:APP_VERSION, kind:"skill-pack", created:new Date().toISOString(),
+    pack:{id:pack.id, name:pack.name, scene:pack.scene, target:pack.target, mats:pack.mats, ahp:pack.ahp, items}};
+}
+function exportPack(id){
+  const p = (store.packs||[]).find(x=>x.id===id);
+  if(!p){ toast("没有这个技能包"); return; }
+  download(JSON.stringify(packData(p), null, 2), `技能包_${p.name}.json`, "application/json;charset=utf-8");
+  auditLog("用户", "导出技能包", p.name, `${p.items.length} 个组件`);
+}
+function exportKbLib(){
+  const data = {app:"TengMuStudio", version:APP_VERSION, kind:"skill-pack-lib", created:new Date().toISOString(),
+    packs:(store.packs||[]).map(p=>packData(p).pack),
+    components:KB_ALL().filter(k=>k.type!=="failure" || k.user).map(k=>({id:k.id, type:k.type, name:k.name, cond:k.cond, advise:k.advise, src:k.src, mech:k.mech}))};
+  download(JSON.stringify(data, null, 2), "技能包库.json", "application/json;charset=utf-8");
+  auditLog("用户", "导出技能包库", "技能包库.json", `${data.packs.length} 个包`);
+}
+function importKb(file){
+  const rd = new FileReader();
+  rd.onload = ()=>{
+    try{
+      const d = JSON.parse(rd.result);
+      let n = 0;
+      if(d.kind==="skill-pack" && d.pack){
+        const p = d.pack, ex = (store.packs||[]).find(x=>x.id===p.id);
+        if(ex) Object.assign(ex, {name:p.name, scene:p.scene, target:p.target, mats:p.mats, ahp:p.ahp, items:(p.items||[]).map(i=>i.id)});
+        else store.packs.push({id:p.id, name:p.name, scene:p.scene, target:p.target, mats:p.mats, ahp:p.ahp, items:(p.items||[]).map(i=>i.id)});
+        (p.items||[]).forEach(i=>{ if(!KB_ALL().some(k=>k.id===i.id) && i.type!=="failure"){ store.kb.push({id:i.id, type:i.type, name:i.name, cond:i.cond, advise:i.advise, src:i.src||"外部导入"}); n++; } });
+        n++;
+      }else if(d.kind==="skill-pack-lib"){
+        (d.packs||[]).forEach(p=>{
+          const ex = (store.packs||[]).find(x=>x.id===p.id);
+          if(ex) Object.assign(ex, {name:p.name, scene:p.scene, target:p.target, mats:p.mats, ahp:p.ahp, items:(p.items||[]).map(i=>i.id)});
+          else store.packs.push({id:p.id, name:p.name, scene:p.scene, target:p.target, mats:p.mats, ahp:p.ahp, items:(p.items||[]).map(i=>i.id)});
+        });
+        (d.components||[]).forEach(i=>{ if(!KB_ALL().some(k=>k.id===i.id) && i.type!=="failure"){ store.kb.push({id:i.id, type:i.type, name:i.name, cond:i.cond, advise:i.advise, src:i.src||"外部导入", mech:i.mech}); n++; } });
+        n += (d.packs||[]).length;
+      }else throw new Error("不是技能包文件");
+      saveStore();
+      auditLog("用户", "导入技能包", file.name, `新增 / 更新 ${n} 项`);
+      renderKnow(); toast(`导入完成，新增 / 更新 ${n} 项`);
+    }catch(e){ toast("技能包解析失败："+e.message); }
+  };
+  rd.readAsText(file);
+}
+function addKbComponent(){
+  openForm("沉淀为知识组件", [
+    {k:"type", label:"类型", type:"select", v:"knowhow", opts:[["knowhow","工艺诀窍"],["rule","规则"],["failure","失效案例"]]},
+    {k:"name", label:"名称", ph:"一句话说清是什么"},
+    {k:"cond", label:"判据 / 适用 / 触发条件", ph:"如：c < 0.6 mm 的紧配合"},
+    {k:"advise", label:"处置 / 建议", type:"textarea", ph:"不满足或命中时该怎么做"},
+    {k:"src", label:"来源", v:"本地沉淀", ph:"谁说的、哪次试制"}
+  ], get=>{
+    const name = get("name"), cond = get("cond");
+    if(!name || !cond){ toast("名称与条件必填"); return false; }
+    const n = (store.kb||[]).length + 1;
+    const rec = {id:"K-U"+String(n).padStart(2,"0"), type:get("type"), name, cond, advise:get("advise"), src:get("src")||"本地沉淀"};
+    if(rec.type==="failure") rec.mech = get("advise") || "（未填机理）";
+    store.kb.push(rec);
+    saveStore();
+    auditLog("用户", "沉淀知识组件", rec.id, `${rec.name}｜${rec.cond}`);
+    renderKnow(); toast("已沉淀为组件："+rec.name);
+    return true;
+  });
+}
+
+/* ============================================================
+   20. 设计闭环、合规校核、DXF、交付包与溯源（V4.0）
+   ============================================================ */
+const LV_TXT = {pass:"通过", warn:"提醒", bad:"不合格", idle:"未开始"};
+function utf8Len(s){
+  let n = 0;
+  for(let i=0;i<s.length;i++){ const c = s.charCodeAt(i); n += c<0x80 ? 1 : (c<0x800 ? 2 : 3); }
+  return n;
+}
+/* 合规校核：只引用本系统规则库与知识库，不引用未经核实的外部标准编号 */
+function complianceChecks(){
+  const c = G, P = c.P, rows = [];
+  const add = (name, lv, val, target, src) => rows.push({name, lv, val, target, src});
+  const edge = (P.W - c.tipW - 2*P.c)/2;
+  add("承载安全系数下限", c.SF>=1.2 ? (c.SF>=state.req ? "pass" : "warn") : "bad", fmt(c.SF,2), `≥ 1.2（要求 ${fmt(state.req,1)}）`, "设计规则库 第七节");
+  add("可制造性不合格项", c.badCount===0 ? "pass" : "bad", c.badCount+" 项", "= 0", "设计规则库 第七节");
+  add("榫眼边距下限", edge>=6 ? "pass" : "bad", fmt(edge,1)+" mm", "≥ 6 mm", "设计规则库 第七节");
+  add("卯材截面削弱上限", c.mouthW/P.W<=0.72 ? "pass" : "bad", fmt(c.mouthW/P.W*100,1)+"%", "≤ 72%", "设计规则库 第七节");
+  add("盲榫底隙下限", c.through ? "pass" : (c.bottomGap>=2 ? "pass" : "bad"), c.through ? "透榫免检" : fmt(c.bottomGap,1)+" mm", "≥ 2 mm", "设计规则库 第七节");
+  add("配合间隙范围", P.c>=0.2 ? "pass" : "bad", fmt(P.c,1)+" mm", "≥ 0.2 mm", "设计规则库 第七节");
+  add("木材含水率", (c.M.mc>=8 && c.M.mc<=12) ? "pass" : "warn", c.M.mc+"%", "8–12%", "知识库 K-T04 · 工艺经验值");
+  const av = auditVerify();
+  add("决策日志链完整", av.ok ? "pass" : "bad", `${av.n} 条`, "哈希链校验通过", "本系统审计链");
+  add("推荐方案审批", (store.approvals.length || ai.ranked.length) ? (store.approvals.length ? "pass" : "warn") : "idle",
+    store.approvals.length ? `${store.approvals.length} 条审批记录` : "尚无审批记录", "应用前须经工程师确认", "人在回路");
+  return rows;
+}
+/* 闭环八环：需求 → 参数 → 几何 → 强度校核 → 工艺 → 成本 → 合规 → 交付 */
+function loopStages(){
+  const c = G, P = c.P, cfg = ai.cfg;
+  const edgeParams = [];
+  const twMin = Math.round(P.W*0.22), twMax = Math.round(P.W*0.70);
+  if(P.Tw<=twMin || P.Tw>=twMax) edgeParams.push("Tw");
+  const thMin = Math.round(P.H*0.22), thMax = Math.round(P.H*0.70);
+  if(P.Th<=thMin || P.Th>=thMax) edgeParams.push("Th");
+  if(!c.through && P.L>=Math.max(24, P.DB-4)) edgeParams.push("L");
+  if(P.DB>=P.W) edgeParams.push("DB");
+  const comp = complianceChecks();
+  const compBad = comp.filter(r=>r.lv==="bad").length, compWarn = comp.filter(r=>r.lv==="warn").length;
+  const geoOk = c.cavDepth<=P.DB+1e-6 && c.Vtenon>0 && c.Vcav>0;
+  const dl = store.deliveries || [];
+  return [
+    {id:"req", name:"需求", lv: cfg ? "pass" : "idle",
+     main: cfg ? `F ${cfg.F} N · 截面 ≤ ${cfg.Wmax}×${cfg.Hmax}` : `F ${state.F} N · SF ≥ ${fmt(state.req,1)}`,
+     sub: cfg ? `成本 ≤ ¥${cfg.costMax} · 取自协同设计表单` : "尚未运行协同设计，按当前设计荷载校核"},
+    {id:"par", name:"参数", lv: edgeParams.length ? "warn" : "pass",
+     main: `${JOINTS[state.joint].name} · ${mat().name} · ${P.W}×${P.H}`,
+     sub: edgeParams.length ? `贴边参数：${edgeParams.join("、")}` : "全部参数在耦合约束内"},
+    {id:"geo", name:"几何", lv: geoOk ? "pass" : "bad",
+     main: `榫头 ${fmt(c.Vtenon/1000,1)} cm³ · 眼口 ${fmt(c.mouthW,1)}×${fmt(c.mouthH,1)}`,
+     sub: `眼深 ${fmt(c.cavDepth,0)} / 卯材厚 ${P.DB} mm`},
+    {id:"str", name:"强度校核", lv: c.SF<1.2 ? "bad" : (c.SF<state.req ? "warn" : "pass"),
+     main: `承载 ${fmt(c.Fcap/1000,2)} kN · SF ${fmt(c.SF,2)}`,
+     sub: `剪切 ${fmt(c.Fshear/1000,2)} / 挤压 ${fmt(c.Fbear/1000,2)} kN 取小`},
+    {id:"mfg", name:"工艺", lv: c.badCount ? "bad" : (c.warnCount ? "warn" : "pass"),
+     main: `工时 ${fmt(c.mins,0)} min · 检查 ${c.checks.length} 项`,
+     sub: `不合格 ${c.badCount} · 提醒 ${c.warnCount}`},
+    {id:"cost", name:"成本", lv: cfg ? (c.cost>cfg.costMax ? "bad" : "pass") : "idle",
+     main: `¥${fmt(c.cost,1)}`,
+     sub: cfg ? `上限 ¥${cfg.costMax} · 料 ¥${fmt(c.cT+c.cP,1)} + 工 ¥${fmt(c.labor,1)}` : "未设成本上限"},
+    {id:"cmp", name:"合规", lv: compBad ? "bad" : (compWarn ? "warn" : "pass"),
+     main: `${comp.length} 条规则`,
+     sub: compBad ? `${compBad} 条违背` : (compWarn ? `${compWarn} 条提醒` : "全部通过")},
+    {id:"dlv", name:"交付", lv: dl.length ? "pass" : "idle",
+     main: `已生成 ${dl.length} 个文件`,
+     sub: "图样 / 模型 / 清单 / 报告 / 溯源"}
+  ];
+}
+function renderLoop(){
+  const box = document.getElementById("loopChain");
+  if(!box) return;
+  const st = loopStages();
+  const sel = st.some(s=>s.id===ai.loopSel) ? ai.loopSel : "req";
+  box.innerHTML = `<div class="loop">` + st.map((s,i)=>
+    `<div class="loopNode ${s.id===sel?"sel":""}" data-lv="${s.lv}" data-loop="${s.id}"><div class="ln">0${i+1}</div>` +
+    `<div class="lh"><i></i>${s.name}</div><div class="lm">${s.main}</div><div class="ls">${s.sub}</div></div>`).join("") + `</div>`;
+  box.querySelectorAll("[data-loop]").forEach(el=>el.addEventListener("click", ()=>{ ai.loopSel = el.dataset.loop; renderLoop(); }));
+  renderLoopDetail(st, sel);
+  renderCompliance(); renderDeliver(); renderTrace();
+}
+function renderLoopDetail(st, sel){
+  const box = document.getElementById("loopDetail");
+  if(!box) return;
+  const s = st.find(x=>x.id===sel) || st[0];
+  const c = G;
+  let body = "";
+  if(sel==="req"){
+    body = ai.cfg ? `需求文本：${escapeHtml(ai.cfg.text || "（未填写）")}<br>设计荷载 ${ai.cfg.F} N · 要求安全系数 ${fmt(ai.cfg.req,1)} · 截面上限 ${ai.cfg.Wmax}×${ai.cfg.Hmax} · 成本上限 ¥${ai.cfg.costMax}`
+      : "尚未运行协同设计。可在「智能设计」页填写需求并运行，或直接在「设计工坊」按当前荷载校核。";
+  }else if(sel==="par"){
+    body = `节点 ${JOINTS[state.joint].name}（${JOINTS[state.joint].tag}）· 材种 ${mat().name}<br>截面 ${c.P.W}×${c.P.H} · 卯材 ${c.P.W}×${c.P.DB} · 榫 ${c.P.Tw}×${c.P.Th} · ${c.through ? "出榫 "+fmt(c.P.p,0) : "榫长 "+fmt(c.P.L,0)} · 间隙 ${fmt(c.P.c,1)} · 倒角 ${fmt(c.P.r,1)}`;
+  }else if(sel==="geo"){
+    body = `榫头体积 ${fmt(c.Vtenon/1000,1)} cm³ · 榫眼去除 ${fmt(c.Vcav/1000,1)} cm³ · 卯材体积 ${fmt(c.Vpost/1e6,1)} dm³<br>榫眼口 ${fmt(c.mouthW,1)}×${fmt(c.mouthH,1)} mm · 眼深 ${fmt(c.cavDepth,0)} mm${c.through ? "" : " · 底隙 "+fmt(c.bottomGap,1)+" mm"}`;
+  }else if(sel==="str"){
+    body = `顺纹剪切 ${fmt(c.Fshear/1000,2)} kN（${mat().shear} MPa × ${fmt(c.A,0)} mm²${c.joint.dovetail ? " × 1.25" : ""}）<br>` +
+      `横纹挤压 ${fmt(c.Fbear/1000,2)} kN（${mat().bear} MPa × ${c.P.Tw} × ${fmt(c.cavDepth,0)} × 0.8）<br>` +
+      `节点承载力取小值 ${fmt(c.Fcap/1000,2)} kN，安全系数 ${fmt(c.SF,2)}（要求 ≥ ${fmt(state.req,1)}）。手册公式估算，不替代有限元分析。`;
+  }else if(sel==="mfg"){
+    body = `<table><thead><tr><th>检查项</th><th>当前值</th><th>目标</th><th>结论</th></tr></thead><tbody>` +
+      c.checks.map(x=>`<tr><td>${x.name}</td><td>${x.val}</td><td>${x.target}</td><td><span class="badge" data-lv="${x.lv}">${LV_TXT[x.lv]}</span></td></tr>`).join("") + `</tbody></table>`;
+  }else if(sel==="cost"){
+    body = `材料费 ¥${fmt(c.cT+c.cP,1)}（榫材 ¥${fmt(c.cT,1)} + 卯材 ¥${fmt(c.cP,1)}）+ 人工费 ¥${fmt(c.labor,1)}（${fmt(c.mins,0)} min × ${fmt(laborRate(),0)} 元/工时）= <b>¥${fmt(c.cost,1)}</b>` +
+      (ai.cfg ? `<br>成本上限 ¥${ai.cfg.costMax}` : "");
+  }else if(sel==="cmp"){
+    body = "见下方「合规校核」表。";
+  }else{
+    const dl = store.deliveries || [];
+    body = dl.length ? dl.slice(0,12).map(d=>`${escapeHtml(d.name)}　<span style="color:var(--muted2)">${d.hash}</span>`).join("<br>") : "尚未生成交付文件，见下方「交付物清单」。";
+  }
+  box.innerHTML = `<div class="note dark"><b>${s.name}</b>　${LV_TXT[s.lv]}<br>${body}</div>`;
+}
+function renderCompliance(){
+  const box = document.getElementById("complianceBox");
+  if(!box) return;
+  const rows = complianceChecks();
+  box.innerHTML = `<div class="tblWrap"><table><thead><tr><th>规则</th><th>当前值</th><th>要求</th><th>结论</th><th>依据</th></tr></thead><tbody>` +
+    rows.map(r=>`<tr><td>${r.name}</td><td>${r.val}</td><td>${r.target}</td><td><span class="badge" data-lv="${r.lv}">${LV_TXT[r.lv]}</span></td>` +
+      `<td style="color:var(--muted2);font-size:11px">${r.src}</td></tr>`).join("") + `</tbody></table></div>` +
+    `<div class="note" style="margin-top:8px">规则依据只引用本系统的设计规则库与知识库，不引用未经核实的外部标准编号；承载力为手册公式估算，不替代有限元分析。</div>`;
+}
+function runLoopCheck(){
+  const st = loopStages();
+  const bad = st.filter(s=>s.lv==="bad").length, warn = st.filter(s=>s.lv==="warn").length;
+  ai.loopSel = (st.find(s=>s.lv==="bad") || st.find(s=>s.lv==="warn") || st[st.length-1]).id;
+  auditLog("用户", "一键闭环检查", `${JOINTS[state.joint].name} · ${mat().name}`, `不合格 ${bad} · 提醒 ${warn}`);
+  renderLoop();
+  toast(bad ? `闭环检查：${bad} 个环节不合格` : (warn ? `闭环检查：${warn} 个环节有提醒` : "闭环检查：全部通过"));
+}
+function dfmReportText(){
+  const c = G, P = c.P, st = loopStages(), comp = complianceChecks(), L = [];
+  L.push("# 榫卯智构 · 设计闭环与可制造性（DFM）报告");
+  L.push("");
+  L.push(`> 生成时间 ${new Date().toLocaleString("zh-CN",{hour12:false})}　｜　${JOINTS[state.joint].name} · ${mat().name} · ${P.W}×${P.H} 截面　｜　设计荷载 ${state.F} N`);
+  L.push("");
+  L.push("## 一、闭环各环状态");
+  L.push("");
+  L.push("| 环节 | 状态 | 关键数值 | 说明 |");
+  L.push("| --- | --- | --- | --- |");
+  st.forEach(s=>L.push(`| ${s.name} | ${LV_TXT[s.lv]} | ${s.main} | ${s.sub} |`));
+  L.push("");
+  L.push("## 二、强度校核");
+  L.push("");
+  L.push(`- 顺纹剪切承载 ${fmt(c.Fshear/1000,2)} kN，横纹挤压承载 ${fmt(c.Fbear/1000,2)} kN，节点承载力取小值 ${fmt(c.Fcap/1000,2)} kN`);
+  L.push(`- 安全系数 ${fmt(c.SF,2)}，要求 ≥ ${fmt(state.req,1)}`);
+  L.push("- 承载力为手册公式估算，不替代有限元分析");
+  L.push("");
+  L.push("## 三、可制造性检查");
+  L.push("");
+  L.push("| 检查项 | 当前值 | 目标 | 结论 |");
+  L.push("| --- | --- | --- | --- |");
+  c.checks.forEach(x=>L.push(`| ${x.name} | ${x.val} | ${x.target} | ${LV_TXT[x.lv]} |`));
+  L.push("");
+  L.push("## 四、合规校核");
+  L.push("");
+  L.push("| 规则 | 当前值 | 要求 | 结论 | 依据 |");
+  L.push("| --- | --- | --- | --- | --- |");
+  comp.forEach(r=>L.push(`| ${r.name} | ${r.val} | ${r.target} | ${LV_TXT[r.lv]} | ${r.src} |`));
+  L.push("");
+  L.push("## 五、失效案例风险");
+  L.push("");
+  failureRisks(c, state.req).forEach(r=>L.push(`- ${r.name}：风险 ${fmt(r.r*100,0)}%（${r.why}）。${r.r>=0.3 ? "处置："+r.advise : ""}`));
+  L.push("");
+  L.push("## 六、交付物");
+  L.push("");
+  const dl = store.deliveries || [];
+  if(dl.length) dl.slice(0,20).forEach(d=>L.push(`- ${d.name}（指纹 ${d.hash}，${new Date(d.ts).toLocaleString("zh-CN",{hour12:false})}）`));
+  else L.push("- 尚未生成交付文件");
+  L.push("");
+  L.push("## 七、结论");
+  L.push("");
+  const bad = st.filter(s=>s.lv==="bad").length, warn = st.filter(s=>s.lv==="warn").length;
+  L.push(bad ? `闭环中有 ${bad} 个环节不合格，当前设计不能放行。` : (warn ? `闭环中有 ${warn} 个环节存在提醒，建议处理后再放行。` : "闭环各环节通过，可进入交付。"));
+  L.push("");
+  L.push("- 最终放行由工程师负责。");
+  return L.join("\r\n");
+}
+function exportDfm(){
+  const t = dfmReportText();
+  const name = `DFM报告_${JOINTS[state.joint].name}.md`;
+  recordDelivery(name, t);
+  download(t, name, "text/markdown;charset=utf-8");
+  auditLog("用户", "导出 DFM 报告", name, `指纹 ${fnv1a(t)}`);
+  renderLoop();
+}
+/* ---- DXF（R12 ASCII，1:1，mm）：主视图 + A–A 剖面 + 左视图，榫眼 / 榫头分层 ---- */
+function dxfText(){
+  const c = G, P = c.P, j = c.joint;
+  const half = Math.max(P.H*1.15, 100);
+  const zA = Math.max(0, c.zc-half), zB = Math.min(P.HB, c.zc+half);
+  const out = [];
+  const p = (...a)=>out.push(a.join("\r\n"));
+  p("0","SECTION","2","HEADER","9","$ACADVER","1","AC1009","9","$INSUNITS","70","4","0","ENDSEC");
+  p("0","SECTION","2","TABLES");
+  p("0","TABLE","2","LTYPE","70","2");
+  p("0","LTYPE","2","CONTINUOUS","70","0","3","Solid line","72","65","73","0","40","0");
+  p("0","LTYPE","2","DASHED","70","0","3","Dashed __ __ __","72","65","73","2","40","6","49","4","49","-2");
+  p("0","ENDTAB");
+  p("0","TABLE","2","LAYER","70","5");
+  [["OUTLINE",7,"CONTINUOUS"],["MORTISE",1,"DASHED"],["TENON",5,"CONTINUOUS"],["CENTER",8,"DASHED"],["DIM",3,"CONTINUOUS"]]
+    .forEach(([n,col,lt])=>p("0","LAYER","2",n,"70","0","62",String(col),"6",lt));
+  p("0","ENDTAB","0","ENDSEC");
+  p("0","SECTION","2","ENTITIES");
+  const line = (x1,y1,x2,y2,layer)=>p("0","LINE","8",layer,"10",x1.toFixed(3),"20",y1.toFixed(3),"30","0","11",x2.toFixed(3),"21",y2.toFixed(3),"31","0");
+  const rect = (x0,y0,x1,y1,layer)=>{ line(x0,y0,x1,y0,layer); line(x1,y0,x1,y1,layer); line(x1,y1,x0,y1,layer); line(x0,y1,x0,y0,layer); };
+  const text = (x,y,h,s,layer)=>p("0","TEXT","8",layer||"DIM","10",x.toFixed(3),"20",y.toFixed(3),"30","0","40",h.toFixed(2),"1",s);
+  const dimH = (x1,x2,y,label)=>{ line(x1,y,x2,y,"DIM"); line(x1,y-2,x1,y+2,"DIM"); line(x2,y-2,x2,y+2,"DIM"); text((x1+x2)/2-String(label).length*1.2, y+2.5, 3, label); };
+  const dimV = (y1,y2,x,label)=>{ line(x,y1,x,y2,"DIM"); line(x-2,y1,x+2,y1,"DIM"); line(x-2,y2,x+2,y2,"DIM"); text(x+3,(y1+y2)/2-1.5,3,label); };
+  const zc = c.zc, z0 = -P.H/2, z1 = P.H/2, mz0 = -c.mouthH/2, mz1 = c.mouthH/2;
+  const ox = 0, oy = 0;
+  /* 主视图：X 向右（肩面 x = 0），Y 向上（以榫眼中心为 0） */
+  rect(ox-P.LA, oy+z0, ox, oy+z1, "OUTLINE");
+  rect(ox, oy+(zA-zc), ox+P.DB, oy+(zB-zc), "OUTLINE");
+  rect(ox, oy+mz0, ox+c.cavDepth, oy+mz1, "MORTISE");
+  rect(ox, oy-P.Th/2, ox+c.L, oy+P.Th/2, "TENON");
+  if(c.protr>0) rect(ox+P.DB, oy-P.Th/2, ox+c.L, oy+P.Th/2, "TENON");
+  line(ox-P.LA-10, oy, ox+P.DB+12, oy, "CENTER");
+  dimH(ox, ox+c.cavDepth, oy+(zA-zc)-14, `DEPTH ${fmt(c.cavDepth,0)}`);
+  dimH(ox, ox+c.L, oy+z1+10, `L ${fmt(c.L,0)}`);
+  dimH(ox-P.LA, ox, oy+(zA-zc)-26, `LA ${P.LA}`);
+  dimV(oy+z0, oy+z1, ox-P.LA-16, `H ${P.H}`);
+  dimV(oy-P.Th/2, oy+P.Th/2, ox-P.LA-30, `TH ${P.Th}`);
+  text(ox-P.LA, oy+z1+26, 5, `FRONT VIEW  ${String(j.id).toUpperCase()}  W${P.W} H${P.H}`);
+  /* A–A 剖面：放在主视图下方 */
+  const ty = oy + (zA-zc) - 60 - P.W;
+  rect(ox-P.LA, ty, ox, ty+P.W, "OUTLINE");
+  rect(ox, ty, ox+P.DB, ty+P.W, "OUTLINE");
+  rect(ox, ty+P.W/2-c.mouthW/2, ox+c.cavDepth, ty+P.W/2+c.mouthW/2, "MORTISE");
+  rect(ox, ty+P.W/2-P.Tw/2, ox+c.L, ty+P.W/2+P.Tw/2, "TENON");
+  if(c.protr>0) rect(ox+P.DB, ty+P.W/2-P.Tw/2, ox+c.L, ty+P.W/2+P.Tw/2, "TENON");
+  line(ox-P.LA-10, ty+P.W/2, ox+P.DB+8, ty+P.W/2, "CENTER");
+  dimV(ty, ty+P.W, ox-P.LA-16, `W ${P.W}`);
+  dimV(ty+P.W/2-P.Tw/2, ty+P.W/2+P.Tw/2, ox-P.LA-30, `TW ${P.Tw}`);
+  text(ox-P.LA, ty-14, 5, "SECTION A-A");
+  /* 左视图：卯材端面 */
+  const lx = ox + P.DB + 60;
+  rect(lx, oy+(zA-zc), lx+P.W, oy+(zB-zc), "OUTLINE");
+  rect(lx+P.W/2-c.mouthW/2, oy+mz0, lx+P.W/2+c.mouthW/2, oy+mz1, "MORTISE");
+  line(lx+P.W/2, oy+(zB-zc)-8, lx+P.W/2, oy+(zA-zc)+8, "CENTER");
+  dimH(lx, lx+P.W, oy+(zA-zc)-14, `W ${P.W}`);
+  dimH(lx+P.W/2-c.mouthW/2, lx+P.W/2+c.mouthW/2, oy+mz1+10, `MW ${fmt(c.mouthW,1)}`);
+  dimV(oy+mz0, oy+mz1, lx+P.W+14, `MH ${fmt(c.mouthH,1)}`);
+  text(lx, oy+(zB-zc)+12, 5, "LEFT VIEW");
+  /* 标题栏 */
+  const bx = ox-P.LA, by = ty-50;
+  rect(bx, by, bx+240, by+34, "DIM");
+  text(bx+6, by+22, 3.2, `TENGMU STUDIO V${APP_VERSION}  UNIT: MM  SCALE 1:1`);
+  text(bx+6, by+12, 3.2, `MAT ${c.M.id.toUpperCase()}  F ${state.F}N  SF ${fmt(c.SF,2)}  C ${fmt(c.P.c,1)}`);
+  text(bx+6, by+3, 3.2, `DATE ${new Date().toISOString().slice(0,10)}  FNV ${fnv1a(JSON.stringify(P)+state.joint+state.mat)}`);
+  p("0","ENDSEC","0","EOF");
+  return out.join("\r\n")+"\r\n";
+}
+/* ---- ZIP（STORE 无压缩，自写 CRC32） ---- */
+function crc32(bytes){
+  if(!crc32.table){
+    crc32.table = new Uint32Array(256);
+    for(let n=0;n<256;n++){
+      let c = n;
+      for(let k=0;k<8;k++) c = (c&1) ? (0xEDB88320 ^ (c>>>1)) : (c>>>1);
+      crc32.table[n] = c>>>0;
+    }
+  }
+  const t = crc32.table;
+  let crc = 0xFFFFFFFF;
+  for(let i=0;i<bytes.length;i++) crc = t[(crc ^ bytes[i]) & 0xFF] ^ (crc >>> 8);
+  return (crc ^ 0xFFFFFFFF)>>>0;
+}
+function zipStore(files){
+  const enc = new TextEncoder();
+  const parts = [], central = [];
+  let offset = 0;
+  const now = new Date();
+  const dosTime = ((now.getHours()&31)<<11) | ((now.getMinutes()&63)<<5) | ((now.getSeconds()>>1)&31);
+  const dosDate = (((now.getFullYear()-1980)&127)<<9) | (((now.getMonth()+1)&15)<<5) | (now.getDate()&31);
+  files.forEach(f=>{
+    const name = enc.encode(f.name), data = enc.encode(f.text);
+    const crc = crc32(data);
+    const local = new Uint8Array(30+name.length);
+    const dv = new DataView(local.buffer);
+    dv.setUint32(0, 0x04034b50, true); dv.setUint16(4, 20, true); dv.setUint16(6, 0x0800, true);
+    dv.setUint16(8, 0, true); dv.setUint16(10, dosTime, true); dv.setUint16(12, dosDate, true);
+    dv.setUint32(14, crc, true); dv.setUint32(18, data.length, true); dv.setUint32(22, data.length, true);
+    dv.setUint16(26, name.length, true); dv.setUint16(28, 0, true);
+    local.set(name, 30);
+    const cen = new Uint8Array(46+name.length);
+    const cv = new DataView(cen.buffer);
+    cv.setUint32(0, 0x02014b50, true); cv.setUint16(4, 20, true); cv.setUint16(6, 20, true); cv.setUint16(8, 0x0800, true);
+    cv.setUint16(10, 0, true); cv.setUint16(12, dosTime, true); cv.setUint16(14, dosDate, true);
+    cv.setUint32(16, crc, true); cv.setUint32(20, data.length, true); cv.setUint32(24, data.length, true);
+    cv.setUint16(28, name.length, true); cv.setUint16(30, 0, true); cv.setUint16(32, 0, true);
+    cv.setUint16(34, 0, true); cv.setUint16(36, 0, true); cv.setUint32(38, 0, true); cv.setUint32(42, offset, true);
+    cen.set(name, 46);
+    parts.push(local, data); central.push(cen);
+    offset += local.length + data.length;
+  });
+  let cenSize = 0;
+  central.forEach(c=>{ cenSize += c.length; });
+  const eocd = new Uint8Array(22);
+  const ev = new DataView(eocd.buffer);
+  ev.setUint32(0, 0x06054b50, true); ev.setUint16(4, 0, true); ev.setUint16(6, 0, true);
+  ev.setUint16(8, files.length, true); ev.setUint16(10, files.length, true);
+  ev.setUint32(12, cenSize, true); ev.setUint32(16, offset, true); ev.setUint16(20, 0, true);
+  const out = new Uint8Array(offset + cenSize + 22);
+  let pos = 0;
+  parts.forEach(a=>{ out.set(a, pos); pos += a.length; });
+  central.forEach(a=>{ out.set(a, pos); pos += a.length; });
+  out.set(eocd, pos);
+  return out;
+}
+function downloadBytes(bytes, name, type){
+  const blob = new Blob([bytes], {type: type || "application/octet-stream"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = name;
+  document.body.appendChild(a); a.click();
+  setTimeout(()=>{ URL.revokeObjectURL(a.href); if(a.remove) a.remove(); }, 400);
+  toast(`已导出 ${name}`);
+}
+/* ---- 交付物清单：每个文件带内容指纹 ---- */
+function recordDelivery(name, text){
+  if(!Array.isArray(store.deliveries)) store.deliveries = [];
+  const rec = {name, hash: fnv1a(text), bytes: utf8Len(text), ts: Date.now()};
+  store.deliveries = store.deliveries.filter(d=>d.name!==name);
+  store.deliveries.unshift(rec);
+  store.deliveries = store.deliveries.slice(0,40);
+  saveStore();
+  return rec;
+}
+function deliverableList(){
+  const jn = JOINTS[state.joint].name;
+  const list = [
+    {key:"svg", name:`榫卯图样_${jn}.svg`, text:()=>svgText(), type:"image/svg+xml"},
+    {key:"dxf", name:`榫卯图样_${jn}.dxf`, text:()=>dxfText(), type:"application/dxf"},
+    {key:"obj", name:`榫卯节点_${jn}.obj`, text:()=>objText(), type:"text/plain"},
+    {key:"stl", name:`榫卯节点_${jn}.stl`, text:()=>stlText(), type:"text/plain"},
+    {key:"bom", name:`备料清单_${jn}.csv`, text:()=>bomCsvText(), type:"text/csv;charset=utf-8"},
+    {key:"chain", name:`工序卡_${jn}.csv`, text:()=>chainCsvText(), type:"text/csv;charset=utf-8"},
+    {key:"params", name:`榫卯参数_${jn}.json`, text:()=>paramsText(), type:"application/json"},
+    {key:"dfm", name:`DFM报告_${jn}.md`, text:()=>dfmReportText(), type:"text/markdown;charset=utf-8"}
+  ];
+  if(ai.ranked.length){
+    list.push({key:"report", name:"协同设计方案报告.md", text:()=>reportText(), type:"text/markdown;charset=utf-8"});
+    list.push({key:"handoff", name:"协同设计交接记录.json", text:()=>handoffText(), type:"application/json;charset=utf-8"});
+  }
+  list.push({key:"trace", name:`溯源链路_${jn}.json`, text:()=>traceText(), type:"application/json;charset=utf-8"});
+  return list;
+}
+function renderDeliver(){
+  const box = document.getElementById("deliverBox");
+  if(!box) return;
+  const list = deliverableList();
+  const rec = name => (store.deliveries||[]).find(d=>d.name===name);
+  box.innerHTML = `<div class="tblWrap"><table><thead><tr><th>交付物</th><th class="num">大小</th><th>内容指纹</th><th></th></tr></thead><tbody>` +
+    list.map(d=>{
+      const r = rec(d.name);
+      return `<tr><td>${escapeHtml(d.name)}</td><td class="num">${r ? fmt(r.bytes/1024,1)+" KB" : "—"}</td>` +
+        `<td style="font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10.5px;color:var(--muted2)">${r ? r.hash : "未生成"}</td>` +
+        `<td><button class="btn sm" data-dlv="${d.key}">生成</button></td></tr>`;
+    }).join("") + `</tbody></table></div>` +
+    `<div class="note" style="margin-top:8px">指纹为文件内容的 FNV-1a 32 位哈希：同一设计、同一版本生成的文件指纹相同，内容一旦改动指纹随之变化。交付包 ZIP 会把所有文件与交付清单打在一起。</div>`;
+  box.querySelectorAll("[data-dlv]").forEach(b=>b.addEventListener("click", ()=>{
+    const d = list.find(x=>x.key===b.dataset.dlv);
+    if(!d) return;
+    const t = d.text();
+    recordDelivery(d.name, t);
+    download(t, d.name, d.type);
+    auditLog("用户", "生成交付物", d.name, `指纹 ${fnv1a(t)}`);
+    renderLoop();
+  }));
+}
+function exportZip(){
+  const list = deliverableList();
+  const files = list.map(d=>{ const t = d.text(); const r = recordDelivery(d.name, t); return {name:d.name, text:t, hash:r.hash, bytes:r.bytes}; });
+  const manifest = {
+    app:"TengMuStudio", version:APP_VERSION, kind:"delivery-manifest", created:new Date().toISOString(),
+    design:{joint:state.joint, jointName:JOINTS[state.joint].name, mat:state.mat, matName:mat().name, params:state.params, F:state.F, req:state.req},
+    kernel:{Fcap_N:Math.round(G.Fcap), SF:Number(fmt(G.SF,3)), cost:Number(fmt(G.cost,2)), mins:Number(fmt(G.mins,1)), bad:G.badCount, warn:G.warnCount},
+    approvals:store.approvals.slice(0,5),
+    auditTail:store.audit.slice(-10),
+    files:files.map(f=>({name:f.name, hash:f.hash, bytes:f.bytes}))
+  };
+  files.push({name:"交付清单.json", text:JSON.stringify(manifest, null, 2)});
+  const bytes = zipStore(files);
+  const name = `榫卯交付包_${JOINTS[state.joint].name}_${new Date().toISOString().slice(0,10)}.zip`;
+  downloadBytes(bytes, name, "application/zip");
+  auditLog("用户", "生成交付包", name, `${files.length} 个文件 · ${bytes.length} 字节`);
+  renderLoop();
+}
+/* ---- 溯源链路：需求 → 分类 → 交接 → 搜索 → 决策 → 审批 → 交付 ---- */
+function traceData(){
+  const c = G;
+  const hv = ai.front.length ? hypervolume(ai.front, 8000) : null;
+  return {
+    app:"TengMuStudio", version:APP_VERSION, kind:"trace", created:new Date().toISOString(),
+    design:{joint:state.joint, mat:state.mat, params:state.params, F:state.F, req:state.req,
+      kernel:{Fcap_N:Math.round(c.Fcap), SF:Number(fmt(c.SF,3)), cost:Number(fmt(c.cost,2)), mins:Number(fmt(c.mins,1)), bad:c.badCount, warn:c.warnCount}},
+    requirement: ai.cfg ? {text:ai.cfg.text, F:ai.cfg.F, req:ai.cfg.req, Wmax:ai.cfg.Wmax, Hmax:ai.cfg.Hmax, costMax:ai.cfg.costMax,
+      algo:ai.cfg.algo||"nsga2", seed:ai.cfg.seed, pop:ai.cfg.pop, gens:ai.cfg.gens, tight:!!ai.cfg.tight, strict:!!ai.cfg.strict} : null,
+    kano: ai.res && ai.res.goal && ai.res.goal.kano ? ai.res.goal.kano.map(k=>({需求:k.name, 类别:k.kano.catName, 隶属度:Number(fmt(k.kano.mu[k.kano.cat],3)), 映射:k.action, 目标:k.target})) : null,
+    handoffs: ai.res ? ai.res.log : [],
+    search: ai.res ? {combos:ai.res.combos.map(x=>x.key), front:ai.front.length, hv: hv ? Number(fmt(hv.hv,3)) : null,
+      evals: ai.res.combos.length*ai.cfg.pop*(ai.cfg.gens+1)} : null,
+    decision: ai.ranked.length ? {method:ai.method||"ahp", ahp:ai.ahp,
+      weights:ahpWeights(ai.ahp.a12, ai.ahp.a13, ai.ahp.a23).w.map(v=>Number(fmt(v,4))),
+      recommended:solLine(ai.ranked[0]), score:Number(fmt(ai.ranked[0].score,4))} : null,
+    approvals:store.approvals.slice(0,8),
+    auditTail:store.audit.slice(-12),
+    deliveries:(store.deliveries||[]).slice(0,20)
+  };
+}
+function traceText(){ return JSON.stringify(traceData(), null, 2); }
+function exportTrace(){
+  const t = traceText();
+  const name = `溯源链路_${JOINTS[state.joint].name}.json`;
+  recordDelivery(name, t);
+  download(t, name, "application/json;charset=utf-8");
+  auditLog("用户", "导出溯源链路", name, `指纹 ${fnv1a(t)}`);
+  renderLoop();
+}
+function renderTrace(){
+  const box = document.getElementById("traceBox");
+  if(!box) return;
+  const t = traceData();
+  const item = (title, val, sub)=>`<div class="traceItem"><b>${title}</b><span>${sub||""}</span><div class="tv">${val}</div></div>`;
+  const parts = [];
+  parts.push(item("① 需求", t.requirement ? escapeHtml(t.requirement.text || "（未填写）") : "尚未运行协同设计",
+    t.requirement ? `种子 ${t.requirement.seed} · ${ALGO_NAME[t.requirement.algo]}` : ""));
+  parts.push(item("② 需求分类", t.kano ? t.kano.map(k=>`${escapeHtml(k.需求)}→${k.类别}`).join("　") : "—", t.kano ? `${t.kano.length} 条` : ""));
+  parts.push(item("③ 智能体交接", t.handoffs.length ? t.handoffs.map(h=>`${escapeHtml(h.from)}→${escapeHtml(h.to)}`).join("　") : "—", `${t.handoffs.length} 条交接记录`));
+  parts.push(item("④ 搜索", t.search ? `组合 ${t.search.combos.length} · 前沿 ${t.search.front} 解 · HV ${t.search.hv!=null ? fmt(t.search.hv,3) : "—"} · 评估 ${t.search.evals} 次` : "—", ""));
+  parts.push(item("⑤ 决策", t.decision ? `${escapeHtml(t.decision.recommended)}｜得分 ${fmt(t.decision.score,3)}` : "—", t.decision ? METHOD_NAME[t.decision.method] : ""));
+  parts.push(item("⑥ 工程师审批", t.approvals.length ? t.approvals.slice(0,3).map(a=>`${escapeHtml(a.who)} ${a.decision==="approved" ? "同意" : "退回"}（${new Date(a.ts).toLocaleDateString("zh-CN")}）`).join("　") : "尚无审批记录", `${t.approvals.length} 条`));
+  parts.push(item("⑦ 交付文件", t.deliveries.length ? t.deliveries.slice(0,6).map(d=>`${escapeHtml(d.name)} · ${d.hash}`).join("<br>") : "尚未生成", `${t.deliveries.length} 个文件`));
+  box.innerHTML = `<div class="trace">${parts.join("")}</div>`;
+}
+
+/* ============================================================
+   21. 多人 + 多智能体协同工作台（V4.0）
+   ============================================================ */
+const TEAM = [
+  {name:"项楚浚", role:"集成负责人 · 内核与智能设计", scope:"多目标优化、权重决策、五智能体协同", write:"index.html 内核与智能设计模块", deliver:"内核与智能设计模块、部署说明", no:"不跳过门禁直接合并", agents:["A2","A5"]},
+  {name:"吴俊", role:"参数化设计主体", scope:"节点建模、三视图与详图、工艺与备料、档案与导出", write:"index.html 主体模块", deliver:"设计工坊、图样、工艺、档案", no:"不改内核口径", agents:["A3","A4"]},
+  {name:"凌斯波", role:"规格、契约与测试", scope:"需求规格、接口契约与设计规则、自动化测试与浏览器实测", write:"docs/specs、docs/design、docs/tests", deliver:"规格、契约、测试脚本", no:"不改已冻结的契约", agents:["A1"]},
+  {name:"李瑞哲", role:"文档与答辩", scope:"项目说明、协作文档、答辩演示文稿", write:"项目说明.md、docs/ 协作文档、演示文稿", deliver:"文档与演示稿", no:"不改代码", agents:[]}
+];
+const AGENT_NO = {
+  A1:"不改参数、不改内核", A2:"不做校核、不做决策", A3:"不改参数、不改评分权重", A4:"不改校核结论", A5:"不改前沿解、不改权重来源"
+};
+const GATES_SEED = [
+  {id:"G1", name:"G1 契约冻结门", desc:"过了才能开始并行开发", by:"项楚浚", ts:"2026-12-14", items:[
+    {t:"项目说明的目标、给谁用、最后得到什么，三项已填", ok:true},
+    {t:"需求规格已填，且「明确不做」一节明确", ok:true},
+    {t:"技术方案里每个接口都有 JSON 示例与字段表", ok:true},
+    {t:"设计规则已写成文字，与代码逐条对应", ok:true},
+    {t:"任务清单每条都有负责人、依赖与可执行的验收步骤", ok:true},
+    {t:"角色与目录边界已写明", ok:true},
+    {t:"V4.0 新增模块的接口（Kano 映射、CSP、SFLA、审计链）已补进技术方案", ok:true}
+  ]},
+  {id:"G2", name:"G2 垂直切片门", desc:"过了才能横向铺开", by:"项楚浚", ts:"2026-12-14", items:[
+    {t:"一条最窄链路端到端跑通：输入参数 → 结果 → 界面可见 → 能导出", ok:true},
+    {t:"证据已归档到 docs/evidence/", ok:true},
+    {t:"中间没有 mock，全部为真实计算", ok:true},
+    {t:"V4.0 新增页签（协同 / 知识 / 闭环）逐页实测通过", ok:true},
+    {t:"交付包 ZIP 经系统解压库校验通过；DXF 结构校验通过（未在 CAD 软件中实测）", ok:true}
+  ]},
+  {id:"G3", name:"G3 里程碑集成门（V4.0）", desc:"每个里程碑过一次", by:"项楚浚", ts:"2026-12-14", items:[
+    {t:"本里程碑任务全部 done，或已明确标记延后并写明原因", ok:true},
+    {t:"全链路联调通过，无接口不一致", ok:true},
+    {t:"回归基线与优化前逐项一致（承载、成本、工时、前沿、推荐解）", ok:true},
+    {t:"评审记录已出，无未处理的阻断级问题", ok:true},
+    {t:"交接记录已写", ok:true},
+    {t:"在线发布状态为 finished", ok:true}
+  ]}
+];
+const TASKS_SEED = [
+  {id:"T01", title:"填项目说明", owner:"李瑞哲", phase:"setup", category:"起步", status:"done", depends_on:[], deliverable:"项目说明.md", evidence:"docs/evidence/T01.md", acceptance:[]},
+  {id:"T02", title:"填需求规格", owner:"凌斯波", phase:"setup", category:"起步", status:"done", depends_on:["T01"], deliverable:"docs/specs/spec.md", evidence:"docs/evidence/T02.md", acceptance:[]},
+  {id:"T03", title:"写技术方案与接口契约", owner:"凌斯波", phase:"setup", category:"起步", status:"done", depends_on:["T02"], deliverable:"docs/design/design.md", evidence:"docs/evidence/T03.md", acceptance:[]},
+  {id:"T04", title:"整理设计规则", owner:"凌斯波", phase:"setup", category:"起步", status:"done", depends_on:["T03"], deliverable:"docs/design/rules.md", evidence:"docs/evidence/T04.md", acceptance:[]},
+  {id:"T05", title:"搭页面骨架与样式", owner:"吴俊", phase:"vertical-slice", category:"垂直切片", status:"done", depends_on:["T03"], deliverable:"index.html 骨架", evidence:"docs/evidence/T05.md", acceptance:[]},
+  {id:"T06", title:"实现内核计算 computeFor", owner:"项楚浚", phase:"vertical-slice", category:"垂直切片", status:"done", depends_on:["T04"], deliverable:"index.html 内核", evidence:"docs/evidence/T06.md", acceptance:[]},
+  {id:"T07", title:"接通一条最窄链路", owner:"项楚浚", phase:"vertical-slice", category:"垂直切片", status:"done", depends_on:["T05","T06"], deliverable:"index.html 链路", evidence:"docs/evidence/T07.md", acceptance:[]},
+  {id:"T08", title:"补齐设计工坊交互", owner:"吴俊", phase:"core", category:"核心", status:"done", depends_on:["T07"], deliverable:"index.html 设计工坊", evidence:"docs/evidence/T08.md", acceptance:[]},
+  {id:"T09", title:"图样与工艺页", owner:"吴俊", phase:"core", category:"核心", status:"done", depends_on:["T08"], deliverable:"index.html 图样 / 工艺", evidence:"docs/evidence/T09.md", acceptance:[]},
+  {id:"T10", title:"档案与导出", owner:"吴俊", phase:"core", category:"核心", status:"done", depends_on:["T09"], deliverable:"index.html 档案与导出", evidence:"docs/evidence/T10.md", acceptance:[]},
+  {id:"T11", title:"智能设计：NSGA-II 与 AHP 决策", owner:"项楚浚", phase:"core", category:"核心", status:"done", depends_on:["T07"], deliverable:"index.html 智能设计页", evidence:"docs/evidence/T11.md", acceptance:[]},
+  {id:"T12", title:"回归测试与集成评审", owner:"凌斯波", phase:"integration", category:"集成", status:"done", depends_on:["T10","T11"], deliverable:"docs/tests/test_app.js、docs/review/", evidence:"docs/evidence/T12.md", acceptance:[]},
+  {id:"T13", title:"A1 需求解析升级：模糊 Kano 分类与需求映射", owner:"项楚浚", phase:"core", category:"核心", status:"done", depends_on:["T11"], deliverable:"index.html · kanoItems / fuzzyKano / renderKano", evidence:"docs/evidence/T13.md",
+   acceptance:["默认需求下承载力达标、截面上限、成本上限判为基本型（硬约束）", "成本尽量低判为期望型（AHP 权重），正面不见榫头判为兴奋型（候选空间剪枝）", "分类结果写入 A1→A2 交接负载", "同输入同结果"]},
+  {id:"T14", title:"CSP 约束建模、弧相容传播与搜索空间收紧", owner:"项楚浚", phase:"core", category:"核心", status:"done", depends_on:["T06"], deliverable:"index.html · cspModel / cspPropagate / tightSpace", evidence:"docs/evidence/T14.md",
+   acceptance:["硬约束传播后区间仍可行或提前判定不可行", "严格模式收紧比例边界", "关闭开关时回归基线不变"]},
+  {id:"T15", title:"SFLA、混合协同优化与算法对比", owner:"项楚浚", phase:"core", category:"核心", status:"done", depends_on:["T06"], deliverable:"index.html · sfla / hybrid / compareAlgorithms", evidence:"docs/evidence/T15.md",
+   acceptance:["同种子同预算下三种算法均可复现", "超体积用联合归一化，三组可比", "默认算法仍为 NSGA-II，基线不变"]},
+  {id:"T16", title:"多准则决策对比：熵权法、TOPSIS 与秩相关", owner:"吴俊", phase:"core", category:"核心", status:"done", depends_on:["T11"], deliverable:"index.html · entropyWeights / topsis / mcdmCompare", evidence:"docs/evidence/T16.md",
+   acceptance:["三种方法都能给出排序", "秩相关系数落在 [-1,1]", "AHP 默认权重与回归基线一致"]},
+  {id:"T17", title:"多人 + 多智能体协同工作台", owner:"吴俊", phase:"boundary", category:"协同", status:"done", depends_on:["T08","T11"], deliverable:"index.html · pane-team", evidence:"docs/evidence/T17.md",
+   acceptance:["角色与职责边界可查", "三道门禁可勾选并记录判定人", "任务看板可推进、卡住、导入导出", "应用方案前必须经工程师确认", "决策日志链可校验"]},
+  {id:"T18", title:"知识组件库与技能包", owner:"吴俊", phase:"boundary", category:"知识", status:"done", depends_on:["T04"], deliverable:"index.html · KB_SEED / PACK_SEED / pane-know", evidence:"docs/evidence/T18.md",
+   acceptance:["规则组件与内核检查项一一对应", "失效案例风险随设计实时变化", "技能包可导出、可导入、可用于排序"]},
+  {id:"T19", title:"设计闭环、合规校核、DXF、交付包与审计链", owner:"项楚浚", phase:"boundary", category:"闭环", status:"done", depends_on:["T05","T10"], deliverable:"index.html · pane-loop / dxfText / zipStore / auditLog", evidence:"docs/evidence/T19.md",
+   acceptance:["八环状态链与当前设计一致", "合规校核只引用本系统规则库", "DXF 结构完整（R12 ASCII、AC1009 头、图层表、实体段、EOF）", "交付包 ZIP 经系统解压库校验通过"]},
+  {id:"T20", title:"回归测试扩展与浏览器实测", owner:"凌斯波", phase:"integration", category:"集成", status:"done", depends_on:["T13","T14","T15","T16","T17","T18","T19"], deliverable:"docs/tests/test_app.js + 实测记录", evidence:"docs/evidence/T20.md",
+   acceptance:["回归基线逐项一致", "新增模块测试全部通过", "八个页签逐页实测无报错"]},
+  {id:"T21", title:"更新文档、门禁与交接并发布 V4.0", owner:"项楚浚", phase:"integration", category:"收尾", status:"done", depends_on:["T20"], deliverable:"docs/ 协作文档（李瑞哲）+ 在线地址", evidence:"docs/evidence/T21.md",
+   acceptance:["项目说明与规格同步到 V4.0", "任务清单与证据齐全", "在线发布状态为 finished"]}
+];
+const TASK_STATES = [["pending","待办"],["in_progress","进行中"],["review","评审"],["done","完成"]];
+const TASK_NEXT = {pending:"in_progress", in_progress:"review", review:"done"};
+function findTask(id){ return (store.tasks||[]).find(t=>t.id===id); }
+function renderTeamStat(){
+  const el = document.getElementById("teamStat");
+  if(!el) return;
+  const t = store.tasks||[], g = store.gates||[];
+  el.textContent = `任务 ${t.filter(x=>x.status==="done").length}/${t.length} · 门禁 ${g.filter(x=>x.items.every(i=>i.ok)).length}/${g.length} · 交接 ${(store.handoffs||[]).length+(ai.res?ai.res.log.length:0)} · 审批 ${(store.approvals||[]).length} · 日志 ${(store.audit||[]).length}`;
+}
+function renderDual(){
+  const box = document.getElementById("dualMap");
+  if(!box) return;
+  const human = TEAM.map(m=>`<div class="dualItem"><b>${m.name}<em>${m.role.split(" · ")[0]}</em></b><span>调度 ${m.agents.length ? m.agents.join("、") : "不直接调度"}</span></div>`).join("");
+  const agents = AGENTS.map(a=>`<div class="dualItem"><b>${a.id} ${a.name}</b><span>入：${a.in}</span></div>`).join("");
+  const t = store.tasks||[], g = store.gates||[];
+  box.innerHTML = `<div class="dual"><div class="dualCol"><h4>人：需求 · 契约 · 门禁</h4>${human}</div>` +
+    `<div class="dualArrow">⇄</div>` +
+    `<div class="dualCol"><h4>交接文件：任务 · 证据 · 审批</h4>` +
+      `<div class="dualItem"><b>交接记录</b><span>人工 ${(store.handoffs||[]).length} 条 · 智能体 ${ai.res ? ai.res.log.length : 0} 条</span></div>` +
+      `<div class="dualItem"><b>任务清单</b><span>${t.filter(x=>x.status==="done").length} / ${t.length} 完成</span></div>` +
+      `<div class="dualItem"><b>门禁判定</b><span>${g.filter(x=>x.items.every(i=>i.ok)).length} / ${g.length} 通过</span></div>` +
+      `<div class="dualItem"><b>审批与日志</b><span>审批 ${(store.approvals||[]).length} 条 · 决策日志 ${(store.audit||[]).length} 条</span></div></div>` +
+    `<div class="dualArrow">⇄</div>` +
+    `<div class="dualCol"><h4>智能体：计算 · 判断 · 解释</h4>${agents}</div></div>` +
+    `<div class="note" style="margin-top:10px">人把需求、契约与门禁写成文件；智能体在流水线里只通过交接文件传递结构化数据；推荐方案要经人确认才写回设计，全程进决策日志。</div>`;
+}
+function renderRoles(){
+  const r = document.getElementById("roleBox");
+  if(r) r.innerHTML = TEAM.map(m=>`<div class="role"><b>${m.name}</b>　<span style="color:var(--muted2);font-size:11px">${m.role}</span>` +
+    `<div class="kv">负责：<u>${m.scope}</u></div><div class="kv">可写：<u>${m.write}</u></div><div class="kv">交付：<u>${m.deliver}</u></div>` +
+    `<div class="kv">不碰：<u>${m.no}</u></div><div class="kv">调度智能体：<u>${m.agents.length ? m.agents.join("、") : "不直接调度"}</u></div></div>`).join("");
+  const a = document.getElementById("agentRoleBox");
+  if(a) a.innerHTML = AGENTS.map(g=>`<div class="role"><b>${g.id} ${g.name}</b><div class="kv">入：<u>${g.in}</u></div><div class="kv">出：<u>${g.out}</u></div>` +
+    `<div class="kv">不做：<u>${AGENT_NO[g.id] || "—"}</u></div></div>`).join("");
+}
+function renderGates(){
+  const box = document.getElementById("gateBox");
+  if(!box) return;
+  box.innerHTML = `<div class="gates">` + (store.gates||[]).map(g=>{
+    const done = g.items.filter(i=>i.ok).length, pass = done===g.items.length;
+    return `<div class="gate"><h4>${g.name}<span class="badge" data-lv="${pass ? "pass" : "warn"}">${pass ? "通过" : "待判定"}</span><em>${done}/${g.items.length}</em></h4>` +
+      `<div style="font-size:11px;color:var(--muted2);margin-bottom:6px">${g.desc}</div>` +
+      g.items.map((it,i)=>`<label><input type="checkbox" data-gate="${g.id}" data-gi="${i}" ${it.ok ? "checked" : ""}><span>${escapeHtml(it.t)}</span></label>`).join("") +
+      `<div class="foot2">判定人：${escapeHtml(g.by || "待确认")}　判定时间：${escapeHtml(g.ts || "待确认")}<br>${pass ? "本门禁已通过" : "未全部勾选前不得进入下一步"}</div></div>`;
+  }).join("") + `</div>`;
+  box.querySelectorAll("input[data-gate]").forEach(el=>el.addEventListener("change", ()=>{
+    const g = (store.gates||[]).find(x=>x.id===el.dataset.gate);
+    if(!g) return;
+    const it = g.items[Number(el.dataset.gi)];
+    it.ok = el.checked;
+    g.ts = new Date().toISOString().slice(0,10);
+    saveStore();
+    auditLog(g.by && g.by!=="待确认" ? g.by : "用户", it.ok ? "门禁项确认" : "门禁项取消", g.id, it.t);
+    renderGates(); renderTeamStat();
+  }));
+}
+function exportGates(){
+  const L = ["# 门禁判定", ""];
+  (store.gates||[]).forEach(g=>{
+    L.push(`## ${g.name}`, "", `判定人：${g.by || "待确认"}　判定时间：${g.ts || "待确认"}　结论：${g.items.every(i=>i.ok) ? "通过" : "待判定"}`, "");
+    g.items.forEach(i=>L.push(`- [${i.ok ? "x" : " "}] ${i.t}`));
+    L.push("");
+  });
+  download(L.join("\r\n"), "门禁判定.md", "text/markdown;charset=utf-8");
+  auditLog("用户", "导出门禁判定", "门禁判定.md", `${(store.gates||[]).length} 道门禁`);
+}
+function taskCard(t){
+  const nx = TASK_NEXT[t.status];
+  return `<div class="tcard" data-task="${escapeHtml(t.id)}" data-blk="${t.status==="blocked" ? 1 : 0}"><b>${escapeHtml(t.id)} · ${escapeHtml(t.title)}</b>` +
+    `<span>${escapeHtml(t.owner || "未指派")} · ${escapeHtml(t.category || "")}${(t.depends_on && t.depends_on.length) ? " · 依赖 "+escapeHtml(t.depends_on.join("、")) : ""}</span>` +
+    (t.status!=="done" ? `<div class="acts">${nx ? `<button data-tadv="${escapeHtml(t.id)}">→ ${TASK_STATES.find(x=>x[0]===nx)[1]}</button>` : ""}<button data-tblk="${escapeHtml(t.id)}">卡住</button></div>`
+      : `<span>证据：${escapeHtml(t.evidence || "—")}</span>`) + `</div>`;
+}
+function renderKanban(){
+  const box = document.getElementById("kanbanBox");
+  if(!box) return;
+  const tasks = store.tasks||[];
+  const blocked = tasks.filter(t=>t.status==="blocked");
+  box.innerHTML = `<div class="kanban">` + TASK_STATES.map(([k,n])=>{
+    const list = tasks.filter(t=>t.status===k);
+    return `<div class="kcol"><h4>${n}<b>${list.length}</b></h4>` + (list.length ? list.map(taskCard).join("") : `<div class="empty" style="padding:8px 0">无</div>`) + `</div>`;
+  }).join("") + `</div>` +
+    (blocked.length ? `<div class="note" style="margin-top:9px;border-color:#e8c7c0;background:#fdf6f4"><b>卡住 ${blocked.length} 条</b>　` +
+      blocked.map(t=>`${escapeHtml(t.id)} ${escapeHtml(t.title)}（${escapeHtml(t.blocked_by || "未写原因")}）`).join("；") + `</div>` : "");
+  box.querySelectorAll("[data-task]").forEach(el=>el.addEventListener("click", e=>{
+    if(e.target.closest && e.target.closest("button")) return;
+    showTask(el.dataset.task);
+  }));
+  box.querySelectorAll("[data-tadv]").forEach(b=>b.addEventListener("click", e=>{ e.stopPropagation(); advanceTask(b.dataset.tadv); }));
+  box.querySelectorAll("[data-tblk]").forEach(b=>b.addEventListener("click", e=>{ e.stopPropagation(); blockTask(b.dataset.tblk); }));
+}
+function showTask(id){
+  const t = findTask(id), box = document.getElementById("taskDetail");
+  if(!t || !box) return;
+  const st = TASK_STATES.find(x=>x[0]===t.status);
+  const lv = t.status==="done" ? "pass" : (t.status==="blocked" ? "bad" : (t.status==="review" ? "warn" : "idle"));
+  box.innerHTML = `<div class="note dark" style="margin-top:10px"><b>${escapeHtml(t.id)} · ${escapeHtml(t.title)}</b>　${escapeHtml(t.owner || "")}　<span class="badge" data-lv="${lv}">${st ? st[1] : "卡住"}</span><br>` +
+    `交付物：${escapeHtml(t.deliverable || "—")}<br>证据：${escapeHtml(t.evidence || "—")}` +
+    (t.acceptance && t.acceptance.length ? `<br>验收步骤：<br>` + t.acceptance.map(a=>`· ${escapeHtml(a)}`).join("<br>") : "") +
+    (t.status==="blocked" ? `<br>卡住原因：${escapeHtml(t.blocked_by || "")}` : "") + `</div>`;
+}
+function advanceTask(id){
+  const t = findTask(id);
+  if(!t) return;
+  const nx = TASK_NEXT[t.status];
+  if(!nx){ toast("这条任务已经完成"); return; }
+  if(nx==="in_progress"){
+    const miss = (t.depends_on||[]).filter(d=>{ const x = findTask(d); return !x || x.status!=="done"; });
+    if(miss.length){ toast(`依赖未完成：${miss.join("、")}`); return; }
+  }
+  if(nx==="review" && !t.evidence){ toast("进入评审前先写证据位置"); return; }
+  const from = t.status;
+  t.status = nx; t.blocked_by = "";
+  saveStore();
+  auditLog(t.owner || "用户", "任务状态变更", t.id, `${from} → ${nx}｜${t.title}`);
+  renderTeam();
+  toast(`${t.id} → ${TASK_STATES.find(x=>x[0]===nx)[1]}`);
+}
+function blockTask(id){
+  const t = findTask(id);
+  if(!t) return;
+  openForm(`卡住 ${t.id}`, [{k:"why", label:"卡在哪", type:"textarea", ph:"写清卡在哪、需要谁解决"}], get=>{
+    const why = get("why");
+    if(!why){ toast("先写原因"); return false; }
+    t.status = "blocked"; t.blocked_by = why;
+    saveStore();
+    auditLog(t.owner || "用户", "任务卡住", t.id, why);
+    renderTeam();
+    return true;
+  });
+}
+function addTask(){
+  const ids = (store.tasks||[]).map(t=>parseInt(String(t.id).replace(/\D/g,""),10)).filter(n=>isFinite(n));
+  const next = "T" + String((ids.length ? Math.max.apply(null, ids) : 0)+1).padStart(2,"0");
+  openForm("新增任务", [
+    {k:"title", label:"标题", ph:"动词开头，一句话说清做什么"},
+    {k:"owner", label:"负责人", type:"select", v:"项楚浚", opts:TEAM.map(m=>[m.name, m.name])},
+    {k:"phase", label:"阶段", type:"select", v:"core", opts:[["setup","起步"],["vertical-slice","垂直切片"],["core","核心"],["boundary","边界"],["integration","集成"]]},
+    {k:"category", label:"分类", v:"核心"},
+    {k:"deliverable", label:"交付物", ph:"落在哪个文件或目录"},
+    {k:"evidence", label:"证据位置", v:`docs/evidence/${next}.md`},
+    {k:"acceptance", label:"验收步骤", type:"textarea", ph:"每行一条"}
+  ], get=>{
+    const title = get("title");
+    if(!title){ toast("先写标题"); return false; }
+    const t = {id:next, title, owner:get("owner"), phase:get("phase"), category:get("category") || "未分类", status:"pending", depends_on:[],
+      deliverable:get("deliverable"), evidence:get("evidence"),
+      acceptance:get("acceptance").split(/\n+/).map(s=>s.trim()).filter(Boolean)};
+    store.tasks.push(t);
+    saveStore();
+    auditLog(t.owner || "用户", "新增任务", t.id, t.title);
+    renderTeam();
+    toast(`已新增 ${t.id}`);
+    return true;
+  });
+}
+function exportTasks(){
+  const data = {project:"榫卯智构 TengMu Studio", updated:new Date().toISOString().slice(0,10), schema_version:2,
+    states:["pending","in_progress","review","done","blocked"],
+    state_rule:"pending → in_progress → review → done；卡住则置 blocked 并写 blocked_by；不许跳级，done 必须有 evidence",
+    tasks:store.tasks||[]};
+  download(JSON.stringify(data, null, 2), "tasks.json", "application/json;charset=utf-8");
+  auditLog("用户", "导出任务清单", "tasks.json", `${(store.tasks||[]).length} 条`);
+}
+function importTasks(file){
+  const rd = new FileReader();
+  rd.onload = ()=>{
+    try{
+      const d = JSON.parse(rd.result);
+      const list = Array.isArray(d) ? d : (d.tasks || []);
+      if(!Array.isArray(list) || !list.length) throw new Error("没有任务");
+      store.tasks = list.map(t=>({id:String(t.id), title:t.title || "", owner:t.owner || "", phase:t.phase || "", category:t.category || "",
+        status:t.status || "pending", depends_on:t.depends_on || [], blocked_by:t.blocked_by || "",
+        deliverable:t.deliverable || "", evidence:t.evidence || "", acceptance:t.acceptance || []}));
+      saveStore();
+      auditLog("用户", "导入任务清单", file.name, `${store.tasks.length} 条任务`);
+      renderTeam(); toast(`已导入 ${store.tasks.length} 条任务`);
+    }catch(e){ toast("任务文件解析失败："+e.message); }
+  };
+  rd.readAsText(file);
+}
+function summarizePayload(p){
+  if(!p || typeof p!=="object") return String(p);
+  return Object.keys(p).slice(0,4).map(k=>{
+    const v = p[k];
+    const s = (v && typeof v==="object") ? (Array.isArray(v) ? `${v.length} 项` : JSON.stringify(v)) : String(v);
+    return `${k}：${s.length>46 ? s.slice(0,46)+"…" : s}`;
+  }).join("　");
+}
+function renderTimeline(){
+  const box = document.getElementById("timelineBox");
+  if(!box) return;
+  const manual = (store.handoffs||[]).map(h=>({t:Date.parse(h.ts)||0, show:new Date(h.ts).toLocaleString("zh-CN",{hour12:false}), from:h.from, to:h.to, task:h.task || "", text:h.text, auto:false}));
+  const auto = ai.res ? ai.res.log.map((l,i)=>({t:Date.now()+i, show:new Date().toLocaleDateString("zh-CN")+" "+l.ts, from:l.from, to:l.to, task:"", text:summarizePayload(l.payload), auto:true})) : [];
+  const all = manual.concat(auto).sort((a,b)=>b.t-a.t);
+  if(!all.length){ box.innerHTML = `<div class="empty">还没有交接记录。运行一次协同设计，或点「新增交接」记录人工交接。</div>`; return; }
+  box.innerHTML = `<div class="tl">` + all.slice(0,40).map(h=>
+    `<div class="tlItem ${h.auto ? "auto" : ""}"><div class="th">${escapeHtml(h.from)} → ${escapeHtml(h.to)}<span>${h.auto ? "智能体" : "人工"}${h.task ? " · "+escapeHtml(h.task) : ""} · ${escapeHtml(h.show)}</span></div>` +
+    `<div class="tb">${escapeHtml(h.text)}</div></div>`).join("") + `</div>`;
+}
+function addHandoff(){
+  openForm("新增交接", [
+    {k:"from", label:"发令人", type:"select", v:"项楚浚", opts:TEAM.map(m=>[m.name, m.name]).concat([["用户","用户"]])},
+    {k:"to", label:"执行方", type:"select", v:"A1", opts:AGENTS.map(a=>[a.id, a.id+" "+a.name]).concat(TEAM.map(m=>[m.name, m.name]))},
+    {k:"task", label:"任务号", ph:"如 T13"},
+    {k:"text", label:"交接内容", type:"textarea", ph:"写清交付了什么、依据是什么、下一步要做什么"}
+  ], get=>{
+    const text = get("text");
+    if(!text){ toast("先写交接内容"); return false; }
+    const rec = {id:uid(), ts:new Date().toISOString(), from:get("from"), to:get("to"), task:get("task"), text};
+    store.handoffs.unshift(rec);
+    store.handoffs = store.handoffs.slice(0,80);
+    saveStore();
+    auditLog(rec.from || "用户", "新增交接", `${rec.from} → ${rec.to}`, (rec.task ? rec.task+"｜" : "")+text);
+    renderTeam();
+    toast("已记录交接");
+    return true;
+  });
+}
+function exportHandoffs(){
+  const data = {app:"TengMuStudio", version:APP_VERSION, kind:"handoff-log", created:new Date().toISOString(),
+    manual:store.handoffs || [], agents: ai.res ? ai.res.log : []};
+  download(JSON.stringify(data, null, 2), "交接记录.json", "application/json;charset=utf-8");
+  auditLog("用户", "导出交接记录", "交接记录.json", `人工 ${data.manual.length} 条 · 智能体 ${data.agents.length} 条`);
+}
+function renderApprove(){
+  const box = document.getElementById("approveBox");
+  if(!box) return;
+  const stat = document.getElementById("apprStat");
+  const best = ai.ranked[0];
+  const cur = best ? (store.approvals||[]).find(a=>a.key===solKey(best)) : null;
+  if(stat) stat.textContent = best ? (cur ? (cur.decision==="approved" ? "已批准" : "已退回") : "待审批") : "无待审方案";
+  const list = (store.approvals||[]).slice(0,8);
+  box.innerHTML = (best ? `<div class="note" style="margin-bottom:9px">当前推荐：<b>${escapeHtml(solLine(best))}</b><br>` +
+    (cur ? `${escapeHtml(cur.who)} 于 ${new Date(cur.ts).toLocaleString("zh-CN",{hour12:false})} ${cur.decision==="approved" ? "同意" : "退回"}。意见：${escapeHtml(cur.note || "（无）")}`
+      : "尚未审批。点「应用到当前设计」时会弹出工程师确认。") + `</div>`
+    : `<div class="note" style="margin-bottom:9px">运行协同设计后，推荐方案在这里显示审批状态。</div>`) +
+    (list.length ? `<div class="list">` + list.map(a=>
+      `<div class="li"><div class="grow"><b>${escapeHtml(a.who)} · ${a.decision==="approved" ? "同意" : "退回"}</b><span>${escapeHtml(a.sol)}</span>` +
+      `<span>${new Date(a.ts).toLocaleString("zh-CN",{hour12:false})}${a.note ? " · "+escapeHtml(a.note) : ""}</span></div></div>`).join("") + `</div>`
+      : `<div class="empty">还没有审批记录</div>`);
+}
+function renderAudit(){
+  const box = document.getElementById("auditBox");
+  if(!box) return;
+  const list = (store.audit||[]).slice(-40).reverse();
+  const v = auditVerify();
+  box.innerHTML = `<div class="note" style="margin-bottom:9px">共 ${(store.audit||[]).length} 条 · 链校验：<b style="color:${v.ok ? "#3f5c4b" : "#a4392b"}">${v.ok ? "通过" : "未通过"}</b>` +
+    (v.ok ? `（每条记录的哈希 = FNV-1a(前一条哈希 + 本条内容)，改动任一条都会断链）` : `（第 #${v.badAt} 条与后续不匹配）`) + `</div>` +
+    (list.length ? `<div class="tblWrap" style="max-height:300px;overflow-y:auto"><table class="auditTab"><thead><tr><th>#</th><th>时间</th><th>操作人</th><th>动作</th><th>对象</th><th>说明</th><th>哈希</th></tr></thead><tbody>` +
+      list.map(e=>`<tr><td>${e.seq}</td><td>${escapeHtml(new Date(e.ts).toLocaleString("zh-CN",{hour12:false}))}</td><td>${escapeHtml(e.actor)}</td><td>${escapeHtml(e.action)}</td><td>${escapeHtml(e.target)}</td>` +
+        `<td style="color:var(--muted)">${escapeHtml(e.detail.length>70 ? e.detail.slice(0,70)+"…" : e.detail)}</td><td style="font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10px">${e.hash}</td></tr>`).join("") +
+      `</tbody></table></div>` : `<div class="empty">还没有决策记录。运行协同设计、应用方案、判定门禁或导出文件都会留痕。</div>`);
+}
+function exportAudit(){
+  download(JSON.stringify({app:"TengMuStudio", version:APP_VERSION, kind:"audit-log", verify:auditVerify(), entries:store.audit || []}, null, 2),
+    "决策日志.json", "application/json;charset=utf-8");
+  auditLog("用户", "导出决策日志", "决策日志.json", `${(store.audit||[]).length} 条`);
+}
+function exportAuditCsv(){
+  const rows = [["序号","时间","操作人","动作","对象","说明","前一条哈希","本条哈希"]];
+  (store.audit||[]).forEach(e=>rows.push([e.seq, e.ts, e.actor, e.action, e.target, e.detail, e.prev, e.hash]));
+  download("\uFEFF"+rows.map(r=>r.map(x=>`"${String(x).replace(/"/g,'""')}"`).join(",")).join("\r\n"), "决策日志.csv", "text/csv;charset=utf-8");
+  auditLog("用户", "导出决策日志", "决策日志.csv", `${rows.length-1} 条`);
+}
+function verifyAudit(){
+  const v = auditVerify();
+  renderAudit();
+  toast(v.ok ? `链校验通过，共 ${v.n} 条` : `链校验未通过：第 #${v.badAt} 条`);
+}
+function renderTeam(){
+  renderTeamStat(); renderDual(); renderRoles(); renderGates(); renderKanban(); renderTimeline(); renderApprove(); renderAudit();
+}
+
+/* @@V4-INSERT@@ */
+
+/* ============================================================
    12. Tab / 事件 / 初始化
    ============================================================ */
+const TAB_ORDER = ["design","draft","craft","ai","team","know","loop","archive"];
 function switchTab(t){
+  if(TAB_ORDER.indexOf(t) < 0) t = "design";
   state.tab=t;
   document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on", b.dataset.tab===t));
-  ["design","draft","craft","archive","ai"].forEach(k=>{
-    document.getElementById("pane-"+k).hidden = (k!==t);
+  TAB_ORDER.forEach(k=>{
+    const el = document.getElementById("pane-"+k);
+    if(el) el.hidden = (k!==t);
   });
   if(t==="design") render3D();
   if(t==="draft") renderDraft();
   if(t==="ai"){ aiFillForm(); renderAgentFlow(ai.res?AGENTS.length:0);
     if(ai.front.length){ renderAhp(); renderAgentResult(); }
+    renderKano(); renderCsp(); renderMcdm(); renderAlgoCompare();
     drawPareto(); renderParetoTable(); renderAnalysis(); }
+  if(t==="team") renderTeam();
+  if(t==="know") renderKnow();
+  if(t==="loop") renderLoop();
   if(t==="archive"){
     renderRecipes(); renderVersions(); renderComments();
     const sb=document.getElementById("selftestBox");
     if(sb && !sb.dataset.done) runSelfTest(true);
   }
-  window.scrollTo({top:0,behavior:"instant"});
+  if(window.scrollTo) window.scrollTo({top:0,behavior:"instant"});
 }
 function wireTop(){
   document.querySelectorAll("#nav button").forEach(b=>b.addEventListener("click",()=>switchTab(b.dataset.tab)));
@@ -3394,9 +5679,38 @@ function wireTop(){
     const x=e.clientX-r.left, y=e.clientY-r.top;
     let best=null, bd=1e9;
     ai.hit.forEach(h=>{ const d=Math.hypot(h.x-x,h.y-y); if(d<bd){ bd=d; best=h; } });
-    if(best && bd<=14) applySolution(best.s);
+    if(best && bd<=14) requestApply(best.s);
   });
-  window.addEventListener("resize", ()=>{ if(state.tab==="ai"){ drawPareto(); drawConv(); } });
+  window.addEventListener("resize", ()=>{ if(state.tab==="ai"){ drawPareto(); drawConv(); drawAlgoChart(); } });
+
+  /* ---- V4.0：协同 / 知识 / 闭环 / 算法对比 / 审批与表单弹窗 ---- */
+  const on = (id, ev, fn)=>{ const el=document.getElementById(id); if(el) el.addEventListener(ev, fn); };
+  on("btnAlgoCompare", "click", runAlgoCompare);
+  on("btnAlgoExport", "click", exportAlgoCsv);
+  on("btnGateExport", "click", exportGates);
+  on("btnTaskAdd", "click", addTask);
+  on("btnTaskImport", "click", ()=>{ const el=document.getElementById("filePickTasks"); if(el) el.click(); });
+  on("btnTaskExport", "click", exportTasks);
+  on("btnHandoffAdd", "click", addHandoff);
+  on("btnHandoffExport", "click", exportHandoffs);
+  on("btnAuditVerify", "click", verifyAudit);
+  on("btnAuditExport", "click", exportAudit);
+  on("btnAuditCsv", "click", exportAuditCsv);
+  on("btnKbAdd", "click", addKbComponent);
+  on("btnKbExport", "click", exportKbLib);
+  on("btnKbImport", "click", ()=>{ const el=document.getElementById("filePickKb"); if(el) el.click(); });
+  on("btnLoopRun", "click", runLoopCheck);
+  on("btnLoopReport", "click", exportDfm);
+  on("btnPackZip", "click", exportZip);
+  on("btnTraceExport", "click", exportTrace);
+  on("filePickTasks", "change", e=>{ const f=e.target.files[0]; if(f) importTasks(f); e.target.value=""; });
+  on("filePickKb", "change", e=>{ const f=e.target.files[0]; if(f) importKb(f); e.target.value=""; });
+  on("apprOk", "click", ()=>confirmApply(true));
+  on("apprCancel", "click", ()=>confirmApply(false));
+  on("formOk", "click", submitForm);
+  on("formCancel", "click", closeForm);
+  on("approveModal", "click", e=>{ if(e.target && e.target.id==="approveModal") confirmApply(false); });
+  on("formModal", "click", e=>{ if(e.target && e.target.id==="formModal") closeForm(); });
 
   /* ---- V3.1：撤销重做 / 打印 / 批量导出 / 分析 / 费率 ---- */
   document.getElementById("btnUndo").addEventListener("click", undo);
@@ -3453,10 +5767,15 @@ function wireTop(){
     if(mod && e.key.toLowerCase()==="z" && !textTyping){ e.preventDefault(); e.shiftKey?redo():undo(); return; }
     if(mod && e.key.toLowerCase()==="y" && !textTyping){ e.preventDefault(); redo(); return; }
     if(mod && e.key==="Enter"){ e.preventDefault(); switchTab("ai"); runAgentPipeline(); return; }
-    if(e.key==="Escape"){ const hp=document.getElementById("helpPop"); if(hp) hp.hidden=true; return; }
+    if(e.key==="Escape"){
+      const am=document.getElementById("approveModal"), fm=document.getElementById("formModal");
+      if(am && !am.hidden){ confirmApply(false); return; }
+      if(fm && !fm.hidden){ closeForm(); return; }
+      const hp=document.getElementById("helpPop"); if(hp) hp.hidden=true; return;
+    }
     if(typing(e)) return;
-    if(e.key>="1" && e.key<="5"){
-      switchTab(["design","draft","craft","archive","ai"][Number(e.key)-1]); return;
+    if(e.key>="1" && e.key<="8"){
+      switchTab(TAB_ORDER[Number(e.key)-1]); return;
     }
     if(e.key.toLowerCase()==="r"){ document.getElementById("btnReset").click(); return; }
     if(e.key==="?" || e.key.toLowerCase()==="h"){
