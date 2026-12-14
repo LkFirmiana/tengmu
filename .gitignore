@@ -32,3 +32,6 @@ Thumbs.db
 *.bak
 *.tmp
 ~$*
+
+# 例外：assets/samples/ 下的系统导出样例作为素材入库
+!assets/samples/**

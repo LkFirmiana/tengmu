@@ -7,6 +7,7 @@
 | 系统名称 | 榫卯智构 TengMu Studio V4.0 |
 | 在线地址 | https://lcnsi6iclcuo.doubao.link/app/app_17kyzx9edb4 |
 | 应用 ID | `app_17kyzx9edb4` |
+| 代码仓库 | https://github.com/LkFirmiana/tengmu |
 | 发布方式 | 单文件 HTML 发布，产物即 `index.html` |
 | 发布状态 | 2026-12-14 覆盖发布完成，release `7719140094620667119` 状态 `finished`，无错误日志 |
 

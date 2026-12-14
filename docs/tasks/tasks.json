@@ -382,6 +382,23 @@
       ],
       "evidence": "docs/evidence/T21.md",
       "status": "done"
+    },
+    {
+      "id": "T22",
+      "title": "整理仓库结构并建立 GitHub 远端",
+      "phase": "integration",
+      "owner": "项楚浚",
+      "depends_on": ["T21"],
+      "blocked_by": "",
+      "category": "收尾",
+      "deliverable": "README.md、package.json、.editorconfig、assets/ + GitHub 仓库 LkFirmiana/tengmu",
+      "acceptance": [
+        "仓库首页、源码、配置、开发文档、素材五类资料齐全，路径在项目说明里可查",
+        "GitHub 上新建独立仓库 tengmu，不使用已有项目",
+        "本地 main 已推送到远端，远端提交历史与本地一致"
+      ],
+      "evidence": "docs/evidence/T22.md",
+      "status": "in_progress"
     }
   ]
 }
