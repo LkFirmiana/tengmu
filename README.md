@@ -7,7 +7,6 @@
 | 项 | 值 |
 |---|---|
 | 在线地址 | https://lcnsi6iclcuo.doubao.link/app/app_17kyzx9edb4 |
-| 基础版 V2.0（吴俊） | https://tcn3t216dw4t.doubao.link/app/app_17kwqhfdr12 |
 | 代码仓库 | https://github.com/LkFirmiana/tengmu |
 | 团队 | 4 名成员 + 5 个智能体，分工见 `项目说明.md` 第五节 |
 
