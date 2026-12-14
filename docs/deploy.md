@@ -33,6 +33,7 @@ lark-cli apps +deploy --file-path ./index.html --app-id app_17kyzx9edb4
 ```
 
 - 改动 `index.html` 后重新执行上面的命令即可覆盖同一应用，地址不变。
+- 代码同步：改动提交到本地 `main` 后用 `git push` 推到 https://github.com/LkFirmiana/tengmu 。
 - 发布是异步的，用 `lark-cli apps +release-get --app-id app_17kyzx9edb4 --release-id <release_id>` 轮询到 `status=finished` 才算上线。
 - 可见范围已设为 `anyone_readable`，一般不需要再改。确需调整时（会放大访问范围，先确认档位）：
 

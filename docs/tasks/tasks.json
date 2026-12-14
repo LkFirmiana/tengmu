@@ -398,7 +398,7 @@
         "本地 main 已推送到远端，远端提交历史与本地一致"
       ],
       "evidence": "docs/evidence/T22.md",
-      "status": "in_progress"
+      "status": "done"
     }
   ]
 }
