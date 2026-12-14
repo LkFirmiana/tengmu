@@ -399,6 +399,24 @@
       ],
       "evidence": "docs/evidence/T22.md",
       "status": "done"
+    },
+    {
+      "id": "T23",
+      "title": "搭建参数化设计基础版 V2.0",
+      "phase": "setup",
+      "owner": "吴俊",
+      "depends_on": [],
+      "blocked_by": "",
+      "category": "起步",
+      "deliverable": "基础版 V2.0 在线地址（设计工坊、图样、工艺、档案四页签）",
+      "acceptance": [
+        "四种节点、七种材种、参数面板与三维视图可用，改参数后指标同步刷新",
+        "三视图与配合详图可导出 SVG 与 PNG",
+        "备料清单、下料排样、成本构成与工序卡可导出 CSV",
+        "模板库、配方库、版本快照与项目导出可用"
+      ],
+      "evidence": "docs/evidence/T23.md",
+      "status": "done"
     }
   ]
 }

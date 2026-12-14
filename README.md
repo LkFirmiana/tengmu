@@ -7,6 +7,7 @@
 | 项 | 值 |
 |---|---|
 | 在线地址 | https://lcnsi6iclcuo.doubao.link/app/app_17kyzx9edb4 |
+| 基础版 V2.0（吴俊） | https://tcn3t216dw4t.doubao.link/app/app_17kwqhfdr12 |
 | 代码仓库 | https://github.com/LkFirmiana/tengmu |
 | 团队 | 4 名成员 + 5 个智能体，分工见 `项目说明.md` 第五节 |
 
@@ -48,8 +49,8 @@ docs/                   开发文档
 ├─ design/design.md     技术方案与接口契约
 ├─ design/rules.md      设计规则库（参数、公式、检查项、V4.0 规则）
 ├─ design/adr/          架构决策记录 ADR-001 ~ ADR-004
-├─ tasks/tasks.json     任务清单（T01–T22）
-├─ evidence/            验收证据（T01–T22）
+├─ tasks/tasks.json     任务清单（T01–T23）
+├─ evidence/            验收证据（T01–T23）
 ├─ handoffs/            会话交接记录
 ├─ review/              集成评审
 ├─ gates.md             门禁清单与判定
@@ -80,6 +81,7 @@ node docs/tests/test_app.js     # 或 npm test
 | V4.0 | 2026-12-14 | 模糊 Kano、CSP、SFLA / 混合协同、三法决策、双协同工作台、知识组件库、闭环交付 |
 | V3.1 | 2026-12-14 | 推荐方案分析、撤销重做、快捷键、打印、费率配置 |
 | V3.0 | 2026-12-14 | 首版：参数化设计、内核、NSGA-II、AHP、五智能体流水线、在线发布 |
+| V2.0 | 2026-12-13 | 参数化设计基础版：设计工坊、图样、工艺、档案四页签（吴俊） |
 
 ## 已知边界
 
