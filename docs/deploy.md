@@ -10,7 +10,7 @@
 | 发布方式 | 单文件 HTML 发布，产物即 `index.html` |
 | 发布状态 | 2026-12-14 发布完成，release 状态 `finished`，无错误日志 |
 
-> 可见范围：新建应用默认「仅创建者可见」。提交作业前需要把范围放开到「任何人可查看」，否则任课教师打不开。放开方式见第四节。
+> 可见范围：已放开为「任何人可查看」（`link_share_entity = anyone_readable`），任课教师凭链接即可打开，无需登录。
 
 ## 二、本地运行
 
@@ -33,14 +33,14 @@ lark-cli apps +deploy --file-path ./index.html --app-id app_17kyzx9edb4
 
 - 改动 `index.html` 后重新执行上面的命令即可覆盖同一应用，地址不变。
 - 发布是异步的，用 `lark-cli apps +release-get --app-id app_17kyzx9edb4 --release-id <release_id>` 轮询到 `status=finished` 才算上线。
-- 放开可见范围（需要组员确认后执行）：
+- 可见范围已设为 `anyone_readable`，一般不需要再改。确需调整时（会放大访问范围，先确认档位）：
 
 ```powershell
 lark-cli drive permission.public patch --token <meta_token> --type apps `
   --data '{"link_share_entity":"anyone_readable"}' --as user --yes
 ```
 
-`meta_token` 用 `lark-cli apps +get --app-id app_17kyzx9edb4` 取。
+`meta_token` 用 `lark-cli apps +get --app-id app_17kyzx9edb4` 取，当前应用的可见范围用 `lark-cli drive +permission-get-setting --token <meta_token> --type apps` 查询。
 
 ## 五、运行环境
 
