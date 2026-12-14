@@ -225,6 +225,163 @@
       ],
       "evidence": "docs/evidence/T12.md",
       "status": "done"
+    },
+    {
+      "id": "T13",
+      "title": "A1 需求解析升级：模糊 Kano 分类与需求映射",
+      "phase": "core",
+      "owner": "项楚浚",
+      "depends_on": ["T11"],
+      "blocked_by": "",
+      "category": "核心",
+      "deliverable": "index.html · kanoItems / fuzzyKano / renderKano",
+      "acceptance": [
+        "默认需求下承载力达标、截面上限、成本上限判为基本型（硬约束）",
+        "成本尽量低判为期望型（AHP 权重），正面不见榫头判为兴奋型（候选空间剪枝）",
+        "分类结果写入 A1→A2 交接负载",
+        "同输入同结果"
+      ],
+      "evidence": "docs/evidence/T13.md",
+      "status": "done"
+    },
+    {
+      "id": "T14",
+      "title": "CSP 约束建模、弧相容传播与搜索空间收紧",
+      "phase": "core",
+      "owner": "项楚浚",
+      "depends_on": ["T06"],
+      "blocked_by": "",
+      "category": "核心",
+      "deliverable": "index.html · cspModel / cspPropagate / tightSpace",
+      "acceptance": [
+        "硬约束传播后区间仍可行或提前判定不可行",
+        "严格模式收紧比例边界",
+        "关闭开关时回归基线不变"
+      ],
+      "evidence": "docs/evidence/T14.md",
+      "status": "done"
+    },
+    {
+      "id": "T15",
+      "title": "SFLA、混合协同优化与算法对比",
+      "phase": "core",
+      "owner": "项楚浚",
+      "depends_on": ["T06"],
+      "blocked_by": "",
+      "category": "核心",
+      "deliverable": "index.html · sfla / hybrid / compareAlgorithms",
+      "acceptance": [
+        "同种子同预算下三种算法均可复现",
+        "超体积用联合归一化，三组可比",
+        "默认算法仍为 NSGA-II，基线不变"
+      ],
+      "evidence": "docs/evidence/T15.md",
+      "status": "done"
+    },
+    {
+      "id": "T16",
+      "title": "多准则决策对比：熵权法、TOPSIS 与秩相关",
+      "phase": "core",
+      "owner": "吴俊",
+      "depends_on": ["T11"],
+      "blocked_by": "",
+      "category": "核心",
+      "deliverable": "index.html · entropyWeights / topsis / mcdmCompare",
+      "acceptance": [
+        "三种方法都能给出排序",
+        "秩相关系数落在 [-1,1]",
+        "AHP 默认权重与回归基线一致"
+      ],
+      "evidence": "docs/evidence/T16.md",
+      "status": "done"
+    },
+    {
+      "id": "T17",
+      "title": "多人 + 多智能体协同工作台",
+      "phase": "boundary",
+      "owner": "吴俊",
+      "depends_on": ["T08", "T11"],
+      "blocked_by": "",
+      "category": "协同",
+      "deliverable": "index.html · pane-team",
+      "acceptance": [
+        "角色与职责边界可查",
+        "三道门禁可勾选并记录判定人",
+        "任务看板可推进、卡住、导入导出",
+        "应用方案前必须经工程师确认",
+        "决策日志链可校验"
+      ],
+      "evidence": "docs/evidence/T17.md",
+      "status": "done"
+    },
+    {
+      "id": "T18",
+      "title": "知识组件库与技能包",
+      "phase": "boundary",
+      "owner": "吴俊",
+      "depends_on": ["T04"],
+      "blocked_by": "",
+      "category": "知识",
+      "deliverable": "index.html · KB_SEED / PACK_SEED / pane-know",
+      "acceptance": [
+        "规则组件与内核检查项一一对应",
+        "失效案例风险随设计实时变化",
+        "技能包可导出、可导入、可用于排序"
+      ],
+      "evidence": "docs/evidence/T18.md",
+      "status": "done"
+    },
+    {
+      "id": "T19",
+      "title": "设计闭环、合规校核、DXF、交付包与审计链",
+      "phase": "boundary",
+      "owner": "项楚浚",
+      "depends_on": ["T05", "T10"],
+      "blocked_by": "",
+      "category": "闭环",
+      "deliverable": "index.html · pane-loop / dxfText / zipStore / auditLog",
+      "acceptance": [
+        "八环状态链与当前设计一致",
+        "合规校核只引用本系统规则库",
+        "DXF 结构完整（R12 ASCII、AC1009 头、图层表、实体段、EOF）",
+        "交付包 ZIP 经系统解压库校验通过"
+      ],
+      "evidence": "docs/evidence/T19.md",
+      "status": "done"
+    },
+    {
+      "id": "T20",
+      "title": "回归测试扩展与浏览器实测",
+      "phase": "integration",
+      "owner": "凌斯波",
+      "depends_on": ["T13", "T14", "T15", "T16", "T17", "T18", "T19"],
+      "blocked_by": "",
+      "category": "集成",
+      "deliverable": "docs/tests/test_app.js + 实测记录",
+      "acceptance": [
+        "回归基线逐项一致",
+        "新增模块测试全部通过",
+        "八个页签逐页实测无报错"
+      ],
+      "evidence": "docs/evidence/T20.md",
+      "status": "done"
+    },
+    {
+      "id": "T21",
+      "title": "更新文档、门禁与交接并发布 V4.0",
+      "phase": "integration",
+      "owner": "项楚浚",
+      "depends_on": ["T20"],
+      "blocked_by": "",
+      "category": "收尾",
+      "deliverable": "docs/ 协作文档（李瑞哲）+ 在线地址",
+      "acceptance": [
+        "项目说明与规格同步到 V4.0",
+        "任务清单与证据齐全",
+        "在线发布状态为 finished"
+      ],
+      "evidence": "docs/evidence/T21.md",
+      "status": "done"
     }
   ]
 }

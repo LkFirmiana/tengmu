@@ -4,11 +4,11 @@
 
 | 项 | 值 |
 |---|---|
-| 系统名称 | 榫卯智构 TengMu Studio V3.1 |
+| 系统名称 | 榫卯智构 TengMu Studio V4.0 |
 | 在线地址 | https://lcnsi6iclcuo.doubao.link/app/app_17kyzx9edb4 |
 | 应用 ID | `app_17kyzx9edb4` |
 | 发布方式 | 单文件 HTML 发布，产物即 `index.html` |
-| 发布状态 | 2026-12-14 覆盖发布完成，release `7719121977210473477` 状态 `finished`，无错误日志 |
+| 发布状态 | 2026-12-14 覆盖发布完成，release `7719140094620667119` 状态 `finished`，无错误日志 |
 
 > 可见范围：已放开为「任何人可查看」（`link_share_entity = anyone_readable`），任课教师凭链接即可打开，无需登录。
 
@@ -54,4 +54,5 @@ lark-cli drive permission.public patch --token <meta_token> --type apps `
 
 - 承载力为手册公式估算，不替代有限元分析。
 - 节点类型只覆盖直榫、透榫、燕尾榫、格肩榫四种，材种七种。
-- 没有账号体系，模板、配方、快照、评论只存在本机浏览器里，换机器不带过去。
+- 没有账号体系，模板、配方、快照、评论、协同看板、知识组件只存在本机浏览器里，换机器不带过去（可用页面上的导出 / 导入按钮交换）。
+- DXF 导出只做过结构校验，未在 CAD 软件中实测。
