@@ -33,7 +33,7 @@ lark-cli apps +deploy --file-path ./index.html --app-id app_17kyzx9edb4
 
 - 改动 `index.html` 后重新执行上面的命令即可覆盖同一应用，地址不变。
 - 发布是异步的，用 `lark-cli apps +release-get --app-id app_17kyzx9edb4 --release-id <release_id>` 轮询到 `status=finished` 才算上线。
-- 放开可见范围（需要本人确认后执行）：
+- 放开可见范围（需要组员确认后执行）：
 
 ```powershell
 lark-cli drive permission.public patch --token <meta_token> --type apps `
