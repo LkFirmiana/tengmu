@@ -125,4 +125,50 @@ T('reproducible', ()=>{
   const sb = b.front.map(s=>s.obj.join(',')).join('|');
   return sa===sb ? 'same' : 'DIFFERENT';
 });
+const CFG = {text:'在 140×140 截面内做一个承重 1.2 kN 的横枨节点，希望成本尽量低，正面不见榫头。',
+             joint:'auto', mat:'auto', F:1200, req:2.0, Wmax:140, Hmax:140, costMax:200,
+             pop:30, gens:20, seed:20261214,
+             base:{HB:460,DB:70,LA:130,W:90,H:90,Tw:46,Th:40,L:76,p:0,c:1.5,r:6,alpha:10}};
+T('hypervolume', ()=>{
+  const res = sandbox.runAgents(CFG);
+  const t0=Date.now();
+  const hv = sandbox.hypervolume(res.front, 8000);
+  return {ms:Date.now()-t0, front:res.front.length, hv:+hv.hv.toFixed(3), ratio:+(hv.ratio*100).toFixed(1)};
+});
+T('sensitivity', ()=>{
+  const res = sandbox.runAgents(CFG);
+  const rows = sandbox.sensitivityOf(res.best);
+  return rows.map(r=>({k:r.k, base:r.base, capDown:+r.down.cap.toFixed(2), capUp:+r.up.cap.toFixed(2),
+                      capSpan:+r.capSpan.toFixed(3), costSpan:+r.costSpan.toFixed(1), sfMin:+r.sfMin.toFixed(2)}));
+});
+T('compareCurrent', ()=>{
+  const res = sandbox.runAgents(CFG);
+  return sandbox.compareCurrent(res.best).map(r=>({n:r.n, cur:+r.a.toFixed(2), best:+r.b.toFixed(2), pct:+r.pct.toFixed(1), better:r.better}));
+});
+T('robust', ()=>{
+  const rows = [0,1,2,3,4].map(i=>{
+    const sd=(CFG.seed + i*104729)>>>0;
+    const r=sandbox.runAgents(Object.assign({}, CFG, {seed:sd}));
+    const w=sandbox.ahpWeights(r.goal.a12, r.goal.a13, r.goal.a23).w;
+    const b=sandbox.scoreSolutions(r.front, w)[0]||null;
+    return b? {seed:sd, front:r.front.length, key:b.ev.joint+'/'+b.ev.mat, W:b.P.W, H:b.P.H,
+               cap:+b.ev.cap.toFixed(2), cost:+b.ev.cost.toFixed(1), score:+b.score.toFixed(3)} : {seed:sd, front:0, key:null};
+  });
+  return rows;
+});
+T('history', ()=>{
+  return vm.runInContext(`(function(){
+    const keep = JSON.stringify(state.params);
+    const s0 = JSON.stringify(snapState());
+    state.params.W = 120; state.params.Tw = 50;
+    histCommit();
+    const pushed = HIST.past.length;
+    undo();
+    const restored = JSON.stringify(snapState())===s0;
+    redo();
+    const redoW = state.params.W;
+    state.params = JSON.parse(keep);
+    return {pushed, restored, redoW};
+  })()`, sandbox);
+});
 console.log(JSON.stringify(out, null, 2));
