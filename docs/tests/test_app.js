@@ -3,6 +3,7 @@ const vm = require('vm');
 
 const path = require('path');
 const html = fs.readFileSync(path.join(__dirname, '..', '..', 'index.html'), 'utf8');
+const repoTasks = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'tasks', 'tasks.json'), 'utf8')).tasks;
 const m = html.match(/<script>\n"use strict";([\s\S]*?)<\/script>/);
 if(!m){ console.error('script not found'); process.exit(1); }
 const src = '"use strict";' + m[1];
@@ -58,6 +59,7 @@ const sandbox = {
   console, Math, Date, JSON, Number, String, Array, Object, Infinity, isFinite, parseFloat, parseInt,
   setTimeout, clearTimeout, Blob: function(){ this.parts=[]; },
   TextEncoder: typeof TextEncoder !== 'undefined' ? TextEncoder : undefined,
+  atob, btoa,
   URL: { createObjectURL: ()=>'blob:x', revokeObjectURL(){} },
   FileReader: function(){},
   prompt: ()=>null, alert: ()=>{},
@@ -391,6 +393,117 @@ T('v4_store', ()=>run(`
     nav:document.querySelectorAll('#nav button').length};
 `));
 
+/* 同一批候选在界面、交接、审批与实际设计中的口径应一致。 */
+T('decision_sync', ()=>run(`
+  const cfg=Object.assign({},CFGD,{text:'',F:3000,Wmax:100,Hmax:120,costMax:140,pop:24,gens:10,seed:41});
+  return ['ahp','topsis','entropy'].map(method=>{
+    ai.cfg=Object.assign({},cfg,{method});
+    const result=runAgents(ai.cfg);
+    const expected=rankSolutions(result.front,result.ahp.w,method)[0];
+    const initial=expected && result.best.ev===expected.ev && result.best.score===expected.score;
+    ai.front=result.front; ai.res=result; ai.method=method;
+    ai.ahp={a12:5,a13:5,a23:1}; rerank();
+    const first=ai.ranked[0],trace=traceData(),handoff=JSON.parse(handoffText());
+    const a5=handoff.log[handoff.log.length-1].payload;
+    const w=method==='entropy'?entropyWeights(ai.front):ahpWeights(5,5,1).w;
+    const consistent=ai.res.best.ev===first.ev && a5.方案===solLine(first)
+      && a5.得分===fmt(first.score,3) && trace.decision.recommended===a5.方案
+      && trace.decision.weights.every((v,i)=>v===Number(fmt(w[i],4)))
+      && a5.权重.every((v,i)=>v===fmt(w[i],3));
+    return {method,initial,consistent};
+  });
+`));
+T('form_sync', ()=>run(`
+  const values={aiF:3000,aiW:100,aiH:120,aiCost:140,aiPop:24,aiGen:10,aiSeed:41};
+  Object.keys(values).forEach(id=>document.getElementById(id).value=values[id]);
+  switchTab('team'); switchTab('ai'); switchTab('ai');
+  const f=aiReadForm();
+  return [f.F,f.Wmax,f.Hmax,f.costMax,f.pop,f.gens,f.seed];
+`));
+T('approval_sync', ()=>run(`
+  const s=ai.ranked[0];
+  const status=()=>complianceChecks().find(x=>x.name==='推荐方案审批').lv;
+  const delivered=()=>loopStages().find(x=>x.id==='dlv').lv;
+  requestApply(s); confirmApply(false);
+  const rejected=status()!=='pass';
+  requestApply(s); confirmApply(true);
+  const applied=state.F===3000 && state.req===s.ev.req && Math.abs(G.SF-s.ev.sf)<1e-8
+    && Math.abs(G.cost-s.ev.cost)<1e-8 && status()==='pass';
+  recordDelivery('test.svg','test');
+  const generated=delivered()==='pass';
+  state.params.HB++; G=compute();
+  const invalidated=status()!=='pass' && delivered()!=='pass' && traceData().deliveries.length===0;
+  state.params.HB--; G=compute();
+  const restored=status()==='pass';
+  const rate=store.rate; store.rate={labor:200}; G=compute();
+  const repriced=status()!=='pass' && delivered()!=='pass' && loopStages().find(x=>x.id==='cost').lv==='bad';
+  store.rate=rate; G=compute();
+  return {rejected,applied,generated,invalidated,restored,repriced};
+`));
+T('task_board', ()=>{
+  const tasks = run('return store.tasks');
+  const same = tasks.length===repoTasks.length && repoTasks.every((t,i)=>
+    Object.keys(t).every(k=>JSON.stringify(tasks[i][k])===JSON.stringify(t[k])));
+  return run(`
+    const oldBoard = store.tasks, oldAudit = store.audit.slice(), oldSeq = store.auditSeq;
+    const saved = localStorage.getItem(STORE_KEY);
+    const item = {id:"T98",title:"本地任务",status:"pending",depends_on:[],acceptance:[]};
+    const changed = {...item,title:"同号更新"}, extra = {...item,id:"T99",title:"新增任务"};
+    const draft = JSON.stringify([changed, extra]);
+    const rejects = (rows)=>{
+      try{ mergeTaskList([],parseTaskList(JSON.stringify(rows)),true); return false; }
+      catch(e){ return true; }
+    };
+    try{
+      const invalid = [
+        [item,{...changed,id:"t98"}],[{...item,status:"archived"}],[{...item,status:"done"}],
+        [{...item,status:"blocked"}],[{...item,acceptance:"无效"}],[{...item,depends_on:["T99"]}],
+        [{...item,depends_on:["T99"]},{...extra,depends_on:["T98"]}]
+      ].every(rejects);
+      const imported = mergeTaskList([],parseTaskList(JSON.stringify({tasks:oldBoard})),true);
+      store.tasks = [item];
+      previewTaskImport(draft,"tasks.json");
+      closeForm();
+      const cancelled = store.tasks.length===1 && store.tasks[0]===item && localStorage.getItem(STORE_KEY)===saved;
+      previewTaskImport(draft,"tasks.json");
+      formSubmit(()=> "keep"); closeForm();
+      const kept = store.tasks.length===2 && store.tasks[0].title===item.title && store.tasks[1].id===extra.id;
+      previewTaskImport(JSON.stringify([changed]),"tasks.json");
+      formSubmit(()=> "replace"); closeForm();
+      const replaced = store.tasks[0].title===changed.title && store.tasks[1].id===extra.id;
+      store.tasks[1].status = "blocked"; store.tasks[1].blocked_by = "测试";
+      advanceTask(extra.id);
+      const resumed = store.tasks[1].status==="pending" && !store.tasks[1].blocked_by;
+      return {same:${same}, invalid, cancelled, kept, replaced, resumed, roundtrip:imported.length===oldBoard.length};
+    }finally{
+      closeForm(); store.tasks = oldBoard; store.audit = oldAudit; store.auditSeq = oldSeq;
+      if(saved===null) localStorage.removeItem(STORE_KEY); else localStorage.setItem(STORE_KEY,saved);
+      storedRevision=saved;
+    }
+  `);
+});
+
+T('shared_design', ()=>run(`
+  const prior=localStorage.getItem(STORE_KEY), previous=snapState(),last=store.last;
+  try{
+    location.hash="#p="+btoa(JSON.stringify({j:"through",m:"elm",P:P0,F:6350,r:2}));
+    const opened=applyHash() && state.readonly && state.F===6350;
+    persistNow();saveStore();
+    const protectedOriginal=localStorage.getItem(STORE_KEY)===prior && store.last===last;
+    location.hash="#p="+btoa(JSON.stringify({j:"unknown",m:"pine",P:P0}));
+    const invalidRejected=!applyHash() && state.F===6350 && state.joint==="through";
+    state.readonly=false;
+    const other=JSON.stringify({...store,last:previous,mark:"newer"});
+    localStorage.setItem(STORE_KEY,other);
+    persistNow();
+    const newerProtected=localStorage.getItem(STORE_KEY)===other;
+    return {opened,protectedOriginal,invalidRejected,newerProtected};
+  }finally{
+    state.readonly=false;Object.assign(state,previous);location.hash="";store.last=last;
+    if(prior===null)localStorage.removeItem(STORE_KEY);else localStorage.setItem(STORE_KEY,prior);
+    storedRevision=prior;
+  }
+`));
 console.log(JSON.stringify(out, null, 2));
 
 /* ---------- 判定：回归基线 + V4.0 不变量 ---------- */
@@ -441,10 +554,15 @@ expect('文本导出', out.v4_texts.reportHasKano && out.v4_texts.handoffValid &
 expect('三算法全链路', ['nsga2','sfla','hybrid'].every(a=>out.v4_algo_run[a] && out.v4_algo_run[a].front>0 && out.v4_algo_run[a].same && out.v4_algo_run[a].feasible), out.v4_algo_run);
 expect('严格收紧后仍可解', out.v4_tight_run.front>0 && out.v4_tight_run.feasible && out.v4_tight_run.same, out.v4_tight_run);
 expect('人在回路退回不改动设计', out.v4_approval.added===1 && out.v4_approval.decision==='returned' && out.v4_approval.chain && out.v4_approval.designBefore===out.v4_approval.designAfter, out.v4_approval);
-expect('协同数据播种', out.v4_store.gates.length===3 && out.v4_store.tasks===21 && out.v4_store.packs===3 && out.v4_store.team===4 && out.v4_store.agents===5 && out.v4_store.version==='4.0', out.v4_store);
+expect('协同数据播种', out.v4_store.gates.length===3 && out.v4_store.tasks===repoTasks.length && out.v4_store.packs===3 && out.v4_store.team===4 && out.v4_store.agents===5 && out.v4_store.version==='4.1', out.v4_store);
+expect('看板与仓库一致、导入有效、可取消和恢复', out.task_board.same && Object.values(out.task_board).every(Boolean), out.task_board);
+expect('只读分享与跨窗口写入保护', out.shared_design?.opened && Object.values(out.shared_design).every(Boolean), out.shared_design);
 expect('新增界面渲染冒烟', Object.keys(out.v4_render_smoke).length>=20 && Object.keys(out.v4_render_smoke).every(k=>out.v4_render_smoke[k].ok && out.v4_render_smoke[k].len>0), out.v4_render_smoke);
 expect('交付包内容', out.v4_delivery_zip.files.length>=10 && out.v4_delivery_zip.bytes>20000 && out.v4_delivery_zip.files.includes('交付清单.json'), out.v4_delivery_zip);
 
+expect('三法决策与交接、溯源保持一致', Array.isArray(out.decision_sync) && out.decision_sync.length===3 && out.decision_sync.every(r=>r.initial && r.consistent),out.decision_sync);
+expect('切换页签及重复进入保留手填约束', JSON.stringify(out.form_sync)==='[3000,100,120,140,24,10,41]',out.form_sync);
+expect('审批、荷载、预算与交付记录按当前设计核验', typeof out.approval_sync==='object' && Object.values(out.approval_sync).every(Boolean),out.approval_sync);
 if(fails.length){
   console.error('\nFAILED CHECKS ('+fails.length+'):\n' + fails.map(f=>' - '+f).join('\n'));
   process.exitCode = 1;
