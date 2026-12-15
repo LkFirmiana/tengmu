@@ -1009,6 +1009,40 @@ body.focused{overflow:hidden}
 }
 }
 
+.boardSwitch{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px;margin:3px 0 14px}
+.boardSwitch .seg button{min-height:34px;padding-inline:15px}
+.boardSwitch small,.workSource,.workNote{font-size:12px;line-height:1.6;color:#555}
+.memberPick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:16px}
+.memberPick button{display:flex;gap:6px;align-items:center;justify-content:space-between;background:white;color:var(--ink);border:1px solid var(--line);padding:11px 14px;min-height:48px;font-size:14px;border-radius:8px;overflow-wrap:anywhere;text-align:left}
+.memberPick button:hover{border-color:#555}
+.memberPick button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+.memberPick span{white-space:nowrap;font-size:13px;font-variant-numeric:tabular-nums}
+.workHead{display:flex;gap:4px 12px;align-items:baseline;flex-wrap:wrap;margin-bottom:9px;font-size:14px}
+.workHead span{font-size:13px;color:#505050}
+.workItems{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px;align-items:start}
+.workItems details{border-top:1px solid #e6e6e6;min-width:0;overflow-wrap:anywhere}
+.workItems summary{display:grid;align-items:center;grid-template-columns:49px minmax(0,1fr) 14px;gap:6px;list-style:none;min-height:44px;padding:9px 4px;font-size:13px;line-height:1.55;cursor:pointer}
+.workItems summary::-webkit-details-marker{display:none}
+.workItems summary::after{content:"+";font-size:16px;text-align:center;color:#555}
+.workItems details[open] summary::after{content:"−"}
+.workItems details[open],.workItems summary:hover{background:#f7f7f7}
+.workItems summary span{font-weight:600;font-variant-numeric:tabular-nums;color:#535353;font-size:12px}
+.workSource{padding:0 10px 12px 59px}
+.workNote{margin:12px 0 0}
+#kanbanBox .kanban.onlyDone{grid-template-columns:minmax(0,1fr)}
+.onlyDone .kcol{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(265px,100%),1fr));gap:8px}
+.onlyDone h4{grid-column:1/-1}
+.onlyDone .tcard{margin:0}
+.tcard{overflow-wrap:anywhere}
+.tcard .taskEvidence{display:block;margin-top:3px}
+.tcard .workList{margin:6px 0 0;padding:0;list-style:none}
+.tcard .workList li{padding:5px 0;border-top:1px solid var(--line2);font-size:12px}
+@media(max-width:760px){
+ .workItems{grid-template-columns:minmax(0,1fr)}
+ .memberPick{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .memberPick button{padding:9px 10px}
+ .boardSwitch .seg button{min-height:40px}
+}
 @media print{
   .top,.robar,.rail,.foot,.toast,.vbar,.gh .right,.btn,.iconbtn,.note,.helppop{display:none!important}
   body{background:#fff!important;color:#000}
@@ -1374,8 +1408,21 @@ body.focused{overflow:hidden}
               <button class="btn sm" id="btnTaskExport">导出 tasks.json</button>
             </div>
           </div>
-          <div id="kanbanBox"></div>
-          <div id="taskDetail"></div>
+          <div class="boardSwitch">
+            <div class="seg" role="group" aria-label="看板视图">
+              <button id="byMember" aria-pressed="true" class="on" aria-controls="memberWork">成员分工</button>
+              <button id="byState" aria-pressed="false" aria-controls="taskProgress">任务进度</button>
+            </div>
+            <small id="boardCount"></small>
+          </div>
+          <div id="memberWork">
+            <div id="memberPick" class="memberPick" role="group" aria-label="选择成员"></div>
+            <div id="memberRows" aria-live="polite"></div>
+          </div>
+          <div id="taskProgress" hidden>
+            <div id="kanbanBox"></div>
+            <div id="taskDetail"></div>
+          </div>
         </div>
         <div class="card">
           <div class="gh">交接时间线
@@ -1653,6 +1700,7 @@ function loadStore(){
     store.tasks = initialTaskBoard(store.tasks);
     store.taskSeedVersion = 2;
   }
+  store.tasks = restoreWorkItems(store.tasks);
   if(!store.packs) store.packs = JSON.parse(JSON.stringify(PACK_SEED));
   saveStore();
 }
@@ -5832,9 +5880,9 @@ function renderTrace(){
    21. 多人 + 多智能体协同工作台（V4.0）
    ============================================================ */
 const TEAM = [
-  {name:"项楚浚", role:"集成负责人 · 内核与智能设计", scope:"多目标优化、权重决策、五智能体协同", write:"index.html 内核与智能设计模块", deliver:"内核与智能设计模块、部署说明", no:"不跳过门禁直接合并", agents:["A2","A5"]},
-  {name:"吴俊", role:"参数化设计主体", scope:"节点建模、三视图与详图、工艺与备料、档案与导出", write:"index.html 主体模块", deliver:"设计工坊、图样、工艺、档案", no:"不改内核口径", agents:["A3","A4"]},
-  {name:"凌斯波", role:"规格、契约与测试", scope:"需求规格、接口契约与设计规则、自动化测试与浏览器实测", write:"docs/specs、docs/design、docs/tests", deliver:"规格、契约、测试脚本", no:"不改已冻结的契约", agents:["A1"]},
+  {name:"项楚浚", role:"内核与智能设计 · 集成负责人", scope:"接口契约、设计规则、优化决策、五智能体协同、知识库与闭环交付", write:"内核、智能设计及集成模块，docs/design", deliver:"内核重构、智能设计、系统集成与发布", no:"不跳过门禁直接合并", agents:["A2","A5"]},
+  {name:"吴俊", role:"参数化设计 · V2.0 基础版", scope:"参数化建模与校核、图样、工艺核算、档案管理及导出", write:"V2.0 设计工坊、图样、工艺和档案", deliver:"四个基础模块，详见 T23、T25、T26、T27", no:"不改后续智能决策内核", agents:["A3","A4"]},
+  {name:"凌斯波", role:"需求规格与测试", scope:"需求规格、自动化测试与浏览器实测", write:"docs/specs、docs/tests", deliver:"需求规格、测试脚本与回归验证", no:"不改已冻结的契约", agents:["A1"]},
   {name:"李瑞哲", role:"文档与答辩", scope:"项目说明、协作文档、答辩演示文稿", write:"项目说明.md、docs/ 协作文档、演示文稿", deliver:"文档与演示稿", no:"不改代码", agents:[]}
 ];
 const AGENT_NO = {
@@ -5890,11 +5938,11 @@ const TASKS_SEED = [
   {"id":"T20","title":"回归测试扩展与浏览器实测","phase":"integration","owner":"凌斯波","depends_on":["T13","T14","T15","T16","T17","T18","T19"],"blocked_by":"","category":"集成","deliverable":"docs/tests/test_app.js + 实测记录","acceptance":["回归基线逐项一致","新增模块测试全部通过","八个页签逐页实测无报错"],"evidence":"docs/evidence/T20.md","status":"done"},
   {"id":"T21","title":"更新文档、门禁与交接并发布 V4.0","phase":"integration","owner":"项楚浚","depends_on":["T20"],"blocked_by":"","category":"收尾","deliverable":"项目说明.md、docs/ 协作文档 + 在线地址","acceptance":["项目说明与规格同步到 V4.0","任务清单与证据齐全","在线发布状态为 finished"],"evidence":"docs/evidence/T21.md","status":"done"},
   {"id":"T22","title":"整理仓库结构并建立 GitHub 远端","phase":"integration","owner":"项楚浚","depends_on":["T21"],"blocked_by":"","category":"收尾","deliverable":"README.md、package.json、.editorconfig、assets/ + GitHub 仓库 LkFirmiana/tengmu","acceptance":["仓库首页、源码、配置、开发文档、素材五类资料齐全，路径在项目说明里可查","GitHub 上新建独立仓库 tengmu，不使用已有项目","本地 main 已推送到远端，远端提交历史与本地一致"],"evidence":"docs/evidence/T22.md","status":"done"},
-  {"id":"T23","title":"搭建基础版 V2.0 设计工坊：参数化建模与三维视图","phase":"setup","owner":"吴俊","depends_on":[],"blocked_by":"","category":"起步","deliverable":"基础版 V2.0 · 设计工坊页签（源码未入库，验收记录见 docs/evidence/T23.md）","acceptance":["四种节点、七种材种、参数面板与三维视图可用，改参数后指标同步刷新","8 项实时指标、11 项可制造性检查、6 个模板与算式说明可查看"],"evidence":"docs/evidence/T23.md","status":"done"},
+  {"id":"T23","title":"搭建基础版 V2.0 设计工坊：参数化建模与三维视图","phase":"setup","owner":"吴俊","depends_on":[],"blocked_by":"","category":"起步","deliverable":"基础版 V2.0 · 设计工坊页签（源码未入库，验收记录见 docs/evidence/T23.md）","work_items":["搭建四种榫卯节点的参数面板","接入七种木材的材种选择","绘制三维模型，支持切换视角、分解和标注","联动显示八项实时指标及计算公式","实现十一项可制造性检查"],"acceptance":["四种节点、七种材种、参数面板与三维视图可用，改参数后指标同步刷新","8 项实时指标、11 项可制造性检查、6 个模板与算式说明可查看"],"evidence":"docs/evidence/T23.md","status":"done"},
   {"id":"T24","title":"按实际贡献调整分工","phase":"integration","owner":"项楚浚","depends_on":["T23"],"blocked_by":"","category":"收尾","deliverable":"项目说明.md 第五节、docs/tasks/tasks.json、docs/evidence/T03 / T04 / T07 / T09 / T16 / T17 / T18、docs/design/adr/ADR-001-单文件架构.md","acceptance":["吴俊的分工只保留基础版 V2.0，并按其产品的设计工坊、图样、工艺、档案四个页签逐项列出","不在吴俊产品范围内的 V3.0 / V4.0 任务改记到实际完成人名下，证据文件的执行人同步","GitHub 上不新增协作者或贡献者，提交历史不改写"],"evidence":"docs/evidence/T24.md","status":"done"},
-  {"id":"T25","title":"搭建基础版 V2.0 图样页：三视图、剖面与配合详图","phase":"setup","owner":"吴俊","depends_on":["T23"],"blocked_by":"","category":"起步","deliverable":"基础版 V2.0 · 图样页签","acceptance":["主视图、A–A 剖面、左视图与配合详图随参数刷新","图样可导出 SVG 与 PNG"],"evidence":"docs/evidence/T25.md","status":"done"},
-  {"id":"T26","title":"搭建基础版 V2.0 工艺页：备料、排样、成本与工序卡","phase":"setup","owner":"吴俊","depends_on":["T23"],"blocked_by":"","category":"起步","deliverable":"基础版 V2.0 · 工艺页签","acceptance":["备料清单、下料排样、成本构成与 9 道工序卡随参数刷新","备料与工序可导出 CSV"],"evidence":"docs/evidence/T26.md","status":"done"},
-  {"id":"T27","title":"搭建基础版 V2.0 档案页：模板、配方、快照与导出","phase":"setup","owner":"吴俊","depends_on":["T23"],"blocked_by":"","category":"起步","deliverable":"基础版 V2.0 · 档案页签","acceptance":["模板库、配方库、版本快照与锚定参数的评论可用","项目可导出 PNG / SVG / 参数 JSON / 项目 JSON / OBJ / STL / 备料 CSV / 工序 CSV"],"evidence":"docs/evidence/T27.md","status":"done"},
+  {"id":"T25","title":"搭建基础版 V2.0 图样页：三视图、剖面与配合详图","phase":"setup","owner":"吴俊","depends_on":["T23"],"blocked_by":"","category":"起步","deliverable":"基础版 V2.0 · 图样页签","work_items":["绘制主视图和左视图","绘制 A–A 剖面图","绘制榫头与卯眼的配合详图","支持 SVG 和 PNG 图样导出"],"acceptance":["主视图、A–A 剖面、左视图与配合详图随参数刷新","图样可导出 SVG 与 PNG"],"evidence":"docs/evidence/T25.md","status":"done"},
+  {"id":"T26","title":"搭建基础版 V2.0 工艺页：备料、排样、成本与工序卡","phase":"setup","owner":"吴俊","depends_on":["T23"],"blocked_by":"","category":"起步","deliverable":"基础版 V2.0 · 工艺页签","work_items":["生成备料清单并支持 CSV 导出","实现首次适应和最优适应两种下料排样","分项核算材料与加工成本","生成九道工序的工序卡并支持 CSV 导出"],"acceptance":["备料清单、下料排样、成本构成与 9 道工序卡随参数刷新","备料与工序可导出 CSV"],"evidence":"docs/evidence/T26.md","status":"done"},
+  {"id":"T27","title":"搭建基础版 V2.0 档案页：模板、配方、快照与导出","phase":"setup","owner":"吴俊","depends_on":["T23"],"blocked_by":"","category":"起步","deliverable":"基础版 V2.0 · 档案页签","work_items":["建立六套节点模板的模板库","建立参数配方库","保存设计版本快照","将评论关联到具体参数","支持参数与项目的 JSON 导出","支持 OBJ 和 STL 三维模型导出"],"acceptance":["模板库、配方库、版本快照与锚定参数的评论可用","项目可导出 PNG / SVG / 参数 JSON / 项目 JSON / OBJ / STL / 备料 CSV / 工序 CSV"],"evidence":"docs/evidence/T27.md","status":"done"},
   {"id":"T28","title":"做全仓库一致性整理","phase":"integration","owner":"项楚浚","depends_on":["T24","T27"],"blocked_by":"","category":"收尾","deliverable":"docs/ 下的原型说明、协作约定、ADR-001、门禁、评审、部署说明、早期交接记录与证据文件","acceptance":["文档里的版本、任务数、可见性、负责人表述与最终状态一致，无过期的私有库、旧版本或旧任务数","任务清单的负责人与证据文件的执行人逐项一致，文档引用的仓库内路径全部存在","仓库工作区无未跟踪或被忽略的过程文件"],"evidence":"docs/evidence/T28.md","status":"done"}
 ];
 /* 4.0 旧版内置任务的指纹，仅更新从未修改的默认记录。 */
@@ -5918,6 +5966,62 @@ function initialTaskBoard(saved){
   }
   return merged;
 }
+// 任务号用于追踪依赖与证据。按人统计时，明细替代整单，二者不累加。
+function restoreWorkItems(tasks){
+  const originals = new Map(TASKS_SEED.filter(t=>t.work_items).map(t=>[t.id,t]));
+  return tasks.map(t=>{
+    const src = originals.get(t.id);
+    if(!src || t.work_items || !["owner","title","evidence","deliverable"].every(k=>t[k]===src[k])) return t;
+    return {...t, work_items:src.work_items.slice()};
+  });
+}
+function workItems(t){
+  return t.work_items?.length ? t.work_items.map((title,i)=>({id:t.id+"."+(i+1),title,task:t}))
+    : [{id:t.id,title:t.title,task:t}];
+}
+function memberGroups(tasks){
+  const groups = new Map(TEAM.map(m=>[m.name,{name:m.name,role:m.role,rows:[]}]));
+  for(const task of tasks){
+    const name = task.owner || "未指派";
+    if(!groups.has(name)) groups.set(name,{name,role:"",rows:[]});
+    const rows = groups.get(name).rows;
+    for(const item of workItems(task)) rows.push(item);
+  }
+  return [...groups.values()];
+}
+let selectedMember = TEAM[0].name;
+function setBoardMode(byMember){
+  document.getElementById("memberWork").hidden=!byMember;
+  document.getElementById("taskProgress").hidden=byMember;
+  for(const [id,active] of [["byMember",byMember],["byState",!byMember]]){
+    const btn=document.getElementById(id);
+    btn.classList.toggle("on",active);
+    btn.setAttribute("aria-pressed",String(active));
+  }
+}
+function renderMemberWork(tasks){
+  const pick = document.getElementById("memberPick");
+  const groups = memberGroups(tasks);
+  const total = groups.reduce((n,g)=>n+g.rows.length,0);
+  document.getElementById("boardCount").textContent = `${total} 项工作 · ${tasks.length} 张任务单`;
+  pick.innerHTML = groups.map(g=>`<button type="button" aria-controls="memberRows"><b>${escapeHtml(g.name)}</b><span>${g.rows.length} 项</span></button>`).join("");
+  const buttons=pick.querySelectorAll("button");
+  function select(group){
+    selectedMember=group.name;
+    buttons.forEach((el,i)=>el.setAttribute("aria-pressed",String(groups[i]===group)));
+    const heading = `<div class="workHead"><b>${escapeHtml(group.name)}</b><span>${escapeHtml(group.role)}</span></div>`;
+    const items = group.rows.map(({id,title,task:t})=>{
+      const status=TASK_STATES.find(([k])=>k===t.status)?.[1] || "卡住";
+      const source=t.work_items?.length ? `${escapeHtml(t.id)} · ${escapeHtml(t.title)}<br>` : "";
+      return `<details data-work="${escapeHtml(id)}"><summary><span>${escapeHtml(id)}</span>${escapeHtml(title)}</summary>`+
+        `<div class="workSource">${source}${escapeHtml(group.name)} · ${status}<br>交付物　${escapeHtml(t.deliverable || "未填写")}<br>证据　${escapeHtml(t.evidence || "未填写")}</div></details>`;
+    }).join("");
+    document.getElementById("memberRows").innerHTML=heading+
+      (items ? `<div class="workItems">${items}</div><p class="workNote">展开可查看任务来源和验收证据。含明细的任务只计明细，项数不代表工时或贡献比例。</p>` : '<div class="empty">暂无分配的任务</div>');
+  }
+  buttons.forEach((el,i)=>el.addEventListener("click",()=>select(groups[i])));
+  select(groups.find(g=>g.name===selectedMember && g.rows.length) || groups.find(g=>g.rows.length) || groups[0]);
+}
 function findTask(id){ return (store.tasks||[]).find(t=>t.id===id); }
 function renderTeamStat(){
   const el = document.getElementById("teamStat");
@@ -5928,7 +6032,8 @@ function renderTeamStat(){
 function renderDual(){
   const box = document.getElementById("dualMap");
   if(!box) return;
-  const human = TEAM.map(m=>`<div class="dualItem"><b>${m.name}<em>${m.role.split(" · ")[0]}</em></b><span>调度 ${m.agents.length ? m.agents.join("、") : "不直接调度"}</span></div>`).join("");
+  const groups = memberGroups(store.tasks||[]);
+  const human = TEAM.map((m,i)=>`<div class="dualItem"><b>${m.name}<em>${m.role.split(" · ")[0]}</em></b><span>${groups[i].rows.length} 项工作 · ${m.agents.length ? "调度 "+m.agents.join("、") : "不直接调度"}</span></div>`).join("");
   const agents = AGENTS.map(a=>`<div class="dualItem"><b>${a.id} ${a.name}</b><span>入：${a.in}</span></div>`).join("");
   const t = store.tasks||[], g = store.gates||[];
   box.innerHTML = `<div class="dual"><div class="dualCol"><h4>人：需求 · 契约 · 门禁</h4>${human}</div>` +
@@ -5984,17 +6089,20 @@ function exportGates(){
 }
 function taskCard(t){
   const nx = TASK_NEXT[t.status];
+  const list = t.work_items?.length ? `<ul class="workList">${workItems(t).map(x=>`<li>${escapeHtml(x.id)}　${escapeHtml(x.title)}</li>`).join("")}</ul>` : "";
   return `<div class="tcard" data-task="${escapeHtml(t.id)}" data-blk="${t.status==="blocked" ? 1 : 0}"><b>${escapeHtml(t.id)} · ${escapeHtml(t.title)}</b>` +
     `<span>${escapeHtml(t.owner || "未指派")} · ${escapeHtml(t.category || "")}${(t.depends_on && t.depends_on.length) ? " · 依赖 "+escapeHtml(t.depends_on.join("、")) : ""}</span>` +
-    (t.status!=="done" ? `<div class="acts">${nx ? `<button data-tadv="${escapeHtml(t.id)}">→ ${TASK_STATES.find(x=>x[0]===nx)[1]}</button>` : ""}<button data-tblk="${escapeHtml(t.id)}">卡住</button></div>`
-      : `<span>证据：${escapeHtml(t.evidence || "—")}</span>`) + `</div>`;
+    list + (t.status!=="done" ? `<div class="acts">${nx ? `<button data-tadv="${escapeHtml(t.id)}">→ ${TASK_STATES.find(x=>x[0]===nx)[1]}</button>` : ""}<button data-tblk="${escapeHtml(t.id)}">卡住</button></div>`
+      : `<span class="taskEvidence">证据　${escapeHtml(t.evidence || "—")}</span>`) + `</div>`;
 }
 function renderKanban(){
   const box = document.getElementById("kanbanBox");
   if(!box) return;
   const tasks = store.tasks||[];
   const blocked = tasks.filter(t=>t.status==="blocked");
-  box.innerHTML = `<div class="kanban">` + TASK_STATES.map(([k,n])=>{
+  renderMemberWork(tasks);
+  const onlyDone=tasks.length>0 && tasks.every(t=>t.status==="done");
+  box.innerHTML = `<div class="kanban${onlyDone ? " onlyDone" : ""}">` + TASK_STATES.filter(([k])=>!onlyDone || k==="done").map(([k,n])=>{
     const list = tasks.filter(t=>t.status===k);
     return `<div class="kcol"><h4>${n}<b>${list.length}</b></h4>` + (list.length ? list.map(taskCard).join("") : `<div class="empty" style="padding:8px 0">无</div>`) + `</div>`;
   }).join("") + `</div>` +
@@ -6052,7 +6160,7 @@ function addTask(){
   const next = "T" + String((ids.length ? Math.max.apply(null, ids) : 0)+1).padStart(2,"0");
   openForm("新增任务", [
     {k:"title", label:"标题", ph:"动词开头，一句话说清做什么"},
-    {k:"owner", label:"负责人", type:"select", v:"项楚浚", opts:TEAM.map(m=>[m.name, m.name])},
+    {k:"owner", label:"负责人", type:"select", v:"", opts:[["","请选择负责人"],...TEAM.map(m=>[m.name,m.name])]},
     {k:"phase", label:"阶段", type:"select", v:"core", opts:[["setup","起步"],["vertical-slice","垂直切片"],["core","核心"],["boundary","边界"],["integration","集成"]]},
     {k:"category", label:"分类", v:"核心"},
     {k:"deliverable", label:"交付物", ph:"落在哪个文件或目录"},
@@ -6061,10 +6169,12 @@ function addTask(){
   ], get=>{
     const title = get("title");
     if(!title){ toast("先写标题"); return false; }
+    if(!TEAM.some(m=>m.name===get("owner"))){ toast("请选择负责人"); return false; }
     const t = {id:next, title, owner:get("owner"), phase:get("phase"), category:get("category") || "未分类", status:"pending", depends_on:[],
       deliverable:get("deliverable"), evidence:get("evidence"),
       acceptance:get("acceptance").split(/\n+/).map(s=>s.trim()).filter(Boolean)};
     store.tasks.push(t);
+    selectedMember=t.owner;
     saveStore();
     auditLog(t.owner || "用户", "新增任务", t.id, t.title);
     renderTeam();
@@ -6086,7 +6196,7 @@ function parseTaskList(text){
   if(!Array.isArray(rows) || !rows.length) throw new Error("没有任务");
   const seen = new Set();
   const statuses = new Set([...TASK_STATES.map(s=>s[0]), "blocked"]);
-  return rows.map((row,i)=>{
+  const parsed = rows.map((row,i)=>{
     const id = row && typeof row.id==="string" ? row.id.trim().toUpperCase() : "";
     if(!/^T(?:0[1-9]|[1-9]\d+)$/.test(id) || !Number.isSafeInteger(Number(id.slice(1)))) throw new Error(`第 ${i+1} 项的任务号无效`);
     if(seen.has(id)) throw new Error("任务号重复 "+id);
@@ -6106,8 +6216,15 @@ function parseTaskList(text){
       item[key] = values.map(v=>v.trim());
     }
     item.depends_on = item.depends_on.map(v=>v.toUpperCase());
+    if(row.work_items!=null){
+      const list=row.work_items;
+      if(!Array.isArray(list) || !list.length || !list.every(v=>typeof v==="string" && v.trim())) throw new Error(id+" 工作明细应为非空文字列表");
+      item.work_items=list.map(v=>v.trim());
+      if(new Set(item.work_items).size!==list.length) throw new Error(id+" 工作明细重复");
+    }
     return item;
   });
+  return restoreWorkItems(parsed);
 }
 function mergeTaskList(current,incoming,replace){
   const map = new Map(current.map(t=>[t.id,t]));
@@ -6585,6 +6702,8 @@ function wireTop(){
   on("btnAlgoCompare", "click", runAlgoCompare);
   on("btnAlgoExport", "click", exportAlgoCsv);
   on("btnGateExport", "click", exportGates);
+  on("byMember", "click", ()=>setBoardMode(true));
+  on("byState", "click", ()=>setBoardMode(false));
   on("btnTaskAdd", "click", addTask);
   on("btnTaskImport", "click", ()=>{ const el=document.getElementById("filePickTasks"); if(el) el.click(); });
   on("btnTaskExport", "click", exportTasks);

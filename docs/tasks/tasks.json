@@ -1,6 +1,6 @@
 {
   "project": "榫卯智构 TengMu Studio",
-  "updated": "2026-12-14",
+  "updated": "2026-12-15",
   "schema_version": 2,
   "states": ["pending", "in_progress", "review", "done", "blocked"],
   "state_rule": "pending → in_progress → review → done；卡住则置 blocked 并写 blocked_by；不许跳级，done 必须有 evidence",
@@ -13,6 +13,7 @@
     "blocked_by": "卡在哪、需要谁解决；为空表示未卡",
     "category": "任务分类，便于按类查看",
     "deliverable": "交付物落在哪个文件或目录",
+    "work_items": "可选的工作明细，按顺序编号为任务号.序号。明细沿用任务负责人和证据，统计时只算明细，不再加算整单",
     "acceptance": "验收步骤，每条可执行、可观察，含失败情形",
     "evidence": "证据位置，docs/evidence/<任务号>.md",
     "status": "状态，见 states 与 state_rule"
@@ -409,6 +410,13 @@
       "blocked_by": "",
       "category": "起步",
       "deliverable": "基础版 V2.0 · 设计工坊页签（源码未入库，验收记录见 docs/evidence/T23.md）",
+      "work_items": [
+        "搭建四种榫卯节点的参数面板",
+        "接入七种木材的材种选择",
+        "绘制三维模型，支持切换视角、分解和标注",
+        "联动显示八项实时指标及计算公式",
+        "实现十一项可制造性检查"
+      ],
       "acceptance": [
         "四种节点、七种材种、参数面板与三维视图可用，改参数后指标同步刷新",
         "8 项实时指标、11 项可制造性检查、6 个模板与算式说明可查看"
@@ -442,6 +450,12 @@
       "blocked_by": "",
       "category": "起步",
       "deliverable": "基础版 V2.0 · 图样页签",
+      "work_items": [
+        "绘制主视图和左视图",
+        "绘制 A–A 剖面图",
+        "绘制榫头与卯眼的配合详图",
+        "支持 SVG 和 PNG 图样导出"
+      ],
       "acceptance": [
         "主视图、A–A 剖面、左视图与配合详图随参数刷新",
         "图样可导出 SVG 与 PNG"
@@ -458,6 +472,12 @@
       "blocked_by": "",
       "category": "起步",
       "deliverable": "基础版 V2.0 · 工艺页签",
+      "work_items": [
+        "生成备料清单并支持 CSV 导出",
+        "实现首次适应和最优适应两种下料排样",
+        "分项核算材料与加工成本",
+        "生成九道工序的工序卡并支持 CSV 导出"
+      ],
       "acceptance": [
         "备料清单、下料排样、成本构成与 9 道工序卡随参数刷新",
         "备料与工序可导出 CSV"
@@ -474,6 +494,14 @@
       "blocked_by": "",
       "category": "起步",
       "deliverable": "基础版 V2.0 · 档案页签",
+      "work_items": [
+        "建立六套节点模板的模板库",
+        "建立参数配方库",
+        "保存设计版本快照",
+        "将评论关联到具体参数",
+        "支持参数与项目的 JSON 导出",
+        "支持 OBJ 和 STL 三维模型导出"
+      ],
       "acceptance": [
         "模板库、配方库、版本快照与锚定参数的评论可用",
         "项目可导出 PNG / SVG / 参数 JSON / 项目 JSON / OBJ / STL / 备料 CSV / 工序 CSV"

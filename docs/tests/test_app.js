@@ -456,11 +456,26 @@ T('task_board', ()=>{
     };
     try{
       const invalid = [
+        [{...item,work_items:"错误类型"}],[{...item,work_items:["备料"," 备料 "]}],
+        [{...item,work_items:[]}],[{...item,work_items:[" "]}],
         [item,{...changed,id:"t98"}],[{...item,status:"archived"}],[{...item,status:"done"}],
         [{...item,status:"blocked"}],[{...item,acceptance:"无效"}],[{...item,depends_on:["T99"]}],
         [{...item,depends_on:["T99"]},{...extra,depends_on:["T98"]}]
       ].every(rejects);
       const imported = mergeTaskList([],parseTaskList(JSON.stringify({tasks:oldBoard})),true);
+      const groups=memberGroups(imported);
+      const details=groups.flatMap(g=>g.rows);
+      const wu=groups.find(g=>g.name==="吴俊").rows;
+      const counts=groups.map(g=>g.rows.length).join(",")==="19,19,3,2" &&
+        details.length===43 && new Set(details.map(r=>r.id)).size===43 &&
+        wu.every(r=>r.task.owner==="吴俊" && r.task.evidence==="docs/evidence/"+r.task.id+".md") &&
+        ["T23","T25","T26","T27"].map(id=>wu.filter(r=>r.id.startsWith(id+".")).length).join(",")==="5,4,4,6";
+      const old=oldBoard.map(({work_items,...t})=>t);
+      const origin=old.find(t=>t.id==="T25");
+      const savedCustom=[{...origin,title:"自建工作"},{...origin,owner:"其他人"},{...origin,work_items:["自定义"]}];
+      const migration=memberGroups(restoreWorkItems(old)).flatMap(g=>g.rows).length===43 &&
+        memberGroups(parseTaskList(JSON.stringify(old))).flatMap(g=>g.rows).length===43 &&
+        restoreWorkItems(savedCustom).every((r,i)=>r===savedCustom[i]);
       store.tasks = [item];
       previewTaskImport(draft,"tasks.json");
       closeForm();
@@ -474,7 +489,8 @@ T('task_board', ()=>{
       store.tasks[1].status = "blocked"; store.tasks[1].blocked_by = "测试";
       advanceTask(extra.id);
       const resumed = store.tasks[1].status==="pending" && !store.tasks[1].blocked_by;
-      return {same:${same}, invalid, cancelled, kept, replaced, resumed, roundtrip:imported.length===oldBoard.length};
+      return {same:${same}, counts, migration, invalid, cancelled, kept, replaced, resumed,
+        roundtrip:imported.length===oldBoard.length && imported.every((t,i)=>JSON.stringify(t.work_items)===JSON.stringify(oldBoard[i].work_items))};
     }finally{
       closeForm(); store.tasks = oldBoard; store.audit = oldAudit; store.auditSeq = oldSeq;
       if(saved===null) localStorage.removeItem(STORE_KEY); else localStorage.setItem(STORE_KEY,saved);

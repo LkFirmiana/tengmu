@@ -8,7 +8,9 @@
 |---|---|
 | 在线地址 | https://lcnsi6iclcuo.doubao.link/app/app_17kyzx9edb4 |
 | 代码仓库 | https://github.com/LkFirmiana/tengmu |
-| 团队 | 4 名成员 + 5 个智能体，分工见 `项目说明.md` 第五节 |
+| 团队 | 4 名成员 + 5 个智能体，详见[成员分工](项目说明.md#五角色与目录边界) |
+
+吴俊完成了 V2.0 的设计工坊、图样、工艺和档案。项楚浚在此基础上负责内核重构、智能设计与系统集成。凌斯波负责需求规格和测试，李瑞哲负责项目文档与答辩。打开「协同 → 任务看板 → 成员分工」，可按姓名查看每项工作及其验收记录。
 
 ## 从一个节点开始
 
@@ -55,7 +57,7 @@ docs/                   开发文档
 ├─ design/design.md     技术方案与接口契约
 ├─ design/rules.md      设计规则库（参数、公式、检查项、V4.0 规则）
 ├─ design/adr/          架构决策记录 ADR-001 ~ ADR-004
-├─ tasks/tasks.json     任务清单（T01–T28）
+├─ tasks/tasks.json     28 张任务单及 43 项工作明细
 ├─ evidence/            验收证据（T01–T28）
 ├─ handoffs/            会话交接记录
 ├─ review/              集成评审
