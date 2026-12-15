@@ -5,11 +5,12 @@
 | 项 | 值 |
 |---|---|
 | 系统名称 | 榫卯智构 TengMu Studio |
-| 在线地址 | https://lcnsi6iclcuo.doubao.link/app/app_17kyzx9edb4 |
+| 课堂演示 | https://lkfirmiana.github.io/tengmu/ |
+| 豆包原址 | https://lcnsi6iclcuo.doubao.link/app/app_17kyzx9edb4 |
 | 应用 ID | `app_17kyzx9edb4` |
 | 代码仓库 | https://github.com/LkFirmiana/tengmu（公开仓库，未登录可访问） |
 | 发布方式 | 单文件 HTML 发布，产物即 `index.html` |
-| 当前版本 | [V4.1 源码](../index.html) · 2026-12-15，协同看板可按成员查看工作明细，按原任务单跟踪进度 |
+| 当前版本 | [V4.1 源码](../index.html) · 2026-12-15，按原任务单统计分工，进度看板只显示有任务的状态 |
 | 历史发布 | 2026-12-14 V4.0 覆盖发布完成，release `7719140094620667119` 状态 `finished`，无错误日志 |
 
 > 可见范围：已放开为「任何人可查看」（`link_share_entity = anyone_readable`），任课教师凭链接即可打开，无需登录。
@@ -28,7 +29,9 @@
 
 浏览器用 `tmstudio.v2` 保存当前方案、模板、快照、看板和审批记录。只读链接不会写入本机方案。多窗口编辑发生冲突时，先导出当前方案，再刷新页面。
 
-## 四、更新现有应用
+## 四、更新演示站与原应用
+
+GitHub Pages 从 `gh-pages` 分支根目录发布，站点只包含 `index.html`。更新时取 `main` 已验收版本中的同一文件，提交到 `gh-pages`，确认两个分支的 `index.html` 文件哈希一致。原应用单独更新。两个网址的本地存储相互独立，转移设计请使用项目 JSON。
 
 使用对原应用有发布权限的飞书用户身份，在仓库根目录执行。先核实预览中只有一个文件。以下命令对应飞书 CLI 1.0.101。
 

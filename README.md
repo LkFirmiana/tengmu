@@ -6,7 +6,8 @@
 
 | 项 | 值 |
 |---|---|
-| 在线地址 | https://lcnsi6iclcuo.doubao.link/app/app_17kyzx9edb4 |
+| 在线演示 | [榫卯智构 · GitHub Pages](https://lkfirmiana.github.io/tengmu/) |
+| 原始地址 | [榫卯智构 · 豆包](https://lcnsi6iclcuo.doubao.link/app/app_17kyzx9edb4) |
 | 代码仓库 | https://github.com/LkFirmiana/tengmu |
 | 团队 | 4 名成员 + 5 个智能体，详见[成员分工](项目说明.md#五角色与目录边界) |
 
@@ -38,7 +39,7 @@
 
 | 课程要求 | 位置 |
 |---|---|
-| ① 可稳定访问的在线地址 | 上表「在线地址」；发布记录见 `docs/deploy.md` |
+| ① 可稳定访问的在线地址 | 上表「在线演示」和「原始地址」，部署方式见 `docs/deploy.md` |
 | ② 规范完整的 GitHub 仓库 | 本仓库：源码 `index.html`、配置 `package.json` / `.editorconfig` / `.gitignore` / `.gitattributes`、开发文档 `docs/`、素材 `assets/` |
 | ③ 现场演示与汇报答辩 | 仓库外（答辩演示文稿不入库） |
 | ④ 组员个人独立设计报告 | 仓库外 |
@@ -57,7 +58,7 @@ docs/                   开发文档
 ├─ design/design.md     技术方案与接口契约
 ├─ design/rules.md      设计规则库（参数、公式、检查项、V4.0 规则）
 ├─ design/adr/          架构决策记录 ADR-001 ~ ADR-004
-├─ tasks/tasks.json     28 张任务单及 43 项工作明细
+├─ tasks/tasks.json     28 张任务单，含基础版各模块的功能说明
 ├─ evidence/            验收证据（T01–T28）
 ├─ handoffs/            会话交接记录
 ├─ review/              集成评审
@@ -72,7 +73,7 @@ assets/                 素材资源说明与系统导出的交付样例
 ## 怎么运行
 
 - 本地：双击 `index.html`，用 Chrome / Edge / Firefox 打开即可，不需要联网，不需要安装依赖。
-- 在线：访问上表的在线地址。
+- 在线演示可直接打开。两处网址各自保留浏览器数据，换站继续编辑时请先导出项目 JSON，再到另一站导入。
 
 ## 怎么测试
 

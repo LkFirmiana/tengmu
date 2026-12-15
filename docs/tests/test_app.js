@@ -464,18 +464,26 @@ T('task_board', ()=>{
       ].every(rejects);
       const imported = mergeTaskList([],parseTaskList(JSON.stringify({tasks:oldBoard})),true);
       const groups=memberGroups(imported);
-      const details=groups.flatMap(g=>g.rows);
+      const assigned=groups.flatMap(g=>g.tasks);
       const wu=groups.find(g=>g.name==="吴俊").rows;
-      const counts=groups.map(g=>g.rows.length).join(",")==="19,19,3,2" &&
-        details.length===43 && new Set(details.map(r=>r.id)).size===43 &&
+      const counts=groups.map(g=>g.tasks.length).join(",")==="19,4,3,2" &&
+        assigned.length===28 && new Set(assigned.map(t=>t.id)).size===28 &&
+        groups.every(g=>g.tasks.every(t=>t.owner===g.name)) && wu.length===19 &&
         wu.every(r=>r.task.owner==="吴俊" && r.task.evidence==="docs/evidence/"+r.task.id+".md") &&
         ["T23","T25","T26","T27"].map(id=>wu.filter(r=>r.id.startsWith(id+".")).length).join(",")==="5,4,4,6";
       const old=oldBoard.map(({work_items,...t})=>t);
       const origin=old.find(t=>t.id==="T25");
       const savedCustom=[{...origin,title:"自建工作"},{...origin,owner:"其他人"},{...origin,work_items:["自定义"]}];
-      const migration=memberGroups(restoreWorkItems(old)).flatMap(g=>g.rows).length===43 &&
-        memberGroups(parseTaskList(JSON.stringify(old))).flatMap(g=>g.rows).length===43 &&
+      const migration=[restoreWorkItems(old),parseTaskList(JSON.stringify(old))].every(rows=>{
+        const group=memberGroups(rows).find(g=>g.name==="吴俊");
+        return group.tasks.length===4 && group.rows.length===19;
+      }) &&
         restoreWorkItems(savedCustom).every((r,i)=>r===savedCustom[i]);
+      const visible=rows=>taskSections(rows).map(s=>s.key+"="+s.list.length).join(",");
+      const sections=visible([])==="" && visible(imported)==="done=28" &&
+        visible([{...item,status:"blocked"}])==="blocked=1" &&
+        visible([item,...imported])==="pending=1,done=28" &&
+        visible([{...item,status:"review"},{...extra,status:"in_progress"}])==="in_progress=1,review=1";
       store.tasks = [item];
       previewTaskImport(draft,"tasks.json");
       closeForm();
@@ -489,7 +497,7 @@ T('task_board', ()=>{
       store.tasks[1].status = "blocked"; store.tasks[1].blocked_by = "测试";
       advanceTask(extra.id);
       const resumed = store.tasks[1].status==="pending" && !store.tasks[1].blocked_by;
-      return {same:${same}, counts, migration, invalid, cancelled, kept, replaced, resumed,
+      return {same:${same}, counts, migration, sections, invalid, cancelled, kept, replaced, resumed,
         roundtrip:imported.length===oldBoard.length && imported.every((t,i)=>JSON.stringify(t.work_items)===JSON.stringify(oldBoard[i].work_items))};
     }finally{
       closeForm(); store.tasks = oldBoard; store.audit = oldAudit; store.auditSeq = oldSeq;
