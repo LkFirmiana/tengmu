@@ -9,6 +9,7 @@
 | 应用 ID | `app_17kyzx9edb4` |
 | 代码仓库 | https://github.com/LkFirmiana/tengmu（公开仓库，未登录可访问） |
 | 发布方式 | 单文件 HTML 发布，产物即 `index.html` |
+| 当前发布 | [V4.1 源码](https://github.com/LkFirmiana/tengmu/blob/161b21dee01c2d7d109251156b6ff8bbf3905e54/index.html) · 2026-12-15 在原地址上线，页面主脚本和样式与该提交一致 |
 | 历史发布 | 2026-12-14 V4.0 覆盖发布完成，release `7719140094620667119` 状态 `finished`，无错误日志 |
 
 > 可见范围：已放开为「任何人可查看」（`link_share_entity = anyone_readable`），任课教师凭链接即可打开，无需登录。
