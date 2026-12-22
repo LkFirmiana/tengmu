@@ -4,9 +4,8 @@ const vm = require('vm');
 const path = require('path');
 const html = fs.readFileSync(path.join(__dirname, '..', '..', 'index.html'), 'utf8');
 const repoTasks = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'tasks', 'tasks.json'), 'utf8')).tasks;
-const m = html.match(/<script>\n"use strict";([\s\S]*?)<\/script>/);
-if(!m){ console.error('script not found'); process.exit(1); }
-const src = '"use strict";' + m[1];
+const scripts = Array.from(html.matchAll(/<script>\s*([\s\S]*?)<\/script>/g), m=>m[1]);
+if(!scripts[0]?.startsWith('"use strict";')) throw new Error('找不到主脚本');
 
 /* ---------- 假 DOM ---------- */
 function ctxProxy(){
@@ -24,11 +23,11 @@ function ctxProxy(){
 function makeEl(id){
   const el = {
     id, style:{}, dataset:{}, hidden:false, value:'', textContent:'', innerHTML:'',
-    title:'', options:[], children:[], parentNode:null, offsetWidth:0, offsetTop:0,
+    title:'', options:[], children:[], parentNode:{insertBefore(){}}, offsetWidth:0, offsetTop:0,
     clientWidth:640, clientHeight:300, width:640, height:300, checked:false, disabled:false,
     classList:{add(){},remove(){},toggle(){},contains(){return false}},
     addEventListener(){}, removeEventListener(){}, appendChild(){}, insertAdjacentHTML(){},
-    querySelectorAll(){return []}, querySelector(){return null}, scrollTo(){}, focus(){},
+    querySelectorAll(){return []}, querySelector(){return null}, closest(){return null}, scrollTo(){}, focus(){},
     getBoundingClientRect(){return {left:0,top:0,width:640,height:300}},
     getContext(){ return ctxProxy(); },
     setAttribute(){}, getAttribute(){return null}, remove(){}, click(){}
@@ -38,7 +37,7 @@ function makeEl(id){
 const els = {};
 const document = {
   getElementById(id){ if(!els[id]) els[id] = makeEl(id); return els[id]; },
-  querySelector(){ return null; },
+  querySelector(s){ return /^#[\w-]+$/.test(s) ? this.getElementById(s.slice(1)) : null; },
   querySelectorAll(){ return []; },
   createElement(){ return makeEl('tmp'); },
   addEventListener(){},
@@ -48,7 +47,7 @@ const document = {
 const store = {};
 const sandbox = {
   document,
-  window: { devicePixelRatio:1, addEventListener(){} },
+  devicePixelRatio:1, addEventListener(){},
   localStorage: { getItem:k=>(k in store?store[k]:null), setItem:(k,v)=>{store[k]=String(v);}, removeItem:k=>{delete store[k];} },
   requestAnimationFrame: fn=>setTimeout(()=>fn(Date.now()),0),
   cancelAnimationFrame: ()=>{},
@@ -57,7 +56,7 @@ const sandbox = {
   history: { replaceState(){} },
   navigator: { clipboard: { writeText: ()=>Promise.resolve() } },
   console, Math, Date, JSON, Number, String, Array, Object, Infinity, isFinite, parseFloat, parseInt,
-  setTimeout, clearTimeout, Blob: function(){ this.parts=[]; },
+  setTimeout, clearTimeout, setInterval:()=>0, clearInterval(){}, Blob: function(){ this.parts=[]; },
   TextEncoder: typeof TextEncoder !== 'undefined' ? TextEncoder : undefined,
   atob, btoa,
   URL: { createObjectURL: ()=>'blob:x', revokeObjectURL(){} },
@@ -66,10 +65,11 @@ const sandbox = {
   __zipOut: process.env.TM_ZIP_OUT || '',
   __writeFile: (p, u8)=>fs.writeFileSync(p, Buffer.from(u8))
 };
-sandbox.window.document = document;
+// 经典脚本共享一个 window，后加载的节点扩展会替换内核的全局函数。
+sandbox.window = sandbox;
 vm.createContext(sandbox);
 try{
-  vm.runInContext(src, sandbox, {filename:'app.js'});
+  scripts.forEach((src,i)=>vm.runInContext(src, sandbox, {filename:'app-'+i+'.js'}));
 }catch(e){
   console.error('RUNTIME ERROR:', e.message);
   console.error(e.stack.split('\n').slice(0,6).join('\n'));
@@ -440,6 +440,73 @@ T('approval_sync', ()=>run(`
   store.rate=rate; G=compute();
   return {rejected,applied,generated,invalidated,restored,repriced};
 `));
+/* V5.0：加载真实模型和装配模板，检查数据与面板显示是否相符。 */
+T('v5_catalog', ()=>run(`
+  const {ATLAS, MODELS, CATS} = __V5;
+  const geometry = parts=>parts.length>0 && parts.every(p=>p.faces.length>0 &&
+    p.faces.every(f=>{
+      const vertices = Array.isArray(f) ? f : f?.p;
+      return Array.isArray(vertices) && vertices.length>=3 &&
+        vertices.every(v=>Array.isArray(v) && v.length===3 && v.every(Number.isFinite));
+    }));
+  const links = ATLAS.filter(a=>a.link);
+  const {TPLS, loadTpl} = V5U.assembly;
+  const counts = {burr:6,box:8,stool:14,table:15,altar:10,dougong:6,lattice:2};
+  const assemblies = TPLS.map((t,i)=>{
+    loadTpl(i);
+    const displayed = parseInt(document.getElementById('tplMeta').textContent,10);
+    return counts[t.id]===t.parts.length && displayed===t.parts.length && geometry(t.parts) &&
+      t.parts.some(p=>p.step===1) && t.parts.every(p=>Number.isInteger(p.step) &&
+        p.step>=1 && p.step<=t.steps.length && !!p.hidden===(p.step>1));
+  });
+  return {
+    atlas:ATLAS.length===18 && new Set(ATLAS.map(a=>a.id)).size===18 &&
+      ATLAS.every(a=>CATS.includes(a.cat) && a.story && a.arch.name && geometry(MODELS[a.id]())),
+    direct:links.length===7 && links.every(a=>a.link===a.id && JOINTS[a.link]),
+    presets:PRESETS.length===11 && new Set(PRESETS.map(p=>p.id)).size===11 &&
+      Object.keys(JOINTS).length===9 && Object.keys(JOINTS).every(j=>PRESETS.some(p=>p.joint===j)),
+    assembly:TPLS.length===7 && new Set(TPLS.map(t=>t.id)).size===7 &&
+      TPLS.find(t=>t.id==='stool').steps.length===5 && assemblies.every(Boolean)
+  };
+`));
+T('v5_joints', ()=>run(`
+  const calc = (j,patch)=>computeFor(j,'pine',clampFor(j,{...P0,...patch}),1200,2,null);
+  const close = (x,y)=>Math.abs(x-y)<1e-8;
+  const round = calc('roundT',{}), haunch = calc('dajin',{p:20}), dove = calc('doveT',{p:20});
+  const shoulder = L=>calc('baoshoulder',{Tw:43,alpha:12,L});
+  const [short,turn,mid,last,over,limit] = [46,47,50,56,57,120].map(shoulder);
+  const edge = c=>c.checks.find(k=>k.name==='榫眼两侧边距').lv;
+  return {
+    round:close(round.A,Math.PI/4*46*40) && close(round.Fcap,1.8*round.A) && close(round.SF,round.Fcap/1200),
+    haunch:close(haunch.Fcap,1.8*46*40*0.8) && haunch.Vtenon===46*40*(70+20/2),
+    wedge:calc('wedge',{p:0}).L===84 && calc('wedge',{p:100}).L===130,
+    dove:dove.L===90 && dove.cavDepth===70 && close(dove.tipW,46+180*Math.tan(Math.PI/18)),
+    shoulder:mid.mouthW===46 && close(mid.tipW,43+100*Math.tan(Math.PI/15)) &&
+      close(mid.SF,3.225) && close(mid.cost,113.796) && mid.mins===72 && mid.badCount===0 && mid.warnCount===0,
+    capacity:close(short.Fcap,3797.76) && [turn,mid,last,over,limit].every(c=>close(c.Fcap,3870)),
+    edge:edge(last)==='pass' && edge(over)==='warn' && over.warnCount===1 && limit.L===66
+  };
+`));
+T('v5_upgrade', ()=>run(`
+  const previous = JSON.parse(JSON.stringify(store.tasks.filter(t=>t.id!=='T29')));
+  const first = previous.find(t=>t.id==='T01');
+  first.acceptance = first.acceptance.map(x=>x.replace('5 名成员','4 名成员'));
+  previous[1].status = 'in_progress';
+  const local = {id:'T98',title:'自建任务',status:'pending'};
+  const migrated = upgradeV5Board([...previous,local]);
+  const conflict = [...previous,{...local,id:'T29'}];
+  const custom = [{...first,acceptance:['自定义验收']},...previous.slice(1)];
+  const independent = [{...first,evidence:'local.md'},...previous.slice(1)];
+  const unchanged = rows=>JSON.stringify(rows)===JSON.stringify(upgradeV5Board(rows));
+  return {
+    version:store.taskSeedVersion===3,
+    migrated:migrated.length===30 && migrated.find(t=>t.id==='T29').owner==='徐溢彬' &&
+      migrated.find(t=>t.id==='T01').acceptance.some(x=>x.includes('5 名成员')),
+    preserved:migrated[1].status==='in_progress' && migrated.find(t=>t.id==='T98').title===local.title &&
+      upgradeV5Board(custom)[0].acceptance[0]==='自定义验收',
+    protected:[conflict,independent,[local],migrated].every(unchanged)
+  };
+`));
 T('task_board', ()=>{
   const tasks = run('return store.tasks');
   const same = tasks.length===repoTasks.length && repoTasks.every((t,i)=>
@@ -466,8 +533,12 @@ T('task_board', ()=>{
       const groups=memberGroups(imported);
       const assigned=groups.flatMap(g=>g.tasks);
       const wu=groups.find(g=>g.name==="吴俊").rows;
-      const counts=groups.map(g=>g.tasks.length).join(",")==="19,4,3,2" &&
-        assigned.length===28 && new Set(assigned.map(t=>t.id)).size===28 &&
+      const xu=groups.find(g=>g.name==="徐溢彬");
+      const presentation=xu.tasks.length===1 && xu.tasks[0].id==="T29" &&
+        xu.tasks[0].depends_on.join(",")==="T28" && xu.tasks[0].evidence==="docs/evidence/T29.md" &&
+        xu.rows.map(r=>r.id).join(",")==="T29.1,T29.2,T29.3" && xu.rows.every(r=>r.task===xu.tasks[0]);
+      const counts=groups.map(g=>g.tasks.length).join(",")==="19,4,3,2,1" &&
+        assigned.length===29 && new Set(assigned.map(t=>t.id)).size===29 &&
         groups.every(g=>g.tasks.every(t=>t.owner===g.name)) && wu.length===19 &&
         wu.every(r=>r.task.owner==="吴俊" && r.task.evidence==="docs/evidence/"+r.task.id+".md") &&
         ["T23","T25","T26","T27"].map(id=>wu.filter(r=>r.id.startsWith(id+".")).length).join(",")==="5,4,4,6";
@@ -475,14 +546,16 @@ T('task_board', ()=>{
       const origin=old.find(t=>t.id==="T25");
       const savedCustom=[{...origin,title:"自建工作"},{...origin,owner:"其他人"},{...origin,work_items:["自定义"]}];
       const migration=[restoreWorkItems(old),parseTaskList(JSON.stringify(old))].every(rows=>{
-        const group=memberGroups(rows).find(g=>g.name==="吴俊");
-        return group.tasks.length===4 && group.rows.length===19;
+        const restored=memberGroups(rows);
+        const group=restored.find(g=>g.name==="吴俊"), display=restored.find(g=>g.name==="徐溢彬");
+        return group.tasks.length===4 && group.rows.length===19 &&
+          display.tasks.length===1 && display.rows.length===3;
       }) &&
         restoreWorkItems(savedCustom).every((r,i)=>r===savedCustom[i]);
       const visible=rows=>taskSections(rows).map(s=>s.key+"="+s.list.length).join(",");
-      const sections=visible([])==="" && visible(imported)==="done=28" &&
+      const sections=visible([])==="" && visible(imported)==="done=29" &&
         visible([{...item,status:"blocked"}])==="blocked=1" &&
-        visible([item,...imported])==="pending=1,done=28" &&
+        visible([item,...imported])==="pending=1,done=29" &&
         visible([{...item,status:"review"},{...extra,status:"in_progress"}])==="in_progress=1,review=1";
       store.tasks = [item];
       previewTaskImport(draft,"tasks.json");
@@ -497,7 +570,7 @@ T('task_board', ()=>{
       store.tasks[1].status = "blocked"; store.tasks[1].blocked_by = "测试";
       advanceTask(extra.id);
       const resumed = store.tasks[1].status==="pending" && !store.tasks[1].blocked_by;
-      return {same:${same}, counts, migration, sections, invalid, cancelled, kept, replaced, resumed,
+      return {same:${same}, counts, presentation, migration, sections, invalid, cancelled, kept, replaced, resumed,
         roundtrip:imported.length===oldBoard.length && imported.every((t,i)=>JSON.stringify(t.work_items)===JSON.stringify(oldBoard[i].work_items))};
     }finally{
       closeForm(); store.tasks = oldBoard; store.audit = oldAudit; store.auditSeq = oldSeq;
@@ -578,7 +651,10 @@ expect('文本导出', out.v4_texts.reportHasKano && out.v4_texts.handoffValid &
 expect('三算法全链路', ['nsga2','sfla','hybrid'].every(a=>out.v4_algo_run[a] && out.v4_algo_run[a].front>0 && out.v4_algo_run[a].same && out.v4_algo_run[a].feasible), out.v4_algo_run);
 expect('严格收紧后仍可解', out.v4_tight_run.front>0 && out.v4_tight_run.feasible && out.v4_tight_run.same, out.v4_tight_run);
 expect('人在回路退回不改动设计', out.v4_approval.added===1 && out.v4_approval.decision==='returned' && out.v4_approval.chain && out.v4_approval.designBefore===out.v4_approval.designAfter, out.v4_approval);
-expect('协同数据播种', out.v4_store.gates.length===3 && out.v4_store.tasks===repoTasks.length && out.v4_store.packs===3 && out.v4_store.team===4 && out.v4_store.agents===5 && out.v4_store.version==='4.1', out.v4_store);
+expect('协同数据播种', out.v4_store.gates.length===3 && out.v4_store.tasks===repoTasks.length && out.v4_store.taskDone===29 && out.v4_store.packs===3 && out.v4_store.team===5 && out.v4_store.agents===5 && out.v4_store.version==='5.0', out.v4_store);
+expect('图鉴、参数模板与装配部件组', out.v5_catalog.atlas && Object.values(out.v5_catalog).every(Boolean), out.v5_catalog);
+expect('五种新增节点与抱肩榫临界尺寸', out.v5_joints.shoulder && Object.values(out.v5_joints).every(Boolean), out.v5_joints);
+expect('旧看板升级保留进度与同号自建任务', out.v5_upgrade.migrated && Object.values(out.v5_upgrade).every(Boolean), out.v5_upgrade);
 expect('看板与仓库一致、导入有效、可取消和恢复', out.task_board.same && Object.values(out.task_board).every(Boolean), out.task_board);
 expect('只读分享与跨窗口写入保护', out.shared_design?.opened && Object.values(out.shared_design).every(Boolean), out.shared_design);
 expect('新增界面渲染冒烟', Object.keys(out.v4_render_smoke).length>=20 && Object.keys(out.v4_render_smoke).every(k=>out.v4_render_smoke[k].ok && out.v4_render_smoke[k].len>0), out.v4_render_smoke);

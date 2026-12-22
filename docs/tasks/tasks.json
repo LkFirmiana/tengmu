@@ -1,6 +1,6 @@
 {
   "project": "榫卯智构 TengMu Studio",
-  "updated": "2026-12-15",
+  "updated": "2026-12-22",
   "schema_version": 2,
   "states": ["pending", "in_progress", "review", "done", "blocked"],
   "state_rule": "pending → in_progress → review → done；卡住则置 blocked 并写 blocked_by；不许跳级，done 必须有 evidence",
@@ -8,12 +8,12 @@
     "id": "任务号，T01 递增，永不复用",
     "title": "动词开头，一句话说清做什么",
     "phase": "所属阶段：setup / vertical-slice / core / boundary / integration",
-    "owner": "负责人，四名成员之一；智能体不是负责人，只在 category 里标注参与方",
+    "owner": "负责人，五名成员之一；智能体不是负责人，只在 category 里标注参与方",
     "depends_on": "依赖的任务号数组，空数组表示可立即开工",
     "blocked_by": "卡在哪、需要谁解决；为空表示未卡",
     "category": "任务分类，便于按类查看",
     "deliverable": "交付物落在哪个文件或目录",
-    "work_items": "原任务下的功能说明，按任务号.序号标记，共用原负责人与验收证据，不另计任务单",
+    "work_items": "原任务下的工作说明，按任务号.序号标记，共用原负责人与验收证据，不另计任务单",
     "acceptance": "验收步骤，每条可执行、可观察，含失败情形",
     "evidence": "证据位置，docs/evidence/<任务号>.md",
     "status": "状态，见 states 与 state_rule"
@@ -30,7 +30,7 @@
       "deliverable": "项目说明.md 全文",
       "acceptance": [
         "第一节的「做什么」「给谁用」「用户最后得到什么」三项均有实际内容，无占位符",
-        "第五节角色与目录边界表按「4 名成员 + 5 个智能体」的实际配置写明",
+        "第五节角色与目录边界表按「5 名成员 + 5 个智能体」的实际配置写明",
         "全文通读无自相矛盾"
       ],
       "evidence": "docs/evidence/T01.md",
@@ -524,6 +524,30 @@
         "仓库工作区无未跟踪或被忽略的过程文件"
       ],
       "evidence": "docs/evidence/T28.md",
+      "status": "done"
+    },
+    {
+      "id": "T29",
+      "title": "准备项目展示内容：图文素材、案例整理与演示内容",
+      "phase": "integration",
+      "owner": "徐溢彬",
+      "depends_on": [
+        "T28"
+      ],
+      "blocked_by": "",
+      "category": "收尾",
+      "deliverable": "展示内容与演示素材（图文资料、案例整理、演示内容）",
+      "work_items": [
+        "整理榫卯节点图鉴的图文素材与文化故事",
+        "汇总古建应用与榫卯家具、玩具等创新案例",
+        "准备演示内容并配合答辩与展示"
+      ],
+      "acceptance": [
+        "每个节点都有可展示的图文说明与案例素材",
+        "展示内容与线上版本的功能、界面一致",
+        "演示流程可按「识—选—调—出」完整走通"
+      ],
+      "evidence": "docs/evidence/T29.md",
       "status": "done"
     }
   ]

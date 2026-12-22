@@ -1,8 +1,8 @@
 {
   "name": "tengmu-studio",
-  "version": "4.1.0",
+  "version": "5.0.0",
   "private": true,
-  "description": "榫卯智构 TengMu Studio：木作节点智能设计系统（单文件网页）",
+  "description": "榫卯智构 TengMu Studio：榫卯图鉴、参数化设计与器物组装",
   "scripts": {
     "test": "node docs/tests/test_app.js"
   },
