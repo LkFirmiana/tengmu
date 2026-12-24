@@ -7212,7 +7212,7 @@ function renderTrace(){
    ============================================================ */
 const TEAM = [
   {name:"项楚浚", role:"内核与智能设计 · 集成负责人", scope:"接口契约、设计规则、优化决策、五智能体协同、知识库与闭环交付", write:"内核、智能设计及集成模块，docs/design", deliver:"内核重构、智能设计、系统集成与发布", no:"不跳过门禁直接合并", agents:["A2","A5"]},
-  {name:"吴俊", role:"参数化设计 · V2.0 基础版", scope:"参数化建模与校核、图样、工艺核算、档案管理及导出、优化与调整", write:"V2.0 设计工坊、图样、工艺和档案，后续优化与调整", deliver:"四个基础模块（详见 T23、T25、T26、T27）及后续版本的优化与调整", no:"不改后续智能决策内核", agents:["A3","A4"]},
+  {name:"吴俊", role:"参数化设计 · V2.0 基础版 / V6 原版", scope:"参数化建模与校核、图样、工艺核算、档案管理及导出、豆包 V6 原版制作", write:"V2.0 设计工坊、图样、工艺和档案，豆包 V6 原版", deliver:"四个基础模块（T23、T25、T26、T27）及豆包 V6 原版交付（版本贡献补记）", no:"不改后续智能决策内核", agents:["A3","A4"]},
   {name:"凌斯波", role:"需求规格与测试", scope:"需求规格、自动化测试与浏览器实测", write:"docs/specs、docs/tests", deliver:"需求规格、测试脚本与回归验证", no:"不改已冻结的契约", agents:["A1"]},
   {name:"李瑞哲", role:"文档与答辩", scope:"项目说明、协作文档、答辩演示文稿", write:"项目说明.md、docs/ 协作文档、演示文稿", deliver:"文档与演示稿", no:"不改代码", agents:[]},
   {name:"徐溢彬", role:"展示内容准备", scope:"展示内容的准备（图文素材、案例整理与演示内容）", write:"展示内容与素材文档", deliver:"展示内容与演示素材", no:"不改代码", agents:[]}
@@ -7365,7 +7365,8 @@ function renderMemberWork(tasks){
       return `<details data-work="${escapeHtml(id)}"><summary><span>${escapeHtml(id)}</span>${escapeHtml(title)}</summary>`+
         `<div class="workSource">${source}${escapeHtml(group.name)} · ${status}<br>交付物　${escapeHtml(t.deliverable || "未填写")}<br>证据　${escapeHtml(t.evidence || "未填写")}</div></details>`;
     }).join("");
-    document.getElementById("memberRows").innerHTML=heading+
+    const versionCredit=group.name==="吴俊"?'<div class="workNote"><b>版本贡献：豆包 V6 原版制作及交付</b> · <a href="https://tcn3t216dw4t.doubao.link/app/app_17mg2gy7t5q" target="_blank" rel="noopener noreferrer">原版演示 ↗</a> · 独立于原任务单统计</div>':"";
+    document.getElementById("memberRows").innerHTML=heading+versionCredit+
       (items ? `<div class="workItems">${items}</div><p class="workNote">展开可查看原任务和验收证据。功能说明沿用原任务号，任务单数量不代表工时或贡献比例。</p>` : '<div class="empty">暂无分配的任务</div>');
   }
   buttons.forEach((el,i)=>el.addEventListener("click",()=>select(groups[i])));
