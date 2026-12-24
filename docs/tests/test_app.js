@@ -208,11 +208,12 @@ T('v4_delivery_zip', ()=>run(`
   ai.res = res; ai.cfg = CFGD; ai.front = res.front; ai.ahp = {a12:res.goal.a12, a13:res.goal.a13, a23:res.goal.a23}; ai.method='ahp';
   rerank();
   const list = deliverableList();
-  const files = list.map(d=>({name:d.name, text:d.text()}));
+  const files = list.map(d=>d.bin?({name:d.name,data:d.bin()}):({name:d.name,text:d.text()}));
+  const glb=files.find(f=>f.name.endsWith('.glb')); const glbOk=!!glb && new DataView(glb.data.buffer,glb.data.byteOffset,glb.data.byteLength).getUint32(0,true)===0x46546c67 && new DataView(glb.data.buffer,glb.data.byteOffset,glb.data.byteLength).getUint32(4,true)===2;
   files.push({name:'交付清单.json', text:JSON.stringify({app:'TengMuStudio', version:APP_VERSION, files:list.map(d=>d.name)}, null, 2)});
   const bytes = zipStore(files);
   if(typeof __writeFile === 'function' && __zipOut) __writeFile(__zipOut, bytes);
-  return {files: files.map(f=>f.name), bytes: bytes.length, written: !!__zipOut};
+  return {files: files.map(f=>f.name), bytes: bytes.length, glbOk, written: !!__zipOut};
 `));
 T('v4_render_smoke', ()=>run(`
   const res = runAgents(CFGD);
@@ -651,14 +652,14 @@ expect('文本导出', out.v4_texts.reportHasKano && out.v4_texts.handoffValid &
 expect('三算法全链路', ['nsga2','sfla','hybrid'].every(a=>out.v4_algo_run[a] && out.v4_algo_run[a].front>0 && out.v4_algo_run[a].same && out.v4_algo_run[a].feasible), out.v4_algo_run);
 expect('严格收紧后仍可解', out.v4_tight_run.front>0 && out.v4_tight_run.feasible && out.v4_tight_run.same, out.v4_tight_run);
 expect('人在回路退回不改动设计', out.v4_approval.added===1 && out.v4_approval.decision==='returned' && out.v4_approval.chain && out.v4_approval.designBefore===out.v4_approval.designAfter, out.v4_approval);
-expect('协同数据播种', out.v4_store.gates.length===3 && out.v4_store.tasks===repoTasks.length && out.v4_store.taskDone===29 && out.v4_store.packs===3 && out.v4_store.team===5 && out.v4_store.agents===5 && out.v4_store.version==='5.0', out.v4_store);
+expect('协同数据播种', out.v4_store.gates.length===3 && out.v4_store.tasks===repoTasks.length && out.v4_store.taskDone===29 && out.v4_store.packs===3 && out.v4_store.team===5 && out.v4_store.agents===5 && out.v4_store.version==='6.1', out.v4_store);
 expect('图鉴、参数模板与装配部件组', out.v5_catalog.atlas && Object.values(out.v5_catalog).every(Boolean), out.v5_catalog);
 expect('五种新增节点与抱肩榫临界尺寸', out.v5_joints.shoulder && Object.values(out.v5_joints).every(Boolean), out.v5_joints);
 expect('旧看板升级保留进度与同号自建任务', out.v5_upgrade.migrated && Object.values(out.v5_upgrade).every(Boolean), out.v5_upgrade);
 expect('看板与仓库一致、导入有效、可取消和恢复', out.task_board.same && Object.values(out.task_board).every(Boolean), out.task_board);
 expect('只读分享与跨窗口写入保护', out.shared_design?.opened && Object.values(out.shared_design).every(Boolean), out.shared_design);
 expect('新增界面渲染冒烟', Object.keys(out.v4_render_smoke).length>=20 && Object.keys(out.v4_render_smoke).every(k=>out.v4_render_smoke[k].ok && out.v4_render_smoke[k].len>0), out.v4_render_smoke);
-expect('交付包内容', out.v4_delivery_zip.files.length>=10 && out.v4_delivery_zip.bytes>20000 && out.v4_delivery_zip.files.includes('交付清单.json'), out.v4_delivery_zip);
+expect('交付包内容', out.v4_delivery_zip.glbOk && out.v4_delivery_zip.files.length>=10 && out.v4_delivery_zip.bytes>20000 && out.v4_delivery_zip.files.includes('交付清单.json'), out.v4_delivery_zip);
 
 expect('三法决策与交接、溯源保持一致', Array.isArray(out.decision_sync) && out.decision_sync.length===3 && out.decision_sync.every(r=>r.initial && r.consistent),out.decision_sync);
 expect('切换页签及重复进入保留手填约束', JSON.stringify(out.form_sync)==='[3000,100,120,140,24,10,41]',out.form_sync);

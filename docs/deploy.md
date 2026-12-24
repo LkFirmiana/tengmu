@@ -1,3 +1,9 @@
+# V6.1 正式发布（2026-12-24）
+
+在线地址：https://lkfirmiana.github.io/tengmu/
+
+本版从豆包 V6 公开页面导出项目源码，剥离平台专用日志、运行包装和账号标识；采用原仓库已核对的 14 个本地配图，增加独立说明书 docs/user-guide.html、简洁工作流和 GLB 二进制交付测试。保留旧版协作记录、29 张任务单和迁移逻辑。本版在 main 保存完整源代码，gh-pages 根目录部署 index.html、assets/v5/ 和 docs/user-guide.html。下方为 V5 历史发布说明。
+
 # 榫卯智构 V5.0 部署说明
 
 ## 演示入口
