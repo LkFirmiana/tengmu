@@ -1,3 +1,7 @@
+# V6.2 黑白产品版
+
+字体资源 assets/fonts/ 自托管，发布时与 index.html、assets/v5/、docs/user-guide.html 一并同步。无需外部字体 CDN。
+
 # V6.1 正式发布（2026-12-24）
 
 在线地址：https://lkfirmiana.github.io/tengmu/

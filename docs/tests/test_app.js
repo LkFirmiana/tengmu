@@ -652,7 +652,7 @@ expect('文本导出', out.v4_texts.reportHasKano && out.v4_texts.handoffValid &
 expect('三算法全链路', ['nsga2','sfla','hybrid'].every(a=>out.v4_algo_run[a] && out.v4_algo_run[a].front>0 && out.v4_algo_run[a].same && out.v4_algo_run[a].feasible), out.v4_algo_run);
 expect('严格收紧后仍可解', out.v4_tight_run.front>0 && out.v4_tight_run.feasible && out.v4_tight_run.same, out.v4_tight_run);
 expect('人在回路退回不改动设计', out.v4_approval.added===1 && out.v4_approval.decision==='returned' && out.v4_approval.chain && out.v4_approval.designBefore===out.v4_approval.designAfter, out.v4_approval);
-expect('协同数据播种', out.v4_store.gates.length===3 && out.v4_store.tasks===repoTasks.length && out.v4_store.taskDone===29 && out.v4_store.packs===3 && out.v4_store.team===5 && out.v4_store.agents===5 && out.v4_store.version==='6.1', out.v4_store);
+expect('协同数据播种', out.v4_store.gates.length===3 && out.v4_store.tasks===repoTasks.length && out.v4_store.taskDone===29 && out.v4_store.packs===3 && out.v4_store.team===5 && out.v4_store.agents===5 && out.v4_store.version==='6.2', out.v4_store);
 expect('图鉴、参数模板与装配部件组', out.v5_catalog.atlas && Object.values(out.v5_catalog).every(Boolean), out.v5_catalog);
 expect('五种新增节点与抱肩榫临界尺寸', out.v5_joints.shoulder && Object.values(out.v5_joints).every(Boolean), out.v5_joints);
 expect('旧看板升级保留进度与同号自建任务', out.v5_upgrade.migrated && Object.values(out.v5_upgrade).every(Boolean), out.v5_upgrade);

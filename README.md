@@ -1,14 +1,16 @@
 # 榫卯智构 TengMu Studio
 
-木作节点智能设计系统 · V6.1 产品版
+木作节点智能设计系统 · V6.2 产品版
 
 上海大学《智能设计理论与方法》课程期末项目。以明式方凳为例，可以先在组装过程中看牙条如何接入凳腿，再单独调整抱肩榫的尺寸，查看配合详图、备料和成本。
 
-[V6.1 在线演示](https://lkfirmiana.github.io/tengmu/) · [豆包 V6 原版](https://tcn3t216dw4t.doubao.link/app/app_17mg2gy7t5q) · [代码仓库](https://github.com/LkFirmiana/tengmu)
+[V6.2 在线演示](https://lkfirmiana.github.io/tengmu/) · [豆包 V6 原版](https://tcn3t216dw4t.doubao.link/app/app_17mg2gy7t5q) · [代码仓库](https://github.com/LkFirmiana/tengmu)
 
 ## 产品与说明书
 
-[V6.1 独立说明书](docs/user-guide.html)。工作区只显示操作、结果、必要提示；技术原理、图鉴历史和创新案例移入说明书。候选、约束、算法、决策、稳健性为独立页签；高级算法参数和交接详情按需展开。保留协作记录、29 张任务单及旧本地数据迁移，与豆包 V6 原版有所区别。
+经典黑白 UI，使用自托管开源 Geist Sans / Geist Mono 与系统原生中文字体；许可证见 assets/fonts/OFL-Geist.txt。
+
+[V6.2 独立说明书](docs/user-guide.html)。工作区只显示操作、结果、必要提示；技术原理、图鉴历史和创新案例移入说明书。候选、约束、算法、决策、稳健性为独立页签；高级算法参数和交接详情按需展开。保留协作记录、29 张任务单及旧本地数据迁移，与豆包 V6 原版有所区别。
 
 ## 试一试明式方凳
 
@@ -49,7 +51,7 @@
 
 | 课程要求 | 位置 |
 |---|---|
-| ① 可稳定访问的在线地址 | 页首 GitHub Pages V6.1与豆包 V6 原版入口，详见[部署说明](docs/deploy.md) |
+| ① 可稳定访问的在线地址 | 页首 GitHub Pages V6.2与豆包 V6 原版入口，详见[部署说明](docs/deploy.md) |
 | ② 规范完整的 GitHub 仓库 | 本仓库：源码 `index.html`、配置 `package.json` / `.editorconfig` / `.gitignore` / `.gitattributes`、开发文档 `docs/`、素材 `assets/` |
 | ③ 现场演示与汇报答辩 | 仓库外（答辩演示文稿不入库） |
 | ④ 组员个人独立设计报告 | 仓库外 |
