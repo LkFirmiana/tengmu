@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>榫卯智构 TengMu Studio · 榫卯图鉴与参数化设计系统 V5</title>
-<meta name="theme-color" content="#121212">
+<title>榫卯智构 · TengMu Studio 6.1</title>
+<meta name="theme-color" content="#ffffff">
 <style>
 :root{
   --bg:#eee8dc; --bg2:#e6dfd1; --panel:#fffdf8; --panel2:#faf6ee;
@@ -1017,9 +1017,7 @@ body.focused{overflow:hidden}
 .memberPick button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
 .memberPick b{white-space:nowrap}
 .memberPick span{font-size:12px;line-height:1.45}
-@media(max-width:1120px){
- .memberPick button{flex-direction:column;align-items:flex-start;justify-content:flex-start;padding:10px}
-}
+@media(max-width:1120px){.memberPick button{flex-direction:column;align-items:flex-start;justify-content:flex-start;padding:10px}}
 .workHead{display:flex;gap:4px 12px;align-items:baseline;flex-wrap:wrap;margin-bottom:9px;font-size:14px}
 .workHead span{font-size:13px;color:#505050}
 .workItems{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px;align-items:start}
@@ -1046,7 +1044,6 @@ body.focused{overflow:hidden}
 @media(max-width:760px){
  .workItems{grid-template-columns:minmax(0,1fr)}
  .memberPick{grid-template-columns:repeat(2,minmax(0,1fr))}
- .memberPick button:last-child:nth-child(odd){grid-column:1/-1;flex-direction:row;align-items:center;gap:12px}
  .memberPick button{padding:9px 10px;flex-direction:column;align-items:flex-start;gap:3px}
  .tcard .acts button{min-height:42px}
  .boardSwitch .seg button{min-height:40px}
@@ -1155,7 +1152,7 @@ input[type=range]{accent-color:#9a5628}
 .v5seal{position:absolute;right:34px;top:26px;width:58px;height:58px;border-radius:10px;background:#a23d2a;color:#fbeedb;display:grid;place-items:center;font-family:"Noto Serif SC","STSong",serif;font-weight:700;font-size:17px;line-height:1.15;letter-spacing:2px;text-align:center;box-shadow:inset 0 0 0 2px rgba(255,238,214,.5),0 8px 18px -8px rgba(0,0,0,.5);transform:rotate(3deg)}
 @media (max-width:760px){.v5seal{display:none}.v5hero{padding:24px 20px 20px}}
 
-/* ---------- 节点图鉴 · 总览 ---------- */
+/* ---------- 节点库 · 总览 ---------- */
 .atlasBar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
 .atlasSearch{flex:1 1 220px;max-width:340px;position:relative}
 .atlasSearch input{width:100%;height:40px;border:1px solid #e0d3bf;border-radius:12px;padding:0 14px 0 38px;background:#fffdf8;color:var(--ink);font-size:13.5px;outline:none}
@@ -1184,7 +1181,7 @@ input[type=range]{accent-color:#9a5628}
 .atlasGo{display:inline-block;margin-top:9px;font-size:12px;color:#9a5628;letter-spacing:1px}
 .atlasEmpty{padding:46px 10px;text-align:center;color:var(--muted);font-size:13.5px}
 
-/* ---------- 节点图鉴 · 详情 ---------- */
+/* ---------- 节点库 · 详情 ---------- */
 .adTop{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
 .adTop h2{font-family:"Noto Serif SC","STSong",serif;font-size:clamp(22px,2.3vw,30px);letter-spacing:2px;color:#2a2017;line-height:1.2}
 .adTop h2 small{font-family:"Noto Sans SC",sans-serif;font-size:12.5px;font-weight:400;color:#9a8469;letter-spacing:1px;margin-left:8px}
@@ -1388,9 +1385,9 @@ input[type=range]{accent-color:#9a5628}
 
 
 /* ==========================================================
-   V5.2 · 节点图鉴并入设计工坊首屏 + 顶栏遮挡修复
+   V5.2 · 节点库并入设计工坊首屏 + 顶栏遮挡修复
    ========================================================== */
-/* 左栏「打开节点图鉴」入口 */
+/* 左栏「打开节点库」入口 */
 .v5openGallery{
   display:flex;align-items:center;gap:8px;width:100%;margin:2px 0 10px;padding:10px 11px;
   border:1px dashed #d2b48a;border-radius:11px;cursor:pointer;text-align:left;font:inherit;
@@ -1416,7 +1413,7 @@ input[type=range]{accent-color:#9a5628}
 .atlasResume .arBtns{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
 .atlasResume .btn{min-height:34px;padding:0 14px;font-size:13px}
 
-/* 卡片上的「可调参 / 结构示意」角标与当前选中态 */
+/* 卡片上的「可调参 / 示意」角标与当前选中态 */
 .atlasParam{position:absolute;right:12px;bottom:10px;padding:2px 8px;border-radius:99px;font-size:11px;letter-spacing:.5px;background:rgba(63,143,90,.92);color:#fff;box-shadow:0 2px 6px rgba(30,60,35,.25)}
 .atlasParam.demo{background:rgba(255,250,240,.86);color:#8a6a44;box-shadow:none}
 .atlasCard.cur{border-color:#b9794a!important;box-shadow:0 0 0 2px rgba(154,86,40,.2),0 18px 34px -26px rgba(80,50,20,.6)!important}
@@ -1439,6 +1436,614 @@ input[type=range]{accent-color:#9a5628}
   .adFoot .btn.primary{flex:1 1 100%;order:-1}
   .adFoot .btn{flex:1}
 }
+
+/* ===== V6 build ===== */
+/* =====================================================================
+   V6 · 清简版
+   原则：中性纸白底、细线分隔、单一赭石强调色；去掉渐变、纹理、印章、口号。
+   ===================================================================== */
+:root{
+  --bg:#f6f5f2; --bg2:#efede8; --panel:#ffffff; --panel2:#faf9f6;
+  --ink:#1d1c1a; --muted:#6b6760; --muted2:#9a958c;
+  --line:#e2dfd7; --line2:#eeebe4;
+  --acc:#8a5a35; --acc2:#6f4526; --accS:#f3eee7;
+  --deep:#1d1c1a; --warn:#8a5a12; --bad:#963522;
+  --ju:#8a5a35; --dai:#4d6159;
+  --v5r:10px; --top:56px;
+  scroll-padding-top:72px;
+}
+@media (max-width:1080px){:root{--top:104px}}
+@media (max-width:820px){:root{--top:100px;scroll-padding-top:110px}}
+html{scroll-padding-top:calc(var(--top) + 14px)!important}
+body{
+  background:#f6f5f2!important;
+  color:var(--ink)!important;
+  -webkit-font-smoothing:antialiased;
+}
+::selection{background:#eadfce!important;color:#2a2018!important}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-thumb{background:#d3cfc5!important;border-radius:6px;border:2px solid #f6f5f2;background-clip:padding-box}
+::-webkit-scrollbar-track{background:transparent}
+input[type=range]{accent-color:var(--acc)!important}
+
+/* ---------- 顶栏 ---------- */
+.top{
+  height:56px!important; min-height:56px!important;
+  padding:0 24px!important; gap:22px!important;
+  background:#ffffff!important;
+  border-bottom:1px solid var(--line)!important;
+  box-shadow:none!important;
+  backdrop-filter:none!important;
+}
+.brand{gap:9px!important; cursor:pointer}
+.brand img.logo,.brand .logo{filter:grayscale(1) brightness(.32) contrast(1.3)!important; opacity:.9}
+.brand b{
+  font-family:"Noto Serif SC","Songti SC","STSong",serif!important;
+  font-size:16px!important; font-weight:700!important; letter-spacing:3px!important; color:var(--ink)!important;
+}
+.brand span{font-size:9px!important; letter-spacing:1.8px!important; color:var(--muted2)!important}
+
+.nav{
+  display:flex!important; align-self:stretch!important; align-items:stretch!important;
+  gap:0!important; height:56px!important; padding:0!important; margin:0!important;
+  background:transparent!important; border:0!important; border-radius:0!important;
+  box-shadow:none!important; overflow-x:auto; overflow-y:hidden; scrollbar-width:none;
+}
+.nav::-webkit-scrollbar{display:none}
+.nav button{
+  position:relative!important; height:56px!important; flex:0 0 auto;
+  margin:0!important; padding:0 clamp(8px,1.05vw,13px)!important;
+  border:0!important; border-radius:0!important; background:transparent!important;
+  color:var(--muted)!important; font-size:13.5px!important; font-weight:400!important;
+  letter-spacing:.02em!important; box-shadow:none!important;
+  transition:color .15s!important;
+}
+.nav button:hover{background:transparent!important; color:var(--ink)!important}
+.nav button.on{
+  background:transparent!important; color:var(--ink)!important; font-weight:600!important; box-shadow:none!important;
+}
+.nav button.on:after{
+  display:block!important; content:""!important; position:absolute!important;
+  left:clamp(8px,1.05vw,13px)!important; right:clamp(8px,1.05vw,13px)!important;
+  top:auto!important; bottom:0!important; height:2px!important; width:auto!important;
+  background:var(--ink)!important; border-radius:0!important; transform:none!important;
+}
+
+.topact{gap:2px!important; flex:0 0 auto}
+.topact .iconbtn{
+  width:28px!important; height:28px!important; padding:0!important;
+  border:0!important; border-radius:6px!important; background:transparent!important;
+  color:#8a857c!important; font-size:13px!important; box-shadow:none!important;
+}
+.topact .iconbtn:hover:not(:disabled){background:#f1efe9!important; color:var(--ink)!important}
+.chip{
+  display:inline-flex!important; align-items:center!important; gap:5px!important;
+  background:transparent!important; border:0!important; border-radius:0!important;
+  padding:0 6px!important; font-size:12px!important; color:var(--muted)!important;
+  box-shadow:none!important; cursor:default!important;
+}
+.chip i{width:6px!important; height:6px!important; background:#5f8a6e!important; box-shadow:none!important; margin:0!important}
+.chip[data-lv="warn"]{color:var(--warn)!important; background:transparent!important}
+.chip[data-lv="warn"] i{background:#c08a2e!important}
+.chip[data-lv="bad"]{color:var(--bad)!important; background:transparent!important}
+.chip[data-lv="bad"] i{background:#b04a35!important}
+#sfLabel,.chk[data-lv=pass] i{background:#f0eee9!important; color:var(--muted)!important; border-radius:5px!important}
+#btnSelfTest{
+  height:28px!important; padding:0 8px!important; border:0!important; border-radius:6px!important;
+  background:transparent!important; color:var(--muted)!important; font-size:12.5px!important; box-shadow:none!important;
+}
+#btnSelfTest:hover:not(:disabled){background:#f1efe9!important; color:var(--ink)!important}
+#btnExportGo{
+  height:32px!important; padding:0 16px!important; margin-left:6px!important;
+  border:1px solid var(--acc)!important; border-radius:7px!important;
+  background:var(--acc)!important; color:#fff!important;
+  font-size:13px!important; font-weight:500!important; letter-spacing:.04em!important; box-shadow:none!important;
+}
+#btnExportGo:hover:not(:disabled){background:var(--acc2)!important; border-color:var(--acc2)!important}
+#helpPop,#readonlyBar{border:1px solid var(--line)!important; background:#fff!important; box-shadow:0 14px 34px -18px rgba(30,25,20,.3)!important; border-radius:10px!important}
+
+/* ---------- 卡片 · 按钮 · 表单：统一为细线白卡 ---------- */
+.card{
+  border:1px solid var(--line)!important; border-radius:10px!important;
+  background:#fff!important;
+  box-shadow:none!important;
+}
+.card>*{box-shadow:none}
+.viewportCard,.verifyPanel,.statBox,.kv>div{box-shadow:none!important}
+.gh{
+  font-family:inherit!important; font-size:14px!important; font-weight:600!important;
+  letter-spacing:.02em!important; color:var(--ink)!important;
+}
+.gh small{font-weight:400!important; color:var(--muted2)!important; letter-spacing:0!important}
+.note{background:#faf9f6!important; border:1px solid var(--line2)!important; border-radius:8px!important; color:var(--muted)!important}
+.note.dark{background:#f4f2ee!important; color:var(--ink)!important; border-color:var(--line)!important}
+.tagx{background:#f4f2ee!important; border-color:var(--line)!important; color:var(--muted)!important; border-radius:5px!important}
+.strip>div{border-color:var(--line)!important; background:#fff!important; border-radius:8px!important}
+
+.btn,.iconbtn,#focusView,.zoomer button{box-shadow:none!important}
+.btn{
+  border:1px solid var(--line)!important; border-radius:7px!important;
+  background:#fff!important; color:var(--ink)!important;
+  font-weight:500!important; letter-spacing:.01em!important;
+}
+.btn:hover:not(:disabled){border-color:#cfc9bc!important; background:#faf9f6!important; transform:none!important}
+.btn.primary,.btn.primary:hover:not(:disabled){
+  background:var(--acc)!important; border-color:var(--acc)!important; color:#fff!important; box-shadow:none!important;
+}
+.btn.primary:hover:not(:disabled){background:var(--acc2)!important; border-color:var(--acc2)!important}
+.btn.ghost{background:transparent!important; border-color:transparent!important}
+.zoomer button,#focusView{background:#fff!important; border-color:var(--line)!important}
+.zoomer button.on{background:var(--ink)!important; color:#fff!important; border-color:var(--ink)!important}
+
+.seg{background:#f0eee9!important; border:1px solid var(--line)!important; border-radius:8px!important; padding:2px!important; gap:2px!important}
+.seg button,.seg button.on{
+  background:transparent!important; border:0!important; border-radius:6px!important;
+  color:var(--muted)!important; box-shadow:none!important; font-weight:400!important;
+}
+.seg button.on{background:#fff!important; color:var(--ink)!important; font-weight:600!important; box-shadow:0 1px 2px rgba(30,25,20,.08)!important}
+
+input[type=text],input[type=search],input[type=number],select,textarea{
+  border-color:var(--line)!important; border-radius:7px!important; background:#fff!important;
+}
+input[type=text]:focus,input[type=search]:focus,input[type=number]:focus,select:focus,textarea:focus{
+  border-color:#b9ad9c!important; outline:none!important; box-shadow:0 0 0 2px #efe9df!important;
+}
+
+/* ---------- 页头：纯文字，替代深色 v5hero ---------- */
+.v6head{padding:28px 2px 16px; margin:0}
+.v6head h1{
+  font-family:"Noto Serif SC","Songti SC","STSong",serif;
+  font-size:clamp(24px,2.3vw,32px); font-weight:700; letter-spacing:.09em;
+  color:var(--ink); line-height:1.3; margin:0 0 10px;
+}
+.v6head p{font-size:14px; line-height:1.85; color:var(--muted); max-width:760px; margin:0}
+@media (max-width:820px){.v6head{padding:18px 2px 12px}.v6head h1{font-size:23px}.v6head p{font-size:13px;line-height:1.75}}
+
+/* ---------- 节点库 · 总览 ---------- */
+#atlasHome>.card{background:transparent!important; border:0!important; border-radius:0!important; padding:0!important}
+.atlasBar{gap:10px 14px!important; margin-bottom:14px!important; align-items:center!important}
+.atlasSearch{max-width:290px!important; flex:1 1 200px!important}
+.atlasSearch input{
+  height:36px!important; padding:0 12px 0 34px!important;
+  border:1px solid var(--line)!important; border-radius:7px!important; background:#fff!important;
+  font-size:13px!important; color:var(--ink)!important; box-shadow:none!important;
+}
+.atlasSearch input:focus{border-color:#b9ad9c!important; box-shadow:0 0 0 3px #efe9df!important}
+.atlasSearch svg{left:11px!important; top:10px!important; width:15px!important; height:15px!important; stroke:#a9a49b!important}
+.catChips{gap:2px!important}
+.catChips button{
+  border:0!important; border-radius:0!important; background:transparent!important;
+  color:var(--muted)!important; padding:7px 10px!important; font-size:13px!important;
+  transition:color .15s!important;
+}
+.catChips button:hover{color:var(--ink)!important; border:0!important}
+.catChips button.on{
+  background:transparent!important; color:var(--ink)!important; font-weight:600!important;
+  border:0!important; box-shadow:inset 0 -2px 0 var(--ink)!important;
+}
+.atlasCount{font-size:12.5px!important; color:var(--muted2)!important; margin-left:auto!important}
+.atlasGrid{grid-template-columns:repeat(auto-fill,minmax(232px,1fr))!important; gap:16px!important}
+.atlasCard{
+  background:#fff!important; border:1px solid var(--line)!important; border-radius:10px!important;
+  box-shadow:none!important; overflow:hidden!important;
+  transition:border-color .15s,box-shadow .15s!important;
+}
+.atlasCard:hover,.atlasCard:focus-visible{
+  transform:none!important; border-color:#c7bfb0!important;
+  box-shadow:0 10px 22px -18px rgba(30,25,20,.4)!important;
+}
+.atlasCard:focus-visible{outline:2px solid #b9ad9c!important; outline-offset:2px}
+.atlasThumb{height:152px!important; background:#f7f5f1!important; border-bottom:1px solid #efede6!important}
+.atlasThumb canvas{filter:none!important}
+.atlasCat{
+  left:10px!important; top:10px!important; padding:2px 7px!important; border-radius:4px!important;
+  background:rgba(255,255,255,.88)!important; color:#6b6760!important; border:1px solid rgba(30,25,20,.06)!important;
+  font-size:10.5px!important; letter-spacing:.06em!important; font-weight:500!important; box-shadow:none!important;
+}
+.atlasNo{display:none!important}
+.atlasParam{
+  right:10px!important; bottom:10px!important; padding:2px 7px!important; border-radius:4px!important;
+  background:#fff!important; color:var(--acc2)!important; border:1px solid #e0d3c2!important;
+  font-size:10.5px!important; letter-spacing:.03em!important; box-shadow:none!important; font-weight:500!important;
+}
+.atlasParam.demo{background:#f6f5f2!important; color:#8a857c!important; border-color:#e6e3dc!important}
+.atlasMeta{padding:12px 14px 13px!important}
+.atlasMeta h3{
+  font-family:"Noto Serif SC","Songti SC","STSong",serif!important;
+  font-size:16px!important; font-weight:700!important; letter-spacing:.05em!important; color:var(--ink)!important;
+}
+.atlasMeta h3 small{font-family:"Microsoft YaHei UI","PingFang SC",sans-serif!important; font-size:11px!important; font-weight:400!important; color:#9a958c!important; letter-spacing:.02em!important}
+.atlasMeta p{margin-top:6px!important; font-size:12.5px!important; line-height:1.68!important; color:#6b6760!important}
+.atlasGo{margin-top:9px!important; font-size:12px!important; color:var(--acc)!important; letter-spacing:.02em!important}
+.atlasCard.cur{border-color:var(--acc)!important; box-shadow:0 0 0 1px var(--acc)!important}
+.atlasCard.cur .atlasThumb:after{
+  left:10px!important; bottom:10px!important; padding:2px 7px!important; border-radius:4px!important;
+  background:var(--acc)!important; color:#fff!important; font-size:10.5px!important; letter-spacing:.03em!important; box-shadow:none!important;
+}
+.atlasEmpty{color:var(--muted)!important; background:#fff!important; border:1px dashed var(--line)!important; border-radius:10px!important}
+
+/* 当前节点提示条 */
+.atlasResume{
+  background:#fff!important; border:1px solid var(--line)!important; border-radius:8px!important;
+  box-shadow:none!important; padding:9px 14px!important; margin:0 0 16px!important; gap:8px 12px!important;
+}
+.atlasResume .arSel{
+  background:transparent!important; padding:0!important; border-radius:0!important;
+  color:var(--muted)!important; font-size:12.5px!important; font-weight:400!important;
+}
+.atlasResume .arSel i{background:#5f8a6e!important}
+.atlasResume .arHint{font-size:12.5px!important; color:var(--muted2)!important; letter-spacing:0!important}
+.atlasResume .arHint b{font-size:12.5px!important; color:var(--ink)!important; font-weight:500!important; letter-spacing:0!important}
+.atlasResume .btn{height:30px!important; min-height:30px!important; padding:0 12px!important; font-size:12.5px!important}
+
+/* ---------- 节点详情 ---------- */
+.adTop{margin:0 2px 16px!important; gap:8px 12px!important}
+.adTop h2{letter-spacing:.07em!important; font-weight:700!important}
+.adTop .btn{padding:0 12px!important; height:32px!important; font-size:12.5px!important}
+.adTop .btn.primary{background:var(--accS)!important; color:var(--acc2)!important; border-color:#e2d5c2!important}
+.adTop .btn.primary:hover{background:#eee6da!important}
+.viewerBox{
+  background:#f7f5f1!important; border:1px solid var(--line)!important; border-radius:10px!important; box-shadow:none!important;
+}
+.vbTools{gap:6px!important}
+.vbTools button{
+  background:#fff!important; border:1px solid var(--line)!important; border-radius:6px!important;
+  color:var(--muted)!important; box-shadow:none!important; font-weight:500!important;
+}
+.vbTools button:hover{border-color:#cfc9bc!important; color:var(--ink)!important}
+.vbTools button.on{background:var(--ink)!important; border-color:var(--ink)!important; color:#fff!important}
+.vbBadge{
+  background:rgba(255,255,255,.82)!important; color:var(--muted)!important;
+  border:1px solid rgba(30,25,20,.06)!important; border-radius:4px!important;
+  font-size:11px!important; letter-spacing:.06em!important; box-shadow:none!important; padding:2px 7px!important;
+}
+.vbExplode{
+  background:#fff!important; border:1px solid var(--line)!important; border-radius:999px!important;
+  box-shadow:none!important; color:var(--muted)!important;
+}
+.vbExplode em{color:var(--ink)!important; font-style:normal!important; font-variant-numeric:tabular-nums}
+.partList{gap:6px!important}
+.partItem{
+  border:1px solid var(--line2)!important; border-radius:8px!important; background:#fff!important;
+  box-shadow:none!important;
+}
+.partItem:hover{background:#faf9f6!important; border-color:#cfc9bc!important}
+.partItem.on{border-color:var(--acc)!important; background:#faf5ee!important; box-shadow:none!important}
+.partItem b{letter-spacing:.03em!important}
+
+.secTitle{margin-bottom:12px!important; gap:8px!important}
+.secTitle:before{display:none!important}
+.secTitle .stT{
+  font-family:"Noto Serif SC","Songti SC","STSong",serif!important;
+  font-size:16px!important; font-weight:700!important; letter-spacing:.08em!important; color:var(--ink)!important;
+}
+.secTitle small{font-size:11.5px!important; color:var(--muted2)!important; letter-spacing:.02em!important}
+.storyText p{
+  font-size:14px!important; line-height:1.95!important; color:#38342e!important; letter-spacing:.01em!important;
+}
+.storyText p:first-child::first-letter{
+  float:none!important; font-size:inherit!important; font-weight:inherit!important; line-height:inherit!important;
+  color:inherit!important; margin:0!important; padding:0!important; font-family:inherit!important;
+}
+.archCard{border:1px solid var(--line)!important; border-radius:10px!important; background:#fff!important; box-shadow:none!important; overflow:hidden}
+.archImg{background:#efede8!important}
+.archImg figcaption{background:rgba(29,28,26,.62)!important; color:#fff!important; font-size:11.5px!important; letter-spacing:.04em!important}
+.archBody h4{font-family:"Noto Serif SC","Songti SC",serif!important; letter-spacing:.05em!important; color:var(--ink)!important}
+.archBody .meta{color:var(--muted2)!important; letter-spacing:.02em!important}
+.archBody p{color:#45413a!important}
+.modernCard{border:1px solid var(--line2)!important; border-radius:8px!important; background:#faf9f6!important; box-shadow:none!important}
+.modernCard h4{letter-spacing:.04em!important; color:var(--ink)!important}
+.modernCard p{color:#5b564e!important}
+.pointsGrid{gap:8px!important}
+.pointCard{
+  border:1px solid var(--line2)!important; border-radius:8px!important; background:#fff!important; box-shadow:none!important;
+}
+.pointCard b{
+  font-family:inherit!important; font-size:13px!important; font-weight:600!important;
+  letter-spacing:.02em!important; color:var(--ink)!important;
+}
+.pointCard b i{display:none!important}
+.pointCard li{color:#45413a!important}
+.pointCard p{color:#45413a!important}
+.tag{
+  border:1px solid var(--line)!important; background:#faf9f6!important; color:#5d584f!important;
+  border-radius:4px!important; box-shadow:none!important; letter-spacing:.02em!important;
+}
+.tag.red{border-color:#e6d9d2!important; background:#faf4f1!important; color:#8a4a33!important}
+.tag.green{border-color:#dfe6e2!important; background:#f4f7f5!important; color:#466054!important}
+.adNoParam{
+  border:1px dashed #d6d0c4!important; border-radius:8px!important; background:#faf9f6!important; box-shadow:none!important;
+}
+.adNoParam b{font-family:inherit!important; font-size:13px!important; font-weight:600!important; color:var(--ink)!important; letter-spacing:.02em!important}
+.adNoParam span{font-size:12.5px!important; color:var(--muted)!important}
+.adFoot{
+  position:sticky!important; bottom:0!important; z-index:20!important;
+  margin-top:18px!important; padding:12px 0 10px!important;
+  border-top:1px solid var(--line)!important;
+  background:rgba(246,245,242,.95)!important;
+  backdrop-filter:blur(8px)!important; -webkit-backdrop-filter:blur(8px)!important;
+  box-shadow:none!important;
+}
+.adFoot .btn{height:38px!important; padding:0 16px!important; font-size:13.5px!important}
+.adFoot .atlasCount{font-size:12.5px!important; color:var(--muted2)!important}
+
+/* ---------- 设计工坊（参数页） ---------- */
+.canvasWrap{background:#f7f5f1!important}
+.v5openGallery{
+  background:#faf9f6!important; border:1px solid var(--line)!important; border-radius:8px!important;
+  padding:9px 11px!important; color:var(--ink)!important; box-shadow:none!important; gap:0!important;
+  transition:border-color .15s,background .15s!important;
+}
+.v5openGallery:hover{border-color:#c7bfb0!important; background:#fff!important; box-shadow:none!important; transform:none!important}
+.v5openGallery .ogBook{display:none!important}
+.v5openGallery b{font-size:12.5px!important; font-weight:600!important; letter-spacing:.03em!important; color:var(--ink)!important}
+.v5openGallery small{font-size:11px!important; color:var(--muted2)!important; margin-top:1px!important}
+.v5openGallery i{color:var(--muted2)!important; font-size:16px!important; opacity:1!important; margin-left:auto!important}
+.jointSeg{gap:8px!important}
+.jointSeg button{
+  background:#fff!important; border:1px solid var(--line)!important; border-radius:8px!important;
+  color:var(--muted)!important; box-shadow:none!important;
+}
+.jointSeg button:hover{background:#faf9f6!important; border-color:#cfc9bc!important}
+.jointSeg button.on,.jointSeg button.on:hover{
+  background:#faf6f0!important; border-color:var(--acc)!important; color:var(--acc2)!important;
+  --joint-fill:#f0e3d1!important; box-shadow:inset 0 0 0 .8px var(--acc)!important;
+}
+.jointSeg button.on b{color:var(--acc2)!important}
+.jointSeg button.on:after{display:none!important}
+.sceneHead h1{font-family:"Noto Serif SC","Songti SC",serif!important; letter-spacing:.06em!important; font-weight:700!important; color:var(--ink)!important}
+
+.paramNav{
+  background:#f0eee9!important; border:1px solid var(--line)!important; border-radius:8px!important; padding:3px!important;
+}
+.paramNav button{border-radius:6px!important; color:var(--muted)!important; font-weight:500!important; box-shadow:none!important}
+.paramNav button[aria-pressed=true]{
+  background:#fff!important; color:var(--ink)!important; font-weight:600!important; box-shadow:0 1px 2px rgba(30,25,20,.08)!important;
+}
+
+/* 左栏参数清单：去掉药丸/渐变，改细线 */
+#railLeft .card{border-radius:10px!important}
+#railLeft label,#railLeft .row{color:#45413a}
+
+/* ---------- 组装设计 ---------- */
+.asmTabs{
+  display:inline-flex!important; background:#f0eee9!important; border:1px solid var(--line)!important;
+  border-radius:8px!important; padding:3px!important; gap:2px!important; margin-bottom:14px!important;
+}
+.asmTabs button{border-radius:6px!important; color:var(--muted)!important; font-size:13px!important; letter-spacing:.02em!important; padding:7px 16px!important; box-shadow:none!important}
+.asmTabs button.on{background:#fff!important; color:var(--ink)!important; font-weight:600!important; box-shadow:0 1px 2px rgba(30,25,20,.08)!important}
+.tplChip{
+  border:1px solid var(--line)!important; border-radius:8px!important; background:#fff!important;
+  color:var(--ink)!important; box-shadow:none!important;
+}
+.tplChip b{font-weight:600!important; letter-spacing:.03em!important}
+.tplChip span{color:var(--muted2)!important}
+.tplChip:hover{border-color:#c7bfb0!important}
+.tplChip.on{background:var(--ink)!important; border-color:var(--ink)!important; color:#fff!important}
+.tplChip.on span{color:#b9b4aa!important}
+.asmStep{
+  border:1px solid var(--line2)!important; border-radius:8px!important; background:#fff!important;
+  box-shadow:none!important;
+}
+.asmStep b{color:var(--ink)!important; font-weight:600!important}
+.asmStep span{color:var(--muted)!important}
+.asmStep i{background:#f0eee9!important; color:var(--muted)!important; font-family:inherit!important; font-size:11.5px!important}
+.asmStep.cur{border-color:var(--acc)!important; background:#faf6f0!important; box-shadow:inset 2px 0 0 var(--acc)!important}
+.asmStep.cur i{background:var(--acc)!important; color:#fff!important}
+.asmStep.done i{background:#e7efe9!important; color:#3f6653!important}
+.asmStep.done.cur i{background:var(--acc)!important; color:#fff!important}
+.asmProgress{background:#efede8!important}
+.asmProgress i{background:var(--acc)!important}
+.asmInfoCard{border:1px dashed #d6d0c4!important; border-radius:8px!important; background:#faf9f6!important; color:#45413a!important}
+.asmInfoCard b{color:var(--ink)!important; font-family:inherit!important; font-weight:600!important; letter-spacing:.03em!important}
+.fRange .lbl{color:var(--muted)!important}
+.fRange .lbl b{color:var(--ink)!important; font-weight:600!important}
+.fChecks label{border:1px solid var(--line)!important; background:#fff!important; border-radius:7px!important; color:#45413a!important}
+.fChecks label:has(input:checked){border-color:var(--acc)!important; background:#faf6f0!important; color:var(--acc2)!important}
+.fChecks input{accent-color:var(--acc)!important}
+.statBox{border:1px solid var(--line2)!important; border-radius:8px!important; background:#fff!important}
+.statBox span{color:var(--muted2)!important; letter-spacing:.04em!important}
+.statBox b{font-family:inherit!important; font-size:18px!important; font-weight:600!important; color:var(--ink)!important; font-variant-numeric:tabular-nums}
+.statBox b small{color:var(--muted2)!important}
+.formSeg button{border:1px solid var(--line)!important; background:#fff!important; border-radius:7px!important; color:#45413a!important}
+.formSeg button.on{background:var(--ink)!important; border-color:var(--ink)!important; color:#fff!important}
+.asmViewer,.innMiniViewer,.genCanvasWrap{background:#f7f5f1!important; border:1px solid var(--line)!important; border-radius:10px!important}
+
+/* ---------- 创新应用 ---------- */
+.innCard{
+  border:1px solid var(--line)!important; border-radius:10px!important; background:#fff!important; box-shadow:none!important;
+}
+.innCard .innImg{background:#efede8!important}
+.innCard:hover .innImg img{transform:none!important}
+.innCard .innImg span{
+  left:12px!important; top:12px!important; border-radius:4px!important;
+  background:rgba(255,255,255,.9)!important; color:#45413a!important;
+  font-size:11px!important; letter-spacing:.06em!important; padding:2px 7px!important; box-shadow:none!important;
+}
+.innCard h3{font-family:"Noto Serif SC","Songti SC",serif!important; font-size:18px!important; letter-spacing:.06em!important; color:var(--ink)!important}
+.innCard .src{color:var(--muted2)!important; letter-spacing:.02em!important}
+.innCard p{color:#45413a!important; line-height:1.85!important}
+.innCard li{color:var(--muted)!important}
+.innCard li:before{color:var(--acc)!important}
+.innGen{
+  border:1px solid var(--line)!important; border-radius:10px!important;
+  background:#fff!important; box-shadow:none!important; margin-top:16px!important;
+}
+.genCtl .patRow button{border:1px solid var(--line)!important; background:#fff!important; border-radius:7px!important; color:#45413a!important}
+.genCtl .patRow button.on{background:var(--ink)!important; border-color:var(--ink)!important; color:#fff!important}
+.genNote{font-size:12px!important; line-height:1.8!important; color:var(--muted)!important; background:#faf9f6!important; border:1px solid var(--line2)!important; border-radius:8px!important}
+.innQuote{
+  border-left:2px solid var(--acc)!important; padding:2px 0 2px 14px!important;
+  font-family:inherit!important; font-size:14px!important; line-height:1.9!important; color:#45413a!important; letter-spacing:.01em!important;
+}
+
+/* ---------- 其他页面（图样/工艺/协同/知识/闭环/档案/智能设计）小修 ---------- */
+.shell{background:transparent!important}
+.pageHead,.ph h1,.paneHead h1{letter-spacing:.05em!important}
+.foot{
+  border-top:1px solid var(--line)!important; background:transparent!important;
+  color:var(--muted2)!important; font-size:12px!important; letter-spacing:.02em!important;
+}
+.toast{border-radius:8px!important; box-shadow:0 10px 22px -12px rgba(30,25,20,.35)!important}
+.modal .box,.modalBox{border-radius:10px!important; box-shadow:0 24px 50px -24px rgba(30,25,20,.4)!important}
+
+/* 远程图片加载失败时的占位（V6 脚本会给 <img> 父级加 .imgFallback） */
+.imgFallback{position:relative; background:
+  repeating-linear-gradient(45deg,rgba(120,100,70,.05) 0 8px,transparent 8px 16px),#f1eee8!important}
+.imgFallback img{opacity:0!important}
+.imgFallback:after{
+  content:attr(data-fb); position:absolute; left:50%; top:50%; transform:translate(-50%,-50%);
+  font-size:12px; letter-spacing:.08em; color:#9a958c; white-space:nowrap; pointer-events:none;
+}
+/* ---------- 响应式：窄屏恢复两行顶栏（品牌行 + 页签行） ---------- */
+@media (max-width:1310px){.chip{display:none!important}}
+@media (max-width:1080px){
+  .top{height:var(--top)!important; min-height:0!important; flex-wrap:wrap!important; gap:0!important; padding:7px 16px 0!important}
+  .nav{order:3!important; flex:1 0 100%!important; align-self:auto!important; height:43px!important; margin:0!important}
+  .nav button{height:43px!important}
+  .topact{margin-left:auto!important}
+}
+@media (max-width:820px){
+  .top{padding:6px 12px 0!important}
+  .v6head{padding-top:16px}
+}
+
+
+/* ===== V7 build ===== */
+/* =====================================================================
+   V7 · 结构整合
+   1) 设计工坊子视图切换条（工作台 / 图样 / 工艺 + 闭环入口）
+   2) 知识档案合并页：模板库更宽
+   ===================================================================== */
+#v7SubBar{display:flex;align-items:center;justify-content:space-between;gap:10px 14px;flex-wrap:wrap;margin:0 0 12px}
+#v7SubBar[hidden]{display:none!important}
+.shell[data-page="design"] #v7SubBar{grid-column:1/-1}
+.v7subtabs{display:inline-flex;background:#f0eee9;border:1px solid var(--line);border-radius:8px;padding:3px;gap:2px}
+.v7subtabs button{border:0;background:transparent;border-radius:6px;padding:6px 18px;font-size:13px;color:var(--muted);cursor:pointer;font-weight:500;line-height:1.45}
+.v7subtabs button:hover{color:var(--ink)}
+.v7subtabs button.on{background:#fff;color:var(--ink);font-weight:600;box-shadow:0 1px 2px rgba(30,25,20,.08)}
+.v7loopbtn{border:1px solid var(--acc);background:var(--acc);color:#fff;border-radius:7px;padding:6px 14px;font-size:13px;font-weight:500;letter-spacing:.02em;cursor:pointer;line-height:1.5;white-space:nowrap}
+.v7loopbtn:hover{background:var(--acc2);border-color:var(--acc2)}
+@media (max-width:560px){
+  .v7subtabs{flex:1 1 auto;justify-content:space-between}
+  .v7subtabs button{padding:6px 10px;flex:1}
+  .v7loopbtn{flex:1 1 100%;text-align:center}
+}
+
+/* 模板库（并入知识档案后占满整行） */
+#tplList{grid-template-columns:repeat(auto-fill,minmax(196px,1fr))!important;gap:10px!important}
+.tpl{border:1px solid var(--line)!important;border-radius:8px!important;background:#faf9f6!important;padding:11px 12px!important;min-height:100px!important}
+.tpl:hover{border-color:var(--acc)!important;background:#fff!important;transform:none!important}
+.tpl b{font-size:13px!important;font-weight:600!important;color:var(--ink)!important}
+.tpl em{color:var(--acc2)!important;letter-spacing:.02em!important;font-weight:500!important}
+.kbEmpty{color:var(--muted)!important}
+
+/* Product workspace 6.1: calm material palette, task-first controls, no lecture copy. */
+:root{--bg:#f3f0e9;--bg2:#eae6dc;--panel:#fffefa;--panel2:#f8f6f0;--ink:#242b26;--muted:#626960;--muted2:#747970;--line:#dddcd2;--line2:#e9e6df;--acc:#6b513c;--acc2:#503b2a;--accS:#efe6da;--deep:#29392f;--focus:#47765b}
+body{background:var(--bg)!important;color:var(--ink)!important;font-family:"Microsoft YaHei UI","PingFang SC",system-ui,sans-serif!important;font-size:13px!important}
+header{border-bottom:1px solid #d6d7cb!important;background:#fffefa!important}
+#nav button{font-weight:500!important;color:#566058!important}
+#nav button.on{color:#263c2e!important;font-weight:700!important;border-bottom-color:#395943!important}
+#nav button:focus-visible,.btn:focus-visible,.product-guide:focus-visible,.atlasCard:focus-visible{outline:2px solid var(--focus)!important;outline-offset:3px!important}
+.card{background:#fffefa!important;border:1px solid var(--line)!important;border-radius:12px!important}
+.gh,.secTitle{font-weight:650!important;color:#293b30!important;letter-spacing:0!important}
+.gh{min-height:36px!important}
+.btn,.product-guide{border-radius:8px!important;text-decoration:none!important;min-height:34px!important}
+.btn.primary,.v7loopbtn{background:#344e3c!important;color:#fff!important;border:1px solid #344e3c!important}
+.btn.primary:hover,.v7loopbtn:hover{background:#243f2c!important}
+.product-guide{display:inline-flex;align-items:center;padding:0 9px;font-size:12px;color:#515e53;white-space:nowrap}
+.v6head{display:flex;align-items:center;justify-content:space-between;padding:10px 0 15px!important}
+.v6head h1{font-family:"Microsoft YaHei UI","PingFang SC",sans-serif!important;font-size:clamp(22px,2vw,30px)!important;letter-spacing:.015em!important;line-height:1.35!important;margin:0!important}
+.atlasGrid{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))!important;gap:14px!important}
+.atlasCard{border-radius:13px!important;border:1px solid #d9d8cd!important;background:#fffefa!important}
+.atlasThumb{height:clamp(135px,11.4vw,190px)!important;background:#eae8dc!important;border-bottom:1px solid #e2dfd3!important}
+.atlasMeta{padding:13px 14px!important;display:flex!important;align-items:center;justify-content:space-between;gap:8px}
+.atlasMeta h3{font-family:"Microsoft YaHei UI","PingFang SC",sans-serif!important;font-size:15px!important;letter-spacing:0!important;line-height:1.35!important}
+.atlasGo{font-size:11px!important;color:#476148!important;white-space:nowrap}
+.atlasCat{background:rgba(255,254,250,.9)!important;color:#566157!important}
+.atlasParam{background:#fffefa!important;color:#4b624a!important;border-color:#bcc8b7!important}
+.atlasParam.demo{color:#666c61!important;border-color:#cfd1c9!important}
+.atlasCard.cur{border-color:#416048!important;box-shadow:0 0 0 1px #416048!important}
+.atlasCard.cur .atlasThumb:after{background:#344e3c!important}
+.atlasResume{background:#e9ede4!important;border-color:#d5ded0!important;margin-bottom:12px!important}
+.atlasResume .arHint{display:none!important}
+.atlasResume .btn{background:#fffefa!important;color:#344e3c!important}
+.atlasSearch input{height:42px!important}
+.catChips button{min-height:39px!important}
+.v7subtabs{padding:4px!important;border-radius:11px!important;background:#e6e8df!important;border-color:#d6dbd0!important}
+.v7subtabs button.on{background:#fffefa!important;color:#354d39!important}
+#sectionNav{border:1px solid #d9ddd3!important;border-radius:12px!important;background:#fffefa!important;gap:8px!important}
+#sectionNav div{min-width:0;overflow:auto;scrollbar-width:thin}
+#sectionNav [data-product-current="true"]{background:#344e3c!important;color:#fff!important;border-color:#344e3c!important;border-radius:8px!important}
+[data-product-hidden]{display:none!important}
+.product-details{border:1px solid var(--line);border-radius:9px;background:#faf9f3;margin-top:12px;padding:9px 12px}
+.product-details>summary,.mathPanel>summary{cursor:pointer;font-weight:600;color:#405348}
+.product-details[open]>summary{margin-bottom:8px}
+#agentFlow{gap:9px!important;margin:12px 0!important}
+#agentFlow .ag{background:#f3f5ee!important;min-height:64px!important;border:1px solid #d6ded0!important;display:flex!important;align-items:center;gap:9px}
+#agentFlow .agid{background:#dbe4d6!important;color:#34513b!important;font-size:12px!important}
+#agentFlow .agname{font-size:12px!important}
+#agentFlow .ag.done{border-color:#6c8d73!important}
+#agentResult .rec{border:1px solid #c5d5c1!important;background:#ecf1e8!important;border-radius:12px!important}
+#pane-ai #agentLog{max-height:520px;overflow:auto}
+#pane-ai .paretoWrap{background:#f9faf5!important;border-color:#dbe1d4!important}
+#pane-design .canvasWrap,.viewerBox{background:#e8e6dc!important;border-color:#d5d7c8!important}
+#pane-design .viewportCard{box-shadow:0 12px 30px -28px #364939!important}
+#pane-design .hudBR{font-size:11px!important;color:#596359!important}
+.adTop{margin-bottom:16px!important}
+.adFoot{background:#fffefa!important;border-radius:11px!important;position:sticky;bottom:10px;z-index:3;border:1px solid var(--line);padding:10px 14px!important;box-shadow:0 4px 22px #263c2e12}
+.adFoot a{display:inline-flex;align-items:center}
+#pane-innovate .innGen,#pane-innovate .card{margin-top:8px!important}
+#pane-innovate h1{margin-bottom:0!important}
+#pane-know .card .gh>span:not([id]){font-size:11px!important}
+#pane-team .card .gh{color:#354d39!important}
+footer{font-size:11px!important;color:#697269!important}
+@media(max-width:720px){
+  .atlasGrid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+  .atlasThumb{height:126px!important}
+  .atlasMeta{padding:10px!important;display:block!important}
+  .atlasMeta h3{font-size:14px!important}
+  .atlasGo{display:block;margin-top:5px!important}
+  .product-guide{padding:0 6px!important}
+  #agentFlow{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  #sectionNav{flex-wrap:wrap!important;justify-content:flex-start!important}
+  #sectionNav div{width:100%;max-width:100%}
+  .adFoot{position:static!important}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important}}
+
+
+#agentFlow{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;margin:9px 0 12px!important}
+#agentFlow .ag{min-height:48px!important;padding:8px!important;gap:6px!important}
+#agentFlow .agname{font-size:11.5px!important}
+#agentResult .recB{display:flex!important;flex-direction:column;gap:8px!important}
+#agentResult .recB .product-details{margin-top:0}
+#agentResult .risk-card{background:#fffefa!important;border:1px solid #dfdbd0!important;border-radius:8px!important;padding:10px 12px!important}
+#agentResult .risk-card ul{margin:5px 0 0 13px!important}
+.ai-advanced{margin-top:10px!important}
+.ai-advanced[open]>.aiGrid{margin-top:10px}
+#aiText{min-height:56px!important;height:58px!important}
+#btnExportGo,#btnRunAgents{background:#344e3c!important;border-color:#344e3c!important}
+#jointNote[hidden]{display:none!important}
+#pane-innovate .genNote{margin-top:8px!important}
+@media(max-width:720px){
+ #nav{display:flex!important;overflow-x:auto!important;gap:0!important;scrollbar-width:thin}
+ #nav button{font-size:11.5px!important;padding-inline:6px!important;min-width:0!important;flex:1 0 auto!important}
+ #agentFlow{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:6px!important}
+ #agentFlow .ag{min-height:40px!important}
+ .atlasBar{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;gap:8px!important}
+ .atlasSearch{grid-column:1;grid-row:1;max-width:none!important;width:100%}
+ .atlasCount{white-space:nowrap}
+ .atlasBar .atlasCount{grid-column:2;grid-row:1}
+ .catChips{grid-column:1/-1;grid-row:2;display:flex!important;flex-wrap:nowrap!important;min-width:0;overflow-x:auto;scrollbar-width:thin}
+ .catChips button{white-space:nowrap!important;flex-shrink:0}
+ .atlasResume{flex-wrap:nowrap!important;padding:7px 10px!important}
+ .atlasResume .arBtns{width:auto!important;margin-left:auto!important}
+ .atlasResume .arBtns .btn{flex:none!important}
+ .v6head{padding:8px 0 10px!important}
+ #v7SubBar{gap:6px!important}
+}
+
 </style>
 </head>
 <body>
@@ -1450,31 +2055,27 @@ input[type=range]{accent-color:#9a5628}
   </div>
   <nav class="nav" id="nav" aria-label="设计工作区">
     <button data-tab="design" class="on">设计工坊</button>
-    <button data-tab="draft">图样</button>
-    <button data-tab="craft">工艺</button>
+    <button data-tab="know">知识档案</button>
     <button data-tab="ai">智能设计</button>
-    <button data-tab="team">协同</button>
-    <button data-tab="know">知识</button>
-    <button data-tab="loop">闭环</button>
-    <button data-tab="archive">档案</button>
     <button data-tab="assembly">组装设计</button>
     <button data-tab="innovate">创新应用</button>
+    <button data-tab="team">协作记录</button>
   </nav>
   <div class="topact">
     <button class="iconbtn" id="btnUndo" title="撤销（Ctrl+Z）" disabled>↶</button>
     <button class="iconbtn" id="btnRedo" title="重做（Ctrl+Y）" disabled>↷</button>
     <button class="iconbtn" id="btnHelp" title="快捷键">?</button>
     <span class="chip" id="statusChip" role="status"><i></i><span id="statusTxt">参数合法</span></span>
-    <button class="btn sm ghost" title="运行系统自检" id="btnSelfTest">自检</button>
+    <button class="btn sm ghost" title="运行系统自检" id="btnSelfTest">自检</button><a class="product-guide" href="docs/user-guide.html" target="_blank" rel="noopener" title="独立说明书">说明书 ↗</a>
     <button class="btn sm primary" id="btnExportGo">导出</button>
   </div>
 </header>
 <div class="helppop" id="helpPop" hidden>
   <h5>快捷键</h5>
-  <div class="rowx"><span>切换页面</span><span><kbd>1</kbd>–<kbd>8</kbd></span></div>
+  <div class="rowx"><span>切换页面</span><span><kbd>1</kbd>–<kbd>5</kbd></span></div>
   <div class="rowx"><span>撤销 / 重做</span><span><kbd>Ctrl</kbd>+<kbd>Z</kbd> / <kbd>Y</kbd></span></div>
   <div class="rowx"><span>复位视角</span><span><kbd>R</kbd></span></div>
-  <div class="rowx"><span>运行协同设计</span><span><kbd>Ctrl</kbd>+<kbd>Enter</kbd></span></div>
+  <div class="rowx"><span>运行智能设计</span><span><kbd>Ctrl</kbd>+<kbd>Enter</kbd></span></div>
   <div class="rowx"><span>关闭本面板</span><span><kbd>Esc</kbd></span></div>
 </div>
 
@@ -1484,6 +2085,14 @@ input[type=range]{accent-color:#9a5628}
 </div>
 
 <main class="shell" data-page="design">
+  <div id="v7SubBar" hidden>
+    <div class="v7subtabs" role="tablist" aria-label="设计工坊视图">
+      <button type="button" data-sub="workbench" class="on">工作台</button>
+      <button type="button" data-sub="draft">图样</button>
+      <button type="button" data-sub="craft">工艺</button>
+    </div>
+    <button type="button" class="v7loopbtn" id="v7LoopBtn">交付检查 →</button>
+  </div>
   <div id="sectionNav" hidden></div>
   <!-- ========== 左栏：参数 ========== -->
   <aside class="rail" id="railLeft" aria-label="设计参数"></aside>
@@ -1532,34 +2141,25 @@ input[type=range]{accent-color:#9a5628}
       </div>
 
       <details class="card explain mathPanel"><summary>计算依据与尺寸关系</summary>
-        <p>本系统把一件榫卯节点拆成「参数 → 几何 → 校核 → 备料」四步。所有尺寸由下列算式在本地重算，同一组参数在任何机器上得到同一结果，不依赖服务端。</p>
+
         <div class="formula" id="formulaBox"></div>
-        <p style="color:var(--muted);font-size:12px">拖动左侧任一参数，三维视图、图样、校核与备料会同时刷新；数值越界会收敛到合法区间并在顶部提示，不做静默截断。</p>
+
       </details>
     </div>
 
     <!-- 图样 -->
-    <!-- ==================== V5 · 节点图鉴 ==================== -->
+    <!-- ==================== V5 · 节点库 ==================== -->
     <div class="pane v5pane" id="pane-atlas" hidden>
       <div id="atlasHome">
-        <div class="v5hero">
-          <span class="v5seal">榫卯<br>图鉴</span>
-          <span class="v5eyebrow">STEP 1 · 先识榫卯 · 再调参数</span>
-          <h1>十八式榫卯<em>·</em>看懂了再上手</h1>
-          <p>这里是设计工坊的第一步。<b>先挑节点</b>：点开任一式，拖动旋转、拉杆拆解、点选构件，读它背后的文化故事与在古建、器物里的应用；<b>看懂了再选用</b>，一键进入参数工作台调尺寸、看受力校核与工艺排样。标有「可调参」的 7 式可直接参数化设计，其余为结构示意。</p>
-          <div class="v5heroStats">
-            <div><b>18</b><span>节点类型</span></div>
-            <div><b>6</b><span>结构类别</span></div>
-            <div><b>7000<small>年</small></b><span>可追溯的榫卯源流</span></div>
-            <div><b>360°</b><span>可拆解交互模型</span></div>
-          </div>
+        <div class="v6head">
+          <h1>榫卯节点库</h1>
         </div>
         <div class="atlasResume" id="atlasResume"></div>
         <div class="card" style="padding:16px 18px 18px">
           <div class="atlasBar">
             <div class="atlasSearch">
               <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-              <input id="atlasQ" type="search" placeholder="搜索节点 / 建筑 / 用途：燕尾、圈椅、应县木塔…" aria-label="搜索榫卯节点">
+              <input id="atlasQ" type="search" placeholder="搜索节点、建筑或用途" aria-label="搜索榫卯节点">
             </div>
             <div class="catChips" id="atlasCats"></div>
             <span class="atlasCount" id="atlasCount"></span>
@@ -1572,16 +2172,13 @@ input[type=range]{accent-color:#9a5628}
 
     <!-- ==================== V5 · 组装设计 ==================== -->
     <div class="pane v5pane" id="pane-assembly" hidden>
-      <div class="v5hero" style="padding:26px 30px 22px;margin-bottom:14px">
-        <span class="v5seal">组装<br>工坊</span>
-        <span class="v5eyebrow">TENG MU ASSEMBLY · 组装设计</span>
-        <h1>拆开看结构，<em>合上是器物</em></h1>
-        <p>七套复杂榫卯模板：从六通鲁班锁、燕尾木盒，到明式方凳、十字枨方桌、夹头榫平头案、柱头斗栱与冰裂纹窗棂——按「上一步 / 下一步」一步一步装起来；或者进入「自由拼装」，自己选形制、拖尺寸、勾构件，实时生成一张属于你的榫卯家具。点击任意构件，看它的做法说明。</p>
+      <div class="v6head">
+        <h1>榫卯组装</h1>
       </div>
 
       <div class="asmTabs" id="asmTabs" role="tablist">
-        <button type="button" data-asm="tpl" class="on" role="tab">经典模板 · 分步组装</button>
-        <button type="button" data-asm="free" role="tab">自由拼装 · 我的设计</button>
+        <button type="button" data-asm="tpl" class="on" role="tab">经典模板</button>
+        <button type="button" data-asm="free" role="tab">自由拼装</button>
       </div>
 
       <div id="asmTpl">
@@ -1596,8 +2193,8 @@ input[type=range]{accent-color:#9a5628}
             <div class="asmCtl">
               <button type="button" class="btn" id="asmPrev">‹ 上一步</button>
               <button type="button" class="btn primary" id="asmNext">下一步 ›</button>
-              <button type="button" class="btn" id="asmAuto">▶ 自动组装</button>
-              <button type="button" class="btn" id="asmReset">↺ 重置</button>
+              <button type="button" class="btn" id="asmAuto">自动组装</button>
+              <button type="button" class="btn" id="asmReset">重置</button>
               <span class="atlasCount" id="asmStepLbl" style="margin-left:auto"></span>
             </div>
             <div class="asmProgress"><i id="asmBar"></i></div>
@@ -1621,9 +2218,9 @@ input[type=range]{accent-color:#9a5628}
               <div class="vbExplode"><label>拆解</label><input type="range" id="freeExplode" min="0" max="100" value="0" aria-label="拆解程度"><em id="freeExplodeV">0%</em></div>
             </div>
             <div class="asmCtl">
-              <button type="button" class="btn primary" id="freePlay">▶ 分步组装演示</button>
-              <button type="button" class="btn" id="freeRandom">🎲 随机灵感</button>
-              <button type="button" class="btn" id="freeReset">↺ 复位</button>
+              <button type="button" class="btn primary" id="freePlay">分步演示</button>
+              <button type="button" class="btn" id="freeRandom">换一组</button>
+              <button type="button" class="btn" id="freeReset">复位</button>
             </div>
             <div class="statGrid" id="freeStats"></div>
             <div class="asmInfoCard" id="freeInfo">选择形制、拖动尺寸，再勾选你想加入的构件——系统会实时生成结构模型，并按「腿足 → 横枨 → 牙条 → 面板」自动排出装配顺序。</div>
@@ -1662,70 +2259,11 @@ input[type=range]{accent-color:#9a5628}
 
     <!-- ==================== V5 · 创新应用 ==================== -->
     <div class="pane v5pane" id="pane-innovate" hidden>
-      <div class="v5hero">
-        <span class="v5seal">创新<br>演绎</span>
-        <span class="v5eyebrow">FROM HERITAGE TO FUTURE · 榫卯的当代表达</span>
-        <h1>老手艺，<em>新活法</em></h1>
-        <p>榫卯没有停在古建筑的梁架里。它正在变成可以自己动手的玩具、可以定制的家具、甚至可以盖楼的工程技术：家具设计师把接缝做成拼花，玩具设计师把鲁班锁做成积木，结构工程师用互锁榫接造起七层全木构大楼……</p>
+      <div class="v6head">
+        <h1>创新工具</h1>
       </div>
 
-      <div class="innGrid">
-        <article class="innCard">
-          <div class="innImg"><img src="assets/v5/jiweimu.jpg" alt="燕尾榫木盒" loading="lazy"><span>01 · 榫卯家具</span></div>
-          <div class="innBody">
-            <h3>装饰性榫接 · 让接缝成为花纹</h3>
-            <div class="src">Yao 等 · SIGGRAPH 2017 · ACM TOG《Interactive Design and Stability Analysis of Decorative Joinery for Furniture》</div>
-            <p>2017 年，加州大学伯克利分校、Adobe Research 等机构的研究者提出「装饰性榫接」：不再把榫头藏在木头里，而是让两种颜色的木料咬合成枝桠、闪电、云水一样的拼花线条，同时用算法分析每一处接头的稳定性——「好看」与「结实」一起算。</p>
-            <ul>
-              <li>把功能性的榫卯接缝，变成桌面与柜面上的图形语言</li>
-              <li>参数化生成拼花 + 结构稳定性分析，手工做不到的复杂度交给算法</li>
-              <li>文末的「装饰榫接生成器」正是这个思路的简化互动版，可换样式、调密度</li>
-            </ul>
-          </div>
-        </article>
 
-        <article class="innCard">
-          <div class="innImg"><img src="assets/v5/jimu.jpg" alt="儿童榫卯积木" loading="lazy"><span>02 · 榫卯玩具</span></div>
-          <div class="innBody">
-            <h3>鲁班锁与榫卯积木 · 手脑并用</h3>
-            <div class="src">益智玩具 · 结构教具 · 文创产品</div>
-            <p>鲁班锁（孔明锁）用六根或更多带缺口的木条，沿三轴互扣成一个整体，不用一根钉、一滴胶。拆开它要找到「锁钥」，装回去又要每一步恰到好处——这正是「交叉互扣」最直观的教具。今天的榫卯积木把古建筑的柱、梁、斗栱做成可拼搭的零件，让孩子在游戏里理解结构。</p>
-            <ul>
-              <li>六根方条三轴互扣：拆装顺序唯一，训练空间思维</li>
-              <li>榫卯积木：把斗栱、窗棂、栏杆变成可拼搭的模块</li>
-              <li>下方「鲁班锁 3D 拆装」可拖动旋转、拉杆分解，看清六根的位置关系</li>
-            </ul>
-          </div>
-        </article>
-
-        <article class="innCard">
-          <div class="innImg"><img src="assets/v5/tamedia.jpg" alt="Tamedia 木构办公楼" loading="lazy"><span>03 · 现代木构建筑</span></div>
-          <div class="innBody">
-            <h3>Tamedia 办公楼 · 七层全木构的榫卯</h3>
-            <div class="src">瑞士苏黎世 · 2013 年完工 · 坂茂（Shigeru Ban）与结构工程师 Hermann Blumer</div>
-            <p>这座七层办公楼的主体是胶合层压木梁柱，梁与柱之间以互锁的榫接方式相连，没有使用金属紧固件。梁端做成卵形穿孔，既减轻自重、又让管线穿过——古建筑里「以木咬木」的智慧，在高性能工程木与数控加工的支持下，回到了城市天际线。</p>
-            <ul>
-              <li>胶合层压木（Glulam）+ 数控加工，让大截面木构件的榫接成为可能</li>
-              <li>节点可拆、材料可回收，木构建筑成为一种「碳储存」</li>
-              <li>从应县木塔到 Tamedia：榫卯从「传统工艺」变成「现代工程」</li>
-            </ul>
-          </div>
-        </article>
-
-        <article class="innCard">
-          <div class="innImg"><img src="assets/v5/quanyi.jpg" alt="明式圈椅" loading="lazy"><span>04 · 新中式家具</span></div>
-          <div class="innBody">
-            <h3>明式语汇的当代转译 · 外露即装饰</h3>
-            <div class="src">圈椅 / 平头案 / 燕尾盒 / 榫卯文创</div>
-            <p>当代设计师不再把榫卯藏起来：明榫、燕尾、楔钉被刻意留在表面，成为家具的「结构装饰」；数控开榫让配合精度达到 0.1 mm，手工需要数日修配的燕尾盒，今天可以批量生产，却依然保留着手作的呼吸感。</p>
-            <ul>
-              <li>「明榫」外露：让结构本身说话，成为新中式最鲜明的符号</li>
-              <li>木色对比：浅色白蜡 + 深色胡桃，接缝即纹样</li>
-              <li>可拆装、可维修、可回收：榫卯的「可持续」基因</li>
-            </ul>
-          </div>
-        </article>
-      </div>
 
       <div class="innGen" style="margin-top:16px">
         <div style="min-width:0">
@@ -1733,8 +2271,8 @@ input[type=range]{accent-color:#9a5628}
           <div class="genCanvasWrap"><canvas id="genCanvas" aria-label="装饰榫接拼花预览"></canvas></div>
         </div>
         <div class="genCtl">
-          <div class="innQuote">「两根木料的接缝，也可以成为家具上最美的线条。」</div>
-          <p style="font-size:13px;line-height:1.9;color:#5a4a3a;text-align:justify">把不同颜色的木料按图案咬合在一起，接缝本身就是纹样——这就是「装饰性榫接」。下面这个简化生成器可以换样式、调密度与木色对比：每换一次，都是一版属于你的桌面拼花。</p>
+
+
           <div>
             <div style="font-size:12px;letter-spacing:1px;color:#9b8468;margin-bottom:6px">装饰拼花样式</div>
             <div class="patRow" id="genPats">
@@ -1748,26 +2286,26 @@ input[type=range]{accent-color:#9a5628}
           <div class="fRange"><span class="lbl">拼花密度 <b id="genDv">72%</b></span><input type="range" id="genD" min="40" max="100" value="72" aria-label="拼花密度"></div>
           <div class="fRange"><span class="lbl">木色对比 <b id="genCv">60%</b></span><input type="range" id="genC" min="0" max="100" value="60" aria-label="木色对比"></div>
           <div style="display:flex;gap:8px;flex-wrap:wrap">
-            <button type="button" class="btn" id="genSeed">🎲 换一版</button>
-            <button type="button" class="btn" id="genSave">⬇ 保存 PNG</button>
+            <button type="button" class="btn" id="genSeed">换一版</button>
+            <button type="button" class="btn" id="genSave">保存 PNG</button>
           </div>
-          <div class="genNote">拼花只占桌面 3–4 mm 深，结构仍由芯板与边框承担——「好看」不能牺牲「结实」，这正是装饰榫接稳定性分析的出发点。</div>
+          <div class="genNote">装饰预览；不提供实际结构强度验证。</div>
         </div>
       </div>
 
       <div class="card" style="margin-top:16px;padding:18px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:18px;align-items:center" id="burrWrap">
         <div style="min-width:0">
-          <div class="secTitle" style="margin-bottom:8px"><span class="stT">动手试试：鲁班锁 3D 拆装</span> <small>六根 · 三轴互扣</small></div>
+          <div class="secTitle" style="margin-bottom:8px"><span class="stT">鲁班锁拆装</span> <small>六根 · 三轴互扣</small></div>
           <div class="innMiniViewer"><canvas id="innBurr" aria-label="鲁班锁三维模型"></canvas></div>
           <div class="asmCtl" style="margin-top:10px">
-            <button type="button" class="btn primary" id="burrPlay">▶ 播放分解</button>
+            <button type="button" class="btn primary" id="burrPlay">播放分解</button>
             <span style="font-size:12px;color:#8b7660">拖动旋转 · 滚轮缩放 · 双击复位</span>
           </div>
           <div class="fRange" style="margin-top:6px"><span class="lbl">拆解程度 <b id="burrExplodeV">0%</b></span><input type="range" id="burrExplode" min="0" max="100" value="0" aria-label="拆解程度"></div>
         </div>
         <div style="min-width:0">
           <img src="assets/v5/lubansuo2.jpg" alt="红木鲁班锁" loading="lazy" style="width:100%;max-height:190px;object-fit:cover;border-radius:14px;border:1px solid #e6dac6;display:block;margin-bottom:12px">
-          <p style="font-size:13.5px;line-height:1.9;color:#54463a;text-align:justify">六根方条截面相同、缺口各异：两根沿 X、两根沿 Y、两根沿 Z 互扣，<b>「各让一半」</b>才能严丝合缝。拆的时候要辨认出唯一的「锁钥」，装的时候要按相反顺序一一归位。<br><br>这也是中国传统益智玩具里最世界闻名的一件——它的数学结构至今仍被结构工程师与设计学者研究。</p>
+
           <div class="tagRow" style="margin-top:10px">
             <span class="tag">六根 · 六通</span><span class="tag">无钉无胶</span><span class="tag green">榫卯玩具</span><span class="tag red">空间互锁</span>
           </div>
@@ -1787,8 +2325,8 @@ input[type=range]{accent-color:#9a5628}
       </div>
       <div class="card explain">
         <h2>图样说明</h2>
-        <p>主视图沿卯材宽度方向看，反映榫头插入深度与出榫；俯视图反映榫宽与配合间隙；左视图为卯材端面，榫眼四周留边是防劈裂的关键。详图把榫头与榫眼壁的间隙 <b>c</b> 放大 6 倍绘制。</p>
-        <p style="color:var(--muted);font-size:12px">图样按 1:1 比例换算到 SVG 用户单位，导出矢量文件可直接进 CAD 或印成 1:1 大样。</p>
+
+
       </div>
     </div>
 
@@ -1827,51 +2365,6 @@ input[type=range]{accent-color:#9a5628}
       </div>
     </div>
 
-    <!-- 档案 -->
-    <div class="pane" id="pane-archive" hidden>
-      <div class="craftGrid">
-        <div class="card">
-          <div class="gh">模板库</div>
-          <div class="tplGrid" id="tplList"></div>
-        </div>
-        <div class="card">
-          <div class="gh">配方库
-            <div class="right">
-              <button class="btn sm" id="btnSaveRecipe">存为配方</button>
-              <button class="btn sm" id="btnImportRecipe">导入</button>
-            </div>
-          </div>
-          <div class="list" id="recipeList"></div>
-        </div>
-        <div class="card">
-          <div class="gh">版本快照
-            <div class="right"><button class="btn sm" id="btnSnap">记快照</button></div>
-          </div>
-          <div class="list" id="versionList"></div>
-          <div id="diffBox" style="margin-top:9px"></div>
-        </div>
-        <div class="card">
-          <div class="gh">评论 · 锚定参数</div>
-          <div class="list" id="commentList"></div>
-          <div class="addbox">
-            <select id="cmtAnchor" aria-label="评论关联参数" style="border:1px solid var(--line);border-radius:8px;font-size:11.5px;padding:0 6px;color:var(--muted)"></select>
-            <input id="cmtText" placeholder="写下你的意见…">
-            <button class="btn sm" id="btnAddComment">添加</button>
-          </div>
-        </div>
-        <div class="card span2">
-          <div class="gh">导出与项目</div>
-          <div class="btnrow" id="exportBox"></div>
-          <div class="note" style="margin-top:11px">导出均为本地生成：OBJ / STL 为当前三维模型（可直接进 Blender、Rhino、切片软件）；图样 SVG 为矢量大样；备料与工序 CSV 为 UTF-8 带 BOM，Excel 直接打开不乱码。</div>
-        </div>
-        <div class="card span2">
-          <div class="gh">系统自检
-            <div class="right"><button class="btn sm primary" id="btnRunTest">运行自检</button></div>
-          </div>
-          <div class="selftest" id="selftestBox"></div>
-        </div>
-      </div>
-    </div>
     <!-- 智能设计 -->
     <div class="pane" id="pane-ai" hidden>
       <div class="craftGrid">
@@ -1894,6 +2387,8 @@ input[type=range]{accent-color:#9a5628}
               <div class="field"><label>成本上限</label><input type="number" id="aiCost" min="20" max="2000" step="10"><u>元</u></div>
               <div class="field"><label>节点类型</label><select id="aiJoint"></select></div>
               <div class="field"><label>材种</label><select id="aiMat"></select></div>
+            </div>
+            <details class="product-details ai-advanced"><summary>高级设置</summary><div class="aiGrid">
               <div class="field"><label>种群规模</label><input type="number" id="aiPop" min="12" max="80" step="4"><u>个</u></div>
               <div class="field"><label>进化代数</label><input type="number" id="aiGen" min="5" max="60" step="5"><u>代</u></div>
               <div class="field"><label>随机种子</label><input type="number" id="aiSeed" step="1"><u>—</u></div>
@@ -1911,17 +2406,17 @@ input[type=range]{accent-color:#9a5628}
                 <label class="tg"><input type="checkbox" id="aiTight"><span>用 CSP 传播结果收紧搜索空间（硬约束）</span></label>
                 <label class="tg"><input type="checkbox" id="aiStrict"><span>连同提醒线一起收紧（严格）</span></label>
               </div>
-            </div>
+            </div></details>
           </div>
           <div class="progress" id="aiProgress"><i></i></div>
           <div class="agentFlow" id="agentFlow"></div>
-          <div class="agentLog" id="agentLog"></div>
-          <div id="kanoBox"></div>
           <div id="agentResult"></div>
+          <details class="product-details"><summary>需求分类</summary><div id="kanoBox"></div></details>
+          <details class="product-details"><summary>交接记录</summary><div class="agentLog" id="agentLog"></div></details>
         </div>
 
         <div class="card span2">
-          <div class="gh">Pareto 多目标优选
+          <div class="gh">候选方案
             <div class="right">
               <span class="tagx" id="paretoStat"></span>
               <button class="btn sm" id="btnExportFront">导出前沿 CSV</button>
@@ -1933,7 +2428,7 @@ input[type=range]{accent-color:#9a5628}
         </div>
 
         <div class="card span2">
-          <div class="gh">约束满足（CSP）：建模、弧相容传播与搜索空间收紧
+          <div class="gh">约束检查 · CSP
             <div class="right"><span class="tagx" id="cspStat"></span></div>
           </div>
           <div id="cspBox"></div>
@@ -1951,7 +2446,7 @@ input[type=range]{accent-color:#9a5628}
         </div>
 
         <div class="card span2">
-          <div class="gh">多准则决策对比（AHP / TOPSIS / 熵权）
+          <div class="gh">决策对比 · AHP / TOPSIS / 熵权
             <div class="right"><span class="tagx" id="mcdmStat"></span></div>
           </div>
           <div id="mcdmBox"></div>
@@ -1980,22 +2475,12 @@ input[type=range]{accent-color:#9a5628}
           <div id="robustBox"></div>
         </div>
 
-        <div class="card span2 explain">
-          <h3>这一页用了课程里的哪些方法</h3>
-          <p><b>多目标优化。</b>承载力要越大越好，成本与工时要越小越好，三个目标互相冲突，不存在唯一最优解。系统用 NSGA-II（快速非支配排序 + 拥挤度距离 + 锦标赛选择 + 交叉变异）搜索出 Pareto 前沿，前沿上的每个解都是「不牺牲别的目标就再也提不高」的非支配解。</p>
-          <p><b>约束处理。</b>参数耦合约束（榫宽比、边距、肩宽、长细比、底隙等）由内核的 <code>clampFor</code> 与可制造性检查统一给出；不可行解按 Deb 的约束支配规则参与排序，可行解永远优先于不可行解。</p>
-          <p><b>多准则决策。</b>前沿解之间怎么取舍，用 AHP 判断矩阵（1–9 标度）求权重，并做一致性检验（CR&lt;0.1）。权重可以直接改，也可以用四个情景按钮一键切换。</p>
-          <p><b>多智能体协同。</b>五个智能体按「需求解析 → 参数生成 → 强度校核 → 工艺成本 → 综合评审」串行协作，智能体之间只通过交接文件传递结构化数据，不靠聊天记录。每条交接记录都可以导出成 JSON 归档。</p>
-          <p><b>模糊 Kano 需求分类。</b>A1 把需求文本逐条映射成「功能 / 失能」两个模糊评价值，按 Kano 评价表求各类别的隶属度并去模糊化，分成基本型、期望型、兴奋型、无差异型；基本型变成硬约束，期望型变成 AHP 权重，兴奋型用来剪枝候选空间。命中哪条关键词、得到哪个类别、映射成什么动作，全部写进交接文件。</p>
-          <p><b>约束满足（CSP）。</b>参数耦合约束被显式建成「变量 + 域 + 约束」模型，用弧相容做区间传播，得到每个变量收紧后的可行域；勾选后优化器直接在收紧后的空间里搜索，种群可行率与前沿质量都会变化，可当场对比。</p>
-          <p><b>SFLA 与混合协同优化。</b>混合蛙跳把种群按非支配秩与拥挤度排序后分成若干蛙群，每个蛙群里最差的个体向群内最优跳跃，无改进则向全局最优跳，再无改进则随机重置；每代结束后全体重新洗牌交换信息。混合协同让 NSGA-II 的全局交叉变异与蛙跳的局部开发各占一半后代，共享同一批精英。</p>
-          <p><b>Pareto 优选与稳健性。</b>前沿解之间的取舍除了 AHP 加权得分，还可以用 TOPSIS 贴近度或熵权法给出排序；三者的秩相关系数越高，说明这次优选越不依赖单一方法的偶然。</p>
-          <p style="color:var(--muted);font-size:12px">同一个随机种子 + 同一组约束，在任何机器上跑出来的前沿完全一致，便于复现与评审。</p>
-        </div>
+
       </div>
     </div>
 
-    <!-- 协同：多人 + 多智能体 -->
+        <!-- 知识档案（知识 + 档案合并） -->
+        <!-- 协同：多人 + 多智能体 -->
     <div class="pane" id="pane-team" hidden>
       <div class="craftGrid">
         <div class="card span2">
@@ -2068,18 +2553,20 @@ input[type=range]{accent-color:#9a5628}
           </div>
           <div id="auditBox"></div>
         </div>
-        <div class="card span2 explain">
-          <h3>这一页怎么用</h3>
-          <p><b>双协同。</b>人负责需求、契约、门禁与合并，智能体负责流水线里的计算与判断；两者只靠交接文件与判定记录往来，不靠聊天记录。这一页把「谁负责什么、卡在哪、谁批的、凭什么」全部摆出来，是答辩时讲协作流程的现场依据。</p>
-          <p><b>落盘。</b>任务状态、门禁判定、人工交接与审批都写在浏览器本地存储里，并同步写入决策日志；任务清单可以导入 / 导出仓库里的 <code>docs/tasks/tasks.json</code>，把线上演示和仓库文件对齐。</p>
-          <p><b>审计链。</b>每条日志都带前一条的哈希，链上任何一条被改写，后续哈希都对不上。点击「校验链完整性」可以当场验证。</p>
-        </div>
+
       </div>
     </div>
 
-    <!-- 知识：知识组件库 -->
+
     <div class="pane" id="pane-know" hidden>
+      <div class="v6head">
+        <h1>知识档案</h1>
+      </div>
       <div class="craftGrid">
+        <div class="card span2">
+          <div class="gh">模板库 <span style="font-size:11.5px;color:var(--muted2);font-weight:400">选一个起点 · 套用后进入闭环检查与导出</span></div>
+          <div class="tplGrid" id="tplList"></div>
+        </div>
         <div class="card span2">
           <div class="gh">知识组件库
             <div class="right">
@@ -2100,12 +2587,43 @@ input[type=range]{accent-color:#9a5628}
           <div class="gh">技能包</div>
           <div id="packBox"></div>
         </div>
-        <div class="card span2 explain">
-          <h3>知识为什么要做成组件</h3>
-          <p><b>知识组件化。</b>工艺诀窍、失效案例与校核规则不再散落在老师傅脑子里，而是封装成带触发条件、机理、处置建议与来源的组件；一组组件打成技能包，导出是一个 JSON，别的项目导入就能复用。</p>
-          <p><b>会算的组件。</b>失效案例的触发条件写成可计算的判据，对当前设计实时给出风险分值与原因；规则组件与内核检查项一一对应，状态直接取内核结论，不另算一遍。</p>
-          <p><b>沉淀。</b>一次试制失败、一条新诀窍，都可以用「沉淀为组件」写进来，随后进入技能包导出。</p>
+        <div class="card">
+          <div class="gh">配方库
+            <div class="right">
+              <button class="btn sm" id="btnSaveRecipe">存为配方</button>
+              <button class="btn sm" id="btnImportRecipe">导入</button>
+            </div>
+          </div>
+          <div class="list" id="recipeList"></div>
         </div>
+        <div class="card">
+          <div class="gh">版本快照
+            <div class="right"><button class="btn sm" id="btnSnap">记快照</button></div>
+          </div>
+          <div class="list" id="versionList"></div>
+          <div id="diffBox" style="margin-top:9px"></div>
+        </div>
+        <div class="card">
+          <div class="gh">评论 · 锚定参数</div>
+          <div class="list" id="commentList"></div>
+          <div class="addbox">
+            <select id="cmtAnchor" aria-label="评论关联参数" style="border:1px solid var(--line);border-radius:8px;font-size:11.5px;padding:0 6px;color:var(--muted)"></select>
+            <input id="cmtText" placeholder="写下你的意见…">
+            <button class="btn sm" id="btnAddComment">添加</button>
+          </div>
+        </div>
+        <div class="card span2">
+          <div class="gh">导出与项目</div>
+          <div class="btnrow" id="exportBox"></div>
+          <div class="note" style="margin-top:11px">导出均为本地生成：GLB 是单文件三维模型（含构件名称与木色，发给对方拖进 Blender、Windows 3D 查看器或任意三维软件即可查看、编辑）；OBJ 带构件分组、STL 供切片与打印；图样 SVG 为矢量大样；备料与工序 CSV 为 UTF-8 带 BOM，Excel 直接打开不乱码。</div>
+        </div>
+        <div class="card span2">
+          <div class="gh">系统自检
+            <div class="right"><button class="btn sm primary" id="btnRunTest">运行自检</button></div>
+          </div>
+          <div class="selftest" id="selftestBox"></div>
+        </div>
+
       </div>
     </div>
 
@@ -2138,12 +2656,7 @@ input[type=range]{accent-color:#9a5628}
           </div>
           <div id="traceBox"></div>
         </div>
-        <div class="card span2 explain">
-          <h3>从「一个方案」到「一套能交付的文件」</h3>
-          <p><b>闭环一体化。</b>需求、参数、几何、强度校核、工艺、成本、合规、交付八个环节的状态放在一条链上，任何一环不合格都会在链上标红，并写明是哪条规则、该改哪个参数。</p>
-          <p><b>交付形态。</b>交付物不只是方案本身：DXF 工程图可直接进 CAD，OBJ / STL 可进三维软件，备料与工序 CSV 可进生产，方案报告与溯源 JSON 说明「为什么是这个方案」。交付包 ZIP 里带一份清单，记录每个文件的内容指纹。</p>
-          <p><b>安全可审计。</b>承载力是手册公式估算，不是有限元结果，界面上始终标注；推荐方案要经工程师确认才写回设计，确认人与意见进入决策日志。</p>
-        </div>
+
       </div>
     </div>
 
@@ -2171,8 +2684,7 @@ input[type=range]{accent-color:#9a5628}
 </main>
 
 <nav id="mobileTools" aria-label="工坊定位"><button data-area="workbench">模型</button><button data-area="railLeft">调参数</button><button data-area="railRight">看校核</button></nav>
-<footer class="foot">榫卯智构 · TengMu Studio 5.0 · 文脉雅集版　　承载力为简化公式估算，实际制作前请复核材料与工况。
-</footer>
+<footer class="foot">榫卯智构 TengMu Studio · 承载力为简化公式估算，实际制作前请复核材料与工况。</footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <input type="file" id="filePick" accept=".json" hidden>
 <input type="file" id="filePickTasks" accept=".json" hidden>
@@ -2274,7 +2786,7 @@ const CHAIN_DEF = [
 /* ============================================================
    1. 状态与持久化
    ============================================================ */
-const APP_VERSION = "5.0";
+const APP_VERSION = "6.1";
 const STORE_KEY = "tmstudio.v2";
 const STORE_DEFAULT = {
   recipes:[], versions:[], comments:[], chain:{},
@@ -3046,7 +3558,7 @@ function buildRail(){
     <div class="jointSeg" id="jointSeg">
       ${Object.entries(JOINTS).map(([k,j])=>`<button data-j="${k}" class="${state.joint===k?"on":""}">${jointIcon(k)}<b>${j.name}</b></button>`).join("")}
     </div>
-    <div id="jointNote"></div>
+    <div id="jointNote" hidden></div>
   </div>
   <div class="paramNav" role="group" aria-label="参数分组">
     <button type="button" data-panel="dims" aria-pressed="true">构件尺寸</button>
@@ -3502,7 +4014,8 @@ function renderTemplates(){
   document.querySelectorAll("#tplList .tpl").forEach(el=>{
     el.addEventListener("click", ()=>{
       const p=PRESETS.find(x=>x.id===el.dataset.p);
-      if(state.readonly){toast("请先创建可编辑副本");return;} applyPreset(p); toast(`已套用模板：${p.name}`);
+      if(state.readonly){toast("请先创建可编辑副本");return;} applyPreset(p); toast(`已套用模板「${p.name}」，进入闭环检查与导出`);
+      setTimeout(()=>{ try{ window.switchTab("loop"); }catch(e){} }, 320);
     });
   });
 }
@@ -3674,6 +4187,131 @@ function stlText(){
 function exportSTL(){
   download(stlText(), `榫卯节点_${JOINTS[state.joint].name}.stl`, "text/plain");
 }
+
+/* ============================================================
+   V7 · GLB（glTF 2.0 二进制）建模文件导出
+   单文件包含：卯材·立柱 / 榫材·横枨 两个构件、木色材质与面法线；
+   坐标由 mm 换算为 m（×0.001）。可在 Blender、Windows 3D 查看器、
+   Rhino、three.js 等软件直接打开，或发给其他人继续编辑。
+   ============================================================ */
+function _glbLin(c){ c=c/255; return c<=0.04045 ? c/12.92 : Math.pow((c+0.055)/1.055, 2.4); }
+function _glbMat(key){
+  const C={post:[198,150,99], tenon:[224,184,136], cav:[112,80,50], cav2:[92,64,40], cut:[230,216,194]};
+  const N={post:"卯材·立柱", tenon:"榫材·横枨", cav:"榫眼内壁", cav2:"榫眼深处", cut:"切口"};
+  return {name:N[key]||key, rgb:C[key]||C.post};
+}
+function glbBytes(){
+  const parts=buildScene();
+  const S=0.001;
+  const chunks=[]; let binLen=0;
+  const bufferViews=[], accessors=[], meshes=[], nodes=[], matDefs=[], matIdx={};
+  function align4(){ const pad=(4-(binLen%4))%4; if(pad){ chunks.push(new Uint8Array(pad)); binLen+=pad; } }
+  function addView(typed, target){
+    align4();
+    const u8=new Uint8Array(typed.buffer, typed.byteOffset, typed.byteLength);
+    const view={buffer:0, byteOffset:binLen, byteLength:u8.byteLength};
+    if(target) view.target=target;
+    chunks.push(u8); binLen+=u8.byteLength;
+    bufferViews.push(view);
+    return bufferViews.length-1;
+  }
+  function material(key){
+    if(matIdx[key]!=null) return matIdx[key];
+    const m=_glbMat(key);
+    matDefs.push({
+      name:m.name,
+      pbrMetallicRoughness:{ baseColorFactor:[_glbLin(m.rgb[0]), _glbLin(m.rgb[1]), _glbLin(m.rgb[2]), 1], metallicFactor:0, roughnessFactor:0.82 },
+      doubleSided:true
+    });
+    matIdx[key]=matDefs.length-1;
+    return matIdx[key];
+  }
+  function faceNormal(poly){
+    let nx=0, ny=0, nz=0;
+    for(let i=0;i<poly.length;i++){
+      const a=poly[i], b=poly[(i+1)%poly.length];
+      nx += (a[1]-b[1])*(a[2]+b[2]);
+      ny += (a[2]-b[2])*(a[0]+b[0]);
+      nz += (a[0]-b[0])*(a[1]+b[1]);
+    }
+    const l=Math.hypot(nx,ny,nz);
+    return l>1e-12 ? [nx/l, ny/l, nz/l] : [0,0,1];
+  }
+  parts.forEach(function(part){
+    const groups={};
+    part.faces.forEach(function(f){
+      const poly=f.p; if(!poly || poly.length<3) return;
+      const col=f.col||"post";
+      if(!groups[col]) groups[col]={pos:[], idx:[], count:0};
+      const g=groups[col];
+      for(let i=1;i<poly.length-1;i++){
+        const tri=[poly[0], poly[i], poly[i+1]];
+        const base=g.count;
+        tri.forEach(function(v){ g.pos.push(v[0]*S, v[1]*S, v[2]*S); g.count++; });
+        g.idx.push(base, base+1, base+2);
+      }
+    });
+    const primitives=[];
+    Object.keys(groups).forEach(function(col){
+      const g=groups[col]; if(!g.count || !g.idx.length) return;
+      const pos=new Float32Array(g.pos), idx=new Uint32Array(g.idx);
+      const nor=new Float32Array(g.count*3);
+      for(let i=0;i<g.count;i+=3){
+        const ax=pos[i*3], ay=pos[i*3+1], az=pos[i*3+2];
+        const ux=pos[i*3+3]-ax, uy=pos[i*3+4]-ay, uz=pos[i*3+5]-az;
+        const vx=pos[i*3+6]-ax, vy=pos[i*3+7]-ay, vz=pos[i*3+8]-az;
+        let nx=uy*vz-uz*vy, ny=uz*vx-ux*vz, nz=ux*vy-uy*vx;
+        const l=Math.hypot(nx,ny,nz)||1; nx/=l; ny/=l; nz/=l;
+        for(let k=0;k<3;k++){ nor[(i+k)*3]=nx; nor[(i+k)*3+1]=ny; nor[(i+k)*3+2]=nz; }
+      }
+      let minx=Infinity,miny=Infinity,minz=Infinity,maxx=-Infinity,maxy=-Infinity,maxz=-Infinity;
+      for(let i=0;i<pos.length;i+=3){
+        minx=Math.min(minx,pos[i]); maxx=Math.max(maxx,pos[i]);
+        miny=Math.min(miny,pos[i+1]); maxy=Math.max(maxy,pos[i+1]);
+        minz=Math.min(minz,pos[i+2]); maxz=Math.max(maxz,pos[i+2]);
+      }
+      const vPos=addView(pos, 34962);
+      accessors.push({bufferView:vPos, componentType:5126, count:g.count, type:"VEC3", min:[minx,miny,minz], max:[maxx,maxy,maxz]});
+      const aPos=accessors.length-1;
+      const vNor=addView(nor, 34962);
+      accessors.push({bufferView:vNor, componentType:5126, count:g.count, type:"VEC3"});
+      const aNor=accessors.length-1;
+      const vIdx=addView(idx, 34963);
+      accessors.push({bufferView:vIdx, componentType:5125, count:g.idx.length, type:"SCALAR"});
+      const aIdx=accessors.length-1;
+      primitives.push({attributes:{POSITION:aPos, NORMAL:aNor}, indices:aIdx, material:material(col), mode:4});
+    });
+    if(!primitives.length) return;
+    meshes.push({name:part.name||part.id, primitives});
+    nodes.push({name:part.name||part.id, mesh:meshes.length-1});
+  });
+  align4();
+  const gltf={
+    asset:{version:"2.0", generator:"TengMu Studio V7", extras:{unit:"m", sourceUnit:"mm", joint:G.joint.name}},
+    scene:0,
+    scenes:[{name:G.joint.name, nodes:nodes.map(function(_,i){ return i; })}],
+    nodes:nodes, meshes:meshes, materials:matDefs, accessors:accessors, bufferViews:bufferViews,
+    buffers:[{byteLength:binLen}]
+  };
+  const enc=new TextEncoder();
+  let jb=enc.encode(JSON.stringify(gltf));
+  const jpad=(4-(jb.length%4))%4;
+  if(jpad){ const t=new Uint8Array(jb.length+jpad); t.set(jb); t.fill(0x20, jb.length); jb=t; }
+  const bin=new Uint8Array(binLen); let off=0;
+  chunks.forEach(function(c){ bin.set(c, off); off+=c.length; });
+  const total=12+8+jb.length+8+bin.length;
+  const out=new Uint8Array(total), dv=new DataView(out.buffer);
+  dv.setUint32(0, 0x46546C67, true); dv.setUint32(4, 2, true); dv.setUint32(8, total, true);
+  dv.setUint32(12, jb.length, true); dv.setUint32(16, 0x4E4F534A, true); out.set(jb, 20);
+  const bOff=20+jb.length;
+  dv.setUint32(bOff, bin.length, true); dv.setUint32(bOff+4, 0x004E4942, true); out.set(bin, bOff+8);
+  return out;
+}
+function exportGLB(){
+  downloadBytes(glbBytes(), `榫卯节点_${JOINTS[state.joint].name}.glb`, "model/gltf-binary");
+  try{ auditLog("用户", "导出 GLB 模型", `榫卯节点_${JOINTS[state.joint].name}.glb`, "glTF 2.0 二进制 · 含构件与材质"); }catch(e){}
+}
+
 function bomCsvText(){
   const c=G, P=c.P;
   const rows=[
@@ -3712,7 +4350,7 @@ function exportProject(){
   download(projectText(), `榫卯项目_${JOINTS[state.joint].name}.json`, "application/json");
 }
 function buildExportBox(){
-  const items=[["PNG 渲染图","png"],["SVG 图样","svg"],["参数 JSON","json"],["项目 JSON","project"],["OBJ 模型","obj"],["STL 模型","stl"],["备料 CSV","bom"],["工序 CSV","chain"],["读取项目","load"]];
+  const items=[["PNG 渲染图","png"],["SVG 图样","svg"],["参数 JSON","json"],["项目 JSON","project"],["GLB 模型","glb"],["OBJ 模型","obj"],["STL 模型","stl"],["备料 CSV","bom"],["工序 CSV","chain"],["读取项目","load"]];
   document.getElementById("exportBox").innerHTML = items.map(([n,k])=>`<button class="btn sm" data-ex="${k}">${n}</button>`).join("");
   document.querySelectorAll("#exportBox [data-ex]").forEach(b=>b.addEventListener("click",()=>{
     const k=b.dataset.ex;
@@ -3722,6 +4360,7 @@ function buildExportBox(){
     else if(k==="project") exportProject();
     else if(k==="obj") exportOBJ();
     else if(k==="stl") exportSTL();
+    else if(k==="glb") exportGLB();
     else if(k==="bom") exportBomCsv();
     else if(k==="chain") exportChainCsv();
     else if(k==="load") document.getElementById("filePick").click();
@@ -4639,8 +5278,8 @@ function renderAgentFlow(done){
     <div class="ag ${i<done?"done":""} ${i===done?"run":""}">
       <div class="agid">${a.id}</div>
       <div class="agname">${a.name}</div>
-      <div class="agrole">${a.role}</div>
-      <div class="agio">入：${a.in}　→　出：${a.out}</div>
+
+
     </div>`).join("");
 }
 function logRow(m){
@@ -4695,8 +5334,8 @@ function renderAgentResult(){
         <div><span>综合得分</span><b>${fmt(best.score,3)}</b></div>
       </div>
       <div class="recB">
-        <div><h4>评审理由</h4><ul>${op.reasons.map(r=>`<li>${r}</li>`).join("")}</ul></div>
-        <div><h4>风险与边界</h4><ul>${op.risks.map(r=>`<li>${r}</li>`).join("")}</ul></div>
+        <details class="product-details"><summary>评审依据</summary><ul>${op.reasons.map(r=>`<li>${r}</li>`).join("")}</ul></details>
+        <div class="risk-card"><h4>风险与边界</h4><ul>${op.risks.map(r=>`<li>${r}</li>`).join("")}</ul></div>
       </div>
       ${alts.length?`<div class="alt"><span>备选</span>${alts.map((s,i)=>
         `<button class="btn sm" data-alt="${i}">${JOINTS[s.ev.joint].name}·${s.ev.matName} ¥${fmt(s.ev.cost,1)} · ${fmt(s.ev.cap,2)}kN</button>`).join("")}</div>`:""}
@@ -4978,6 +5617,11 @@ function runAgentPipeline(){
 function fnv1a(str){
   let h = 0x811c9dc5;
   for(let i=0;i<str.length;i++){ h ^= str.charCodeAt(i); h = Math.imul(h, 0x01000193); }
+  return (h>>>0).toString(16).padStart(8,"0");
+}
+function fnv1aBytes(u8){
+  let h = 0x811c9dc5;
+  for(let i=0;i<u8.length;i++){ h ^= u8[i]; h = Math.imul(h, 0x01000193); }
   return (h>>>0).toString(16).padStart(8,"0");
 }
 function auditLog(actor, action, target, detail){
@@ -6336,7 +6980,7 @@ function zipStore(files){
   const dosTime = ((now.getHours()&31)<<11) | ((now.getMinutes()&63)<<5) | ((now.getSeconds()>>1)&31);
   const dosDate = (((now.getFullYear()-1980)&127)<<9) | (((now.getMonth()+1)&15)<<5) | (now.getDate()&31);
   files.forEach(f=>{
-    const name = enc.encode(f.name), data = enc.encode(f.text);
+    const name = enc.encode(f.name), data = f.data ? (f.data instanceof Uint8Array ? f.data : new Uint8Array(f.data)) : enc.encode(f.text);
     const crc = crc32(data);
     const local = new Uint8Array(30+name.length);
     const dv = new DataView(local.buffer);
@@ -6381,7 +7025,8 @@ function downloadBytes(bytes, name, type){
 /* ---- 交付物清单：每个文件带内容指纹 ---- */
 function recordDelivery(name, text){
   if(!Array.isArray(store.deliveries)) store.deliveries = [];
-  const rec = {name, signature:deliveryKey(), hash:fnv1a(text), bytes:utf8Len(text), ts:Date.now()};
+  const isBin = (typeof text !== "string") && text && typeof text.length === "number";
+  const rec = {name, signature:deliveryKey(), hash:isBin ? fnv1aBytes(text) : fnv1a(text), bytes:isBin ? text.length : utf8Len(text), ts:Date.now()};
   store.deliveries = store.deliveries.filter(d=>d.name!==name || d.signature!==rec.signature);
   store.deliveries.unshift(rec);
   store.deliveries = store.deliveries.slice(0,40);
@@ -6394,6 +7039,7 @@ function deliverableList(){
     {key:"svg", name:`榫卯图样_${jn}.svg`, text:()=>svgText(), type:"image/svg+xml"},
     {key:"dxf", name:`榫卯图样_${jn}.dxf`, text:()=>dxfText(), type:"application/dxf"},
     {key:"obj", name:`榫卯节点_${jn}.obj`, text:()=>objText(), type:"text/plain"},
+    {key:"glb", name:`榫卯节点_${jn}.glb`, bin:()=>glbBytes(), type:"model/gltf-binary"},
     {key:"stl", name:`榫卯节点_${jn}.stl`, text:()=>stlText(), type:"text/plain"},
     {key:"bom", name:`备料清单_${jn}.csv`, text:()=>bomCsvText(), type:"text/csv;charset=utf-8"},
     {key:"chain", name:`工序卡_${jn}.csv`, text:()=>chainCsvText(), type:"text/csv;charset=utf-8"},
@@ -6424,16 +7070,23 @@ function renderDeliver(){
   box.querySelectorAll("[data-dlv]").forEach(b=>b.addEventListener("click", ()=>{
     const d = list.find(x=>x.key===b.dataset.dlv);
     if(!d) return;
-    const t = d.text();
-    recordDelivery(d.name, t);
-    download(t, d.name, d.type);
-    auditLog("用户", "生成交付物", d.name, `指纹 ${fnv1a(t)}`);
+    if(d.bin){
+      const buf = d.bin();
+      const rr = recordDelivery(d.name, buf);
+      downloadBytes(buf, d.name, d.type);
+      auditLog("用户", "生成交付物", d.name, `指纹 ${rr.hash}`);
+    }else{
+      const t = d.text();
+      const rr = recordDelivery(d.name, t);
+      download(t, d.name, d.type);
+      auditLog("用户", "生成交付物", d.name, `指纹 ${rr.hash}`);
+    }
     renderLoop();
   }));
 }
 function exportZip(){
   const list = deliverableList();
-  const files = list.map(d=>{ const t = d.text(); const r = recordDelivery(d.name, t); return {name:d.name, text:t, hash:r.hash, bytes:r.bytes}; });
+  const files = list.map(d=>{ if(d.bin){ const b = d.bin(); const r = recordDelivery(d.name, b); return {name:d.name, data:b, hash:r.hash, bytes:r.bytes}; } const t = d.text(); const r = recordDelivery(d.name, t); return {name:d.name, text:t, hash:r.hash, bytes:r.bytes}; });
   const manifest = {
     app:"TengMuStudio", version:APP_VERSION, kind:"delivery-manifest", created:new Date().toISOString(),
     design:{joint:state.joint, jointName:JOINTS[state.joint].name, mat:state.mat, matName:mat().name, params:state.params, F:state.F, req:state.req},
@@ -6648,7 +7301,7 @@ function renderMemberWork(tasks){
     selectedMember=group.name;
     buttons.forEach((el,i)=>el.setAttribute("aria-pressed",String(groups[i]===group)));
     const subitems=group.tasks.reduce((n,t)=>n+(t.work_items?.length||0),0);
-    const heading = `<div class="workHead"><b>${escapeHtml(group.name)}</b><span>${escapeHtml(group.role)}</span><span>负责 ${group.tasks.length} 张任务单${subitems ? " · 含 "+subitems+" 条工作说明" : ""}</span></div>`;
+    const heading = `<div class="workHead"><b>${escapeHtml(group.name)}</b><span>${escapeHtml(group.role)}</span><span>负责 ${group.tasks.length} 张任务单${subitems ? " · 含 "+subitems+" 条功能说明" : ""}</span></div>`;
     const items = group.rows.map(({id,title,task:t})=>{
       const status=TASK_STATES.find(([k])=>k===t.status)?.[1] || "卡住";
       const source=t.work_items?.length ? `${escapeHtml(t.id)} · ${escapeHtml(t.title)}<br>` : "";
@@ -6656,7 +7309,7 @@ function renderMemberWork(tasks){
         `<div class="workSource">${source}${escapeHtml(group.name)} · ${status}<br>交付物　${escapeHtml(t.deliverable || "未填写")}<br>证据　${escapeHtml(t.evidence || "未填写")}</div></details>`;
     }).join("");
     document.getElementById("memberRows").innerHTML=heading+
-      (items ? `<div class="workItems">${items}</div><p class="workNote">展开可查看任务单、交付物和验收证据。</p>` : '<div class="empty">暂无分配的任务</div>');
+      (items ? `<div class="workItems">${items}</div><p class="workNote">展开可查看原任务和验收证据。功能说明沿用原任务号，任务单数量不代表工时或贡献比例。</p>` : '<div class="empty">暂无分配的任务</div>');
   }
   buttons.forEach((el,i)=>el.addEventListener("click",()=>select(groups[i])));
   select(groups.find(g=>g.name===selectedMember && g.rows.length) || groups.find(g=>g.rows.length) || groups[0]);
@@ -7165,11 +7818,8 @@ function closeReview(){
 }
 const sections={
   ai:["需求与推荐","候选方案","约束检查","算法对比","决策对比","稳健性"],
-  team:["协同总览","成员职责","智能体","门禁","任务看板","交接","审批","审计"],
-  know:["知识库","失效风险","技能包"],
-  loop:["流程进度","合规校核","交付清单","溯源"],
-  archive:["模板","配方","快照","评论","导入导出","系统自检"],
-  craft:["备料","排样","成本","工序","工艺提示"]
+  know:["模板库","知识库","风险","技能包","配方","快照","评论","导出","自检"],
+  loop:["流程进度","合规校核","交付清单","溯源"]
 };
 function jumpTo(id){
   requestAnimationFrame(()=>{const el=ui(id);(el?.closest?.(".card")||el)?.scrollIntoView?.({block:"start",behavior:"instant"})});
@@ -7266,8 +7916,8 @@ function wireTop(){
   document.getElementById("btnZoomIn").addEventListener("click", ()=>{ state.view.zoom=Math.min(3.2,state.view.zoom*1.12); render3D(); });
   document.getElementById("btnZoomOut").addEventListener("click", ()=>{ state.view.zoom=Math.max(0.5,state.view.zoom*0.9); render3D(); });
   document.getElementById("btnReset").addEventListener("click", ()=>{ animateExplode(1); setView("iso"); document.getElementById("tgExplode").checked=true; });
-  document.getElementById("btnSelfTest").addEventListener("click", ()=>{ switchTab("archive"); runSelfTest();jumpTo("selftestBox"); });
-  document.getElementById("btnExportGo").addEventListener("click", ()=>{switchTab("archive");jumpTo("exportBox")});
+  document.getElementById("btnSelfTest").addEventListener("click", ()=>{ switchTab("know"); runSelfTest();jumpTo("selftestBox"); });
+  document.getElementById("btnExportGo").addEventListener("click", ()=>{switchTab("loop");jumpTo("deliverBox")});
   document.getElementById("btnSvgOut").addEventListener("click", exportSVG);
   document.getElementById("btnPngOut").addEventListener("click", exportPNG);
   document.getElementById("btnBomCsv").addEventListener("click", exportBomCsv);
@@ -7309,8 +7959,9 @@ function wireTop(){
     toast("已创建可编辑副本，可从档案恢复原设计");
   });
   document.getElementById("quickBox").innerHTML =
-    '<button class="btn sm" id="qPng">导出 PNG</button><button class="btn sm" id="qSnap">记快照</button><button class="btn sm" id="qShare">分享链接</button><button class="btn sm" id="qRecipe">存为配方</button>';
+    '<button class="btn sm" id="qPng">导出 PNG</button><button class="btn sm" id="qGlb">导出 GLB</button><button class="btn sm" id="qSnap">记快照</button><button class="btn sm" id="qShare">分享链接</button><button class="btn sm" id="qRecipe">存为配方</button>';
   document.getElementById("qPng").addEventListener("click", exportPNG);
+  document.getElementById("qGlb").addEventListener("click", exportGLB);
   document.getElementById("qSnap").addEventListener("click", snapshot);
   document.getElementById("qShare").addEventListener("click", shareLink);
   document.getElementById("qRecipe").addEventListener("click", ()=>document.getElementById("btnSaveRecipe").click());
@@ -7422,8 +8073,8 @@ function wireTop(){
       const hp=document.getElementById("helpPop"); if(hp) hp.hidden=true; return;
     }
     if(typing(e)) return;
-    if(e.key>="1" && e.key<="8"){
-      switchTab(TAB_ORDER[Number(e.key)-1]); return;
+    if(e.key>="1" && e.key<="5"){
+      switchTab(["design","know","ai","assembly","innovate"][Number(e.key)-1]); return;
     }
     if(e.key.toLowerCase()==="r"){ document.getElementById("btnReset").click(); return; }
     if(e.key==="?" || e.key.toLowerCase()==="h"){
@@ -8259,7 +8910,7 @@ init();
 <script>
 
 /* ============================================================
-   V5.0 · 节点图鉴（ATLAS）界面
+   V5.0 · 节点库（ATLAS）界面
    ============================================================ */
 (function () {
   'use strict';
@@ -8313,9 +8964,9 @@ init();
     var box = $('#atlasResume'); if (!box) return;
     var cj = curJoint();
     var jn = (window.JOINTS && window.JOINTS[cj]) ? window.JOINTS[cj].name : '直榫';
-    box.innerHTML = '<span class="arSel"><i></i>当前工作台节点：' + esc(jn) + '</span>'
-      + '<span class="arHint">先浏览 18 式：<b>看 3D · 读故事 · 找古建应用</b>；选定后点「选用此节点 · 去调参数」，也可以直接回工作台继续微调。</span>'
-      + '<span class="arBtns"><button type="button" class="btn primary" id="atlasResumeBtn">继续调参数：' + esc(jn) + ' →</button></span>';
+    box.innerHTML = '<span class="arSel"><i></i>当前节点：' + esc(jn) + '</span>'
+      + ''
+      + '<span class="arBtns"><button type="button" class="btn" id="atlasResumeBtn">编辑 ' + esc(jn) + '</button></span>';
     var btn = $('#atlasResumeBtn', box);
     if (btn) btn.onclick = function () { if (window.__v5OpenStudio) window.__v5OpenStudio(); };
   }
@@ -8341,7 +8992,7 @@ init();
     var list = filterList();
     var cnt = $('#atlasCount'); if (cnt) cnt.textContent = '共 ' + list.length + ' 式';
     if (!list.length) {
-      grid.innerHTML = '<div class="atlasEmpty" style="grid-column:1/-1">没有找到匹配的节点。试试「燕尾」「圈椅」「应县木塔」或清空筛选。</div>';
+      grid.innerHTML = '<div class="atlasEmpty" style="grid-column:1/-1">没有匹配的节点，可换个关键词或清空筛选。</div>';
       return;
     }
     var cj = curJoint();
@@ -8349,9 +9000,9 @@ init();
       var isCur = !!(j.link && j.id === cj);
       return '<article class="atlasCard' + (isCur ? ' cur' : '') + '" data-id="' + j.id + '" tabindex="0" role="button" aria-label="' + esc(j.name) + '">'
         + '<div class="atlasThumb"><canvas></canvas><span class="atlasCat">' + esc(j.cat) + '</span><span class="atlasNo">' + j.no + '</span>'
-        + '<span class="atlasParam' + (j.link ? '' : ' demo') + '">' + (j.link ? '可调参' : '结构示意') + '</span></div>'
-        + '<div class="atlasMeta"><h3>' + esc(j.name) + '<small>' + esc(j.alias) + '</small></h3><p>' + esc(j.summary) + '</p>'
-        + '<span class="atlasGo">' + (j.link ? '旋转 · 拆解 · 读故事 · 选用调参 →' : '旋转 · 拆解 · 读故事 →') + '</span></div></article>';
+        + '<span class="atlasParam' + (j.link ? '' : ' demo') + '">' + (j.link ? '可调参' : '示意') + '</span></div>'
+        + '<div class="atlasMeta"><h3>' + esc(j.name) + '</h3>'
+        + '<span class="atlasGo">' + (j.link ? '编辑 →' : '查看 →') + '</span></div></article>';
     }).join('');
     $$('.atlasCard', grid).forEach(function (card) {
       var id = card.dataset.id;
@@ -8390,7 +9041,7 @@ init();
 
     var arch = j.arch, mod = j.modern;
     var html = ''
-      + '<div class="adTop"><button class="btn" id="adBack">‹ 返回图鉴</button>'
+      + '<div class="adTop"><button class="btn" id="adBack">← 图鉴</button>'
       + '<h2>' + esc(j.name) + '<small>' + esc(j.alias) + ' · ' + j.no + '</small></h2>'
       + '<span class="tag green">' + esc(j.cat) + '</span>'
       + '<div class="adCrumb"><button class="btn" id="adPrev">‹ ' + esc(prev.name) + '</button><button class="btn" id="adNext">' + esc(next.name) + ' ›</button></div></div>'
@@ -8398,41 +9049,25 @@ init();
       +   '<div class="viewerBox">'
       +     '<div class="vbTools"><button type="button" data-av="iso" class="on">轴测</button><button type="button" data-av="front">正视</button><button type="button" data-av="side">侧视</button><button type="button" data-av="top">俯视</button><button type="button" data-av="spin">自动旋转</button></div>'
       +     '<canvas class="m3d" id="atlasCanvas" aria-label="' + esc(j.name) + ' 三维模型"></canvas>'
-      +     '<div class="vbBadge">' + j.no + ' · ' + esc(j.name) + ' · 可拆解</div>'
+      +     '<div class="vbBadge">' + j.no + ' · ' + esc(j.name) + '</div>'
       +     '<div class="vbExplode"><label>拆解</label><input type="range" id="atlasExplode" min="0" max="100" value="46" aria-label="拆解程度"><em id="atlasExplodeV">46%</em></div>'
       +   '</div>'
-      +   '<div class="card"><div class="secTitle" style="font-size:16px"><span class="stT">构件</span> <small>点击模型或下方条目，高亮查看</small></div>'
+      +   '<div class="card"><div class="secTitle" style="font-size:16px"><span class="stT">构件</span> <small>点选构件，可在模型中高亮</small></div>'
       +     '<div class="partList" id="atlasParts"></div>'
       +     '<div class="tagRow" style="margin-top:12px">' + j.forces.map(function (f) { return '<span class="tag red">受力 · ' + esc(f) + '</span>'; }).join('') + '</div>'
-      +     '<p style="font-size:12px;line-height:1.8;color:#8b7660;margin-top:10px">提示：拖动「拆解」滑杆到 0% 为合拢装配态，100% 为完全分解；不同颜色对应不同构件。</p>'
+      +     '<p style="font-size:12px;line-height:1.8;color:#8b7660;margin-top:10px">拖动「拆解」可展开构件：0% 为合拢，100% 为完全分解；不同颜色代表不同构件。</p>'
       +   '</div>'
-      + '</div>'
-      + '<div class="card adSection"><div class="secTitle"><span class="stT">溯源 · 文化故事</span> <small>ORIGIN &amp; STORY</small></div><div class="storyText">'
-      +   j.story.split('\n').map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('') + '</div></div>'
-      + '<div class="card adSection"><div class="secTitle"><span class="stT">古建与经典器物 · 应用体现</span> <small>WHERE IT LIVES</small></div>'
-      +   '<div class="archCard"><figure class="archImg"><img src="' + IMGC[arch.key] + '" alt="' + esc(arch.name) + '" loading="lazy"><figcaption>' + esc(arch.name) + '</figcaption></figure>'
-      +   '<div class="archBody"><h4>' + esc(arch.name) + '</h4><div class="meta">' + esc(arch.meta) + '</div><p>' + esc(arch.text) + '</p></div></div></div>'
-      + '<div class="adSection" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:14px">'
-      +   '<div class="card"><div class="secTitle" style="font-size:16px"><span class="stT">现代演绎</span> <small>今天的样子</small></div>'
-      +     (mod.img
-              ? '<div class="modernCard" style="border:0;padding:0;background:none"><img src="' + IMGC[mod.img] + '" alt="' + esc(mod.name) + '" loading="lazy"><div><h4>' + esc(mod.name) + '<span>' + esc(mod.tag) + '</span></h4><p>' + esc(mod.text) + '</p></div></div>'
-              : '<p style="font-size:13.5px;line-height:1.9;color:#5a4a3a"><b style="font-family:\'Noto Serif SC\',serif;color:#7c411b;letter-spacing:1px">' + esc(mod.name) + '</b>　<span class="tag green" style="margin:0 2px">' + esc(mod.tag) + '</span><br>' + esc(mod.text) + '</p>')
-      +   '</div>'
-      +   '<div class="card"><div class="secTitle" style="font-size:16px"><span class="stT">结构原理 · 工艺要点</span> <small>WHY &amp; HOW</small></div><div class="pointsGrid">'
-      +     '<div class="pointCard" style="grid-column:1/-1"><b><i>◆</i>为什么这样设计</b><ul>' + j.points.map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('') + '</ul></div>'
-      +     '<div class="pointCard" style="grid-column:1/-1"><b><i>◆</i>匠人手记</b><p>' + esc(j.craft) + '</p></div>'
-      +   '</div></div>'
       + '</div>'
       + '<div class="adFoot">'
       +   (j.link
-              ? '<button class="btn primary" id="adToDesign">✓ 选用此节点 · 去调参数</button>'
-              : '<div class="adNoParam"><b>此式为结构示意</b><span>暂无参数化校核模型，先看看相近的可调节点：</span>'
+              ? '<button class="btn primary" id="adToDesign">选用节点 →</button>'
+              : '<div class="adNoParam"><b>仅示意</b><span>可调参替代节点：</span>'
                 + (SUG[j.id] || ['straight', 'through']).map(function (g, gi) {
                     var nm = (window.JOINTS && window.JOINTS[g]) ? window.JOINTS[g].name : g;
-                    return '<button type="button" class="btn' + (gi === 0 ? ' primary' : '') + '" data-goto="' + g + '">↗ 「' + esc(nm) + '」</button>';
+                    return '<button type="button" class="btn' + (gi === 0 ? ' primary' : '') + '" data-goto="' + g + '">' + esc(nm) + '</button>';
                   }).join('')
                 + '</div>')
-      +   '<button class="btn" id="adBack2">‹ 返回图鉴列表</button>'
+      +   '<a class="btn guide-link" href="docs/user-guide.html#node-' + esc(j.id) + '" target="_blank" rel="noopener">节点说明 ↗</a><button class="btn" id="adBack2">返回图鉴</button>'
       +   '<span class="atlasCount" style="margin-left:auto">第 ' + (idx + 1) + ' / ' + ATLAS.length + ' 式</span>'
       + '</div>';
 
@@ -8846,7 +9481,7 @@ init();
   function stopPlay() {
     TP.playing = false;
     if (TP.timer) { clearTimeout(TP.timer); TP.timer = null; }
-    var b = $('#asmAuto'); if (b) b.textContent = '▶ 自动组装';
+    var b = $('#asmAuto'); if (b) b.textContent = '自动组装';
   }
   function renderTplSteps() {
     var tpl = TPLS[TP.idx], box = $('#asmSteps');
@@ -8858,7 +9493,7 @@ init();
       b.onclick = function () { stopPlay(); gotoStep(+b.dataset.k, true); };
     });
     var m = tpl.meta;
-    $('#tplMeta').textContent = tpl.parts.length + ' 组可视构件 · ' + m.joints + ' 个接合 · 难度 ' + m.level + ' · ' + m.size;
+    $('#tplMeta').textContent = tpl.parts.length + ' 个模型组 · ' + tpl.steps.length + ' 步 · ' + m.size;
   }
   function gotoStep(k, animate) {
     var tpl = TPLS[TP.idx];
@@ -9082,7 +9717,7 @@ init();
   }
   function stopFreePlay() {
     FR.playing = false; if (FR.timer) { clearTimeout(FR.timer); FR.timer = null; }
-    var btn = $('#freePlay'); if (btn) btn.textContent = '▶ 分步组装演示';
+    var btn = $('#freePlay'); if (btn) btn.textContent = '分步演示';
     if (FR.parts) { FR.parts.forEach(function (p) { p.hidden = false; p.anim = null; }); FR.viewer.draw(); }
   }
 
@@ -9841,7 +10476,7 @@ init();
     if (sp) sp.onclick = function () { showPanel(document.getElementById('presetList').closest('.card').hidden ? 'preset' : 'dims'); };
     var pl = document.getElementById('presetList');
     if (pl) pl.addEventListener('click', function () { showPanel('dims'); });
-    /* V5.2：左栏「节点类型」升级为「当前节点」，并在九宫格上方加入进入节点图鉴的入口 */
+    /* V5.2：左栏「节点类型」升级为「当前节点」，并在九宫格上方加入进入节点库的入口 */
     var seg = document.getElementById('jointSeg');
     if (seg) {
       var card = seg.closest('.card');
@@ -9856,8 +10491,8 @@ init();
       }
       var gb = document.createElement('button');
       gb.type = 'button'; gb.id = 'v5OpenGallery'; gb.className = 'v5openGallery';
-      gb.title = '打开节点图鉴：先看 3D 模型、文化故事与古建应用，再选用节点';
-      gb.innerHTML = '<span class="ogBook">📖</span><span><b>节点图鉴 · 换一个</b><small>18 式 3D · 文化故事 · 古建应用</small></span><i>›</i>';
+      gb.title = '打开节点库';
+      gb.innerHTML = '<span><b>换一个节点</b><small>浏览节点库</small></span><i>›</i>';
       gb.onclick = function () { if (window.__v5OpenGallery) window.__v5OpenGallery(); };
       seg.parentNode.insertBefore(gb, seg);
     }
@@ -9892,17 +10527,17 @@ init();
 </script>
 <script>
 /* ============================================================
-   V5.2 · 启动与导航：节点图鉴并入设计工坊首屏
-   - 首屏（点「设计工坊」且处于浏览态）= 18 式节点图鉴：看 3D、读故事、再选用
+   V5.2 · 启动与导航：节点库并入设计工坊首屏
+   - 首屏（点「设计工坊」且处于浏览态）= 18 式节点库：看 3D、读故事、再选用
    - 在详情页点「选用此节点 · 去调参数」→ 进入原站参数工作台（3 列布局）
-   - 工作台左栏「节点图鉴 · 换一个」可随时回到首屏重新挑选
+   - 工作台左栏「节点库 · 换一个」可随时回到首屏重新挑选
    ============================================================ */
 (function () {
   'use strict';
   var U = window.V5U;
   var MY = ['atlas', 'assembly', 'innovate'];
   var orig = window.switchTab;
-  /* 'browse'：设计工坊首屏显示节点图鉴；'studio'：显示原站参数工作台 */
+  /* 'browse'：设计工坊首屏显示节点库；'studio'：显示原站参数工作台 */
   var mode = 'browse';
 
   window.__v5SetJoint = function (id) {
@@ -9914,7 +10549,7 @@ init();
     MY.forEach(function (k) { var el = document.getElementById('pane-' + k); if (el) el.hidden = true; });
   }
 
-  /* 打开节点图鉴（设计工坊首屏 / 浏览态） */
+  /* 打开节点库（设计工坊首屏 / 浏览态） */
   window.__v5OpenGallery = function () {
     mode = 'browse';
     try { if (typeof stopRotation === 'function') stopRotation(); } catch (e) {}
@@ -9979,7 +10614,7 @@ init();
     if (window.scrollTo) window.scrollTo({ top: 0, behavior: 'instant' });
   };
 
-  /* 首次进入：默认先看到「节点图鉴」首屏，选好节点再进入调参工作台 */
+  /* 首次进入：默认先看到「节点库」首屏，选好节点再进入调参工作台 */
   try {
     var m = /[?&]v5=(atlas|studio|assembly|innovate)/.exec(location.search || '');
     var shared = (location.hash || '').indexOf('#p=') === 0;
@@ -10015,5 +10650,208 @@ init();
   }
 })();
 </script>
+<script>
+
+(function () {
+  'use strict';
+  /* 远程图片（古建/现代应用配图）加载失败时的静态占位，避免浏览器默认的破图说明文字 */
+  function fallback(img) {
+    var host = img.parentNode;
+    if (!host || host.classList.contains('imgFallback')) return;
+    var label = img.getAttribute('alt') || '配图';
+    var cap = host.querySelector('figcaption');
+    host.classList.add('imgFallback');
+    host.setAttribute('data-fb', label + ' · 配图暂不可用');
+    if (cap) cap.style.display = 'none';
+  }
+  document.addEventListener('error', function (e) {
+    var t = e.target;
+    if (t && t.tagName === 'IMG') fallback(t);
+  }, true);
+  window.addEventListener('load', function () {
+    var imgs = document.querySelectorAll('img');
+    for (var i = 0; i < imgs.length; i++) {
+      var im = imgs[i];
+      if (im.complete && im.naturalWidth === 0 && im.getAttribute('src')) fallback(im);
+    }
+  });
+})();
+
+</script>
+
+<script>
+/* ============================================================
+   V7 · 结构整合
+   - 图样 / 工艺 作为设计工坊的子视图（工作台 / 图样 / 工艺）
+   - 闭环 作为设计工坊右上角的入口按钮
+   - 知识 + 档案 合并为「知识档案」；协同页移除
+   ============================================================ */
+(function () {
+  'use strict';
+  var prev = window.switchTab;
+  function $(id) { return document.getElementById(id); }
+
+  function showOnly(id) {
+    var panes = document.querySelectorAll('.pane');
+    for (var i = 0; i < panes.length; i++) panes[i].hidden = (panes[i].id !== id);
+  }
+  function setNavActive(t) {
+    var btns = document.querySelectorAll('#nav button');
+    for (var i = 0; i < btns.length; i++) {
+      var on = (btns[i].dataset.tab === t);
+      btns[i].classList.toggle('on', on);
+      if (on) btns[i].setAttribute('aria-current', 'page'); else btns[i].removeAttribute('aria-current');
+    }
+  }
+  function pageOf() { var sh = document.querySelector('.shell'); return sh ? sh.dataset.page : ''; }
+  function updateSubBar(active) {
+    var bar = $('v7SubBar'); if (!bar) return;
+    var p = pageOf();
+    var show = (p === 'atlas' || p === 'design' || p === 'draft' || p === 'craft');
+    bar.hidden = !show;
+    if (!show) return;
+    var cur = active || (p === 'draft' ? 'draft' : (p === 'craft' ? 'craft' : 'workbench'));
+    var bs = bar.querySelectorAll('[data-sub]');
+    for (var i = 0; i < bs.length; i++) bs[i].classList.toggle('on', bs[i].dataset.sub === cur);
+  }
+  function scrollTop() { if (window.scrollTo) window.scrollTo({ top: 0, behavior: 'instant' }); }
+
+  /* 图样 / 工艺：设计工坊子视图 */
+  function gotoSub(t) {
+    try { state.tab = t; } catch (e) {}
+    prev(t);
+    showOnly('pane-' + t);
+    var nav = $('sectionNav'); if (nav) nav.hidden = true;
+    setNavActive('design');
+    updateSubBar(t);
+    try { if (t === 'draft' && typeof renderDraft === 'function') renderDraft(); } catch (e) {}
+    try { if (typeof labelFields === 'function') labelFields(); } catch (e) {}
+    scrollTop();
+  }
+
+  /* 闭环：从设计工坊按钮进入 */
+  function gotoLoop() {
+    prev('loop');
+    showOnly('pane-loop');
+    var nav = $('sectionNav'); if (nav) nav.hidden = false;
+    var back = nav && nav.querySelector('.backStudio'); if (back) back.textContent = '← 设计工坊';
+    setNavActive('design');
+    var bar = $('v7SubBar'); if (bar) bar.hidden = true;
+    try { if (typeof renderLoop === 'function') renderLoop(); } catch (e) {}
+    scrollTop();
+  }
+
+  /* 知识档案（知识 + 档案） */
+  function gotoKnow() {
+    prev('know');
+    showOnly('pane-know');
+    setNavActive('know');
+    var bar = $('v7SubBar'); if (bar) bar.hidden = true;
+    try {
+      if (typeof renderTemplates === 'function') renderTemplates();
+      if (typeof renderRecipes === 'function') renderRecipes();
+      if (typeof renderVersions === 'function') renderVersions();
+      if (typeof renderComments === 'function') renderComments();
+      var sb = document.getElementById('selftestBox');
+      if (sb && !sb.dataset.done && typeof runSelfTest === 'function') runSelfTest(true);
+    } catch (e) {}
+    try { if (typeof labelFields === 'function') labelFields(); } catch (e) {}
+    scrollTop();
+  }
+
+  window.switchTab = function (t) {
+    if (t === 'archive' || t === 'knowledge' || t === 'files') t = 'know';
+    if (t === 'atlas') { try { return window.__v5OpenGallery(); } catch (e) {} return; }
+    if (t === 'team') { prev(t); showOnly('pane-team'); setNavActive(t); var bar = $('v7SubBar'); if (bar) bar.hidden = true; return; }
+    if (t === 'draft' || t === 'craft') { gotoSub(t); return; }
+    if (t === 'loop') { gotoLoop(); return; }
+    if (t === 'know') { gotoKnow(); return; }
+    if (t === 'design') {
+      prev('design');                                  /* V5.2：浏览态 → 图鉴；工作台态 → 参数工作台 */
+      var mode = (typeof window.__v5GetMode === 'function') ? window.__v5GetMode() : 'studio';
+      if (mode === 'browse') {
+        showOnly('pane-atlas');
+        var n1 = $('sectionNav'); if (n1) n1.hidden = true;
+      } else {
+        showOnly('pane-design');
+      }
+      setNavActive('design');
+      updateSubBar('workbench');
+      return;
+    }
+    if (t === 'ai' || t === 'assembly' || t === 'innovate') {
+      prev(t);
+      showOnly('pane-' + t);
+      setNavActive(t);
+      var bar = $('v7SubBar'); if (bar) bar.hidden = true;
+      return;
+    }
+    prev('design'); showOnly('pane-atlas'); setNavActive('design'); updateSubBar('workbench');
+  };
+
+  /* 子视图切换条 */
+  var bar = $('v7SubBar');
+  if (bar) {
+    var bs = bar.querySelectorAll('[data-sub]');
+    for (var i = 0; i < bs.length; i++) {
+      (function (b) {
+        b.addEventListener('click', function () {
+          var v = b.dataset.sub;
+          if (v === 'workbench') {
+            if (window.__v5OpenStudio) window.__v5OpenStudio(); else window.switchTab('design');
+          } else window.switchTab(v);
+        });
+      })(bs[i]);
+    }
+    var lb = $('v7LoopBtn');
+    if (lb) lb.addEventListener('click', function () { window.switchTab('loop'); });
+  }
+  /* 初始状态（页面此时通常已在设计工坊 · 节点库首屏） */
+  setNavActive(pageOf() === 'atlas' ? 'design' : ((document.querySelector('#nav button.on') || {}).dataset ? document.querySelector('#nav button.on').dataset.tab : 'design'));
+  updateSubBar();
+})();
+</script>
+
+<script>
+(function(){
+  if(!window.matchMedia || !document.querySelector('.shell')) return;
+  const stateTabs={ai:0,know:0};
+  const plans={
+    ai:[["需求与推荐",[0]],["候选方案",[1]],["约束检查",[2]],["算法对比",[3]],["决策对比",[4]],["稳健性",[5]]],
+    know:[["模板与配方",[0,4]],["知识与风险",[1,2,3]],["项目档案",[5,6]],["导出与自检",[7,8]]]
+  };
+  function activate(t,i){
+    const conf=plans[t];if(!conf||!conf[i])return;
+    stateTabs[t]=i;
+    const shell=document.querySelector('.shell');if(shell.dataset.page!==t)return;
+    const pane=document.getElementById('pane-'+t);
+    const cards=Array.from(pane.querySelectorAll('.craftGrid > .card'));
+    cards.forEach((card,j)=>{if(conf[i][1].includes(j))card.removeAttribute('data-product-hidden');else card.setAttribute('data-product-hidden','');});
+    document.querySelectorAll('#sectionNav [data-product-tab]').forEach((b,j)=>{
+      b.dataset.productCurrent=String(i===j);b.setAttribute('aria-selected',String(i===j));b.tabIndex=i===j?0:-1;
+    });
+    requestAnimationFrame(()=>{
+      try{if(t==='ai'&&i===1)drawPareto();if(t==='ai'&&i===3)renderAlgoCompare();if(t==='ai'&&i===5)renderAnalysis();}catch(e){console.warn('Refresh chart',e);}
+    });
+  }
+  function setup(t){
+    if(!plans[t])return;
+    const nav=document.getElementById('sectionNav');nav.hidden=false;
+    const labels=plans[t];
+    nav.innerHTML='<button type="button" class="backStudio">‹ 工坊</button><span>'+ (t==='ai'?'智能设计':'知识档案')+'</span><div role="tablist" aria-label="'+(t==='ai'?'设计步骤':'知识档案分组')+'">'+labels.map((a,i)=>'<button type="button" role="tab" data-product-tab="'+i+'">'+a[0]+'</button>').join('')+'</div>';
+    nav.querySelector('.backStudio').onclick=()=>window.switchTab('design');
+    nav.querySelectorAll('[data-product-tab]').forEach(b=>{
+      b.onclick=()=>activate(t,+b.dataset.productTab);
+      b.onkeydown=e=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;e.preventDefault();const n=labels.length,old=+b.dataset.productTab,j=e.key==='Home'?0:e.key==='End'?n-1:(old+(e.key==='ArrowRight'?1:n-1))%n;activate(t,j);nav.querySelector('[data-product-tab="'+j+'"]').focus();};
+    });
+    activate(t,stateTabs[t]);
+  }
+  const before=window.switchTab;
+  window.switchTab=function(t){const r=before(t);if(t==='archive'||t==='knowledge'||t==='files')t='know';setup(t);return r;};
+  document.getElementById('btnSelfTest')?.addEventListener('click',()=>{setup('know');activate('know',3);document.getElementById('selftestBox')?.scrollIntoView({block:'start'});});
+  setup(document.querySelector('.shell')?.dataset.page);
+})();
+</script>
+
 </body>
 </html>
